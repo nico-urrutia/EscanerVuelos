@@ -10,7 +10,7 @@ public class LoginControlador extends JFrame {
     private JTextField txtUsuario;
     private JPasswordField txtPassword;
     private JButton btnLogin;
-
+//login para verificar que el usuario tiene credenciales de controlador aéreo
     public LoginControlador(Aeropuerto aeropuerto) {
 
         setTitle("Login - Controlador Aéreo");
