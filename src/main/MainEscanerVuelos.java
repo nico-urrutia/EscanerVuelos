@@ -1,17 +1,12 @@
 package main;
 
-import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Arrays;
-
 import db.GestorBD;
 import domain.Aerolinea;
 import domain.Aeropuerto;
 import domain.Avion;
-import domain.EstadoVuelo;
 import domain.Vuelo;
-import gui.TrackerVuelo;
-import gui.VentanaControlador;
 import gui.VentanaInicial;
 
 public class MainEscanerVuelos {
@@ -29,9 +24,6 @@ public class MainEscanerVuelos {
 		Avion a8 = new Avion("CC-BGG", "Boeing 787-9", null, null, false, new ArrayList<>(), 0.33);   // En tierra
 		Avion a9 = new Avion("9V-SKA", "Airbus A350-900", null, null, true, new ArrayList<>(), 0.37); // En vuelo
 		Avion a10 = new Avion("VH-OQA", "Boeing 747-8", null, null, false, new ArrayList<>(), 0.34);  // En tierra
-
-
-
 		
 		Aerolinea ib = new Aerolinea("Iberia", "ES", "IB", new ArrayList<>(), new ArrayList<>());
 		Aerolinea vy = new Aerolinea("Vueling", "ES", "VY", new ArrayList<>(), new ArrayList<>());
