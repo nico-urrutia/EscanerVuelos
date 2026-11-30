@@ -11,6 +11,8 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
 import javax.swing.*;
+
+import db.GestorBD;
 import domain.Aeropuerto;
 public class LoginControlador extends JFrame {
     private static final long serialVersionUID = 1L;
@@ -94,7 +96,7 @@ public class LoginControlador extends JFrame {
 
         String usuario = txtUsuario.getText().trim();
         String pass = new String(txtPassword.getPassword());
-        if (usuario.equals("admin") && pass.equals("1234")) {
+        if (GestorBD.comprobarLogin(usuario, pass)) {
         	new VentanaControlador(aeropuerto);
             dispose();
         } else {
@@ -102,5 +104,7 @@ public class LoginControlador extends JFrame {
         }
     
     }
+    
+    
 
 }

@@ -45,7 +45,7 @@ public class GestorBD {
 			}
 			rs.close();
 		} catch (Exception e) {
-			// TODO: handle exception
+
 			System.out.println("Ha habido un error en la carga de aeropuertos:"+e.getLocalizedMessage());
 			
 		}
@@ -126,6 +126,67 @@ public class GestorBD {
 	public boolean cargarAviones(ArrayList<Avion> aviones) {//UNAI
 		return true;
 	}
+	
+	public boolean manejoUsuariosControladores () {String sqlCrear = """
+		    CREATE TABLE IF NOT EXISTS usuarios_controladores (
+	        usuario TEXT PRIMARY KEY,
+	        password TEXT NOT NULL
+	    )
+	    """;
+
+	String sqlInsertar = """
+	    INSERT OR IGNORE INTO usuarios_controladores
+	    (usuario, password)
+	    VALUES (?, ?)
+	    """;
+
+	try (Connection con = DriverManager.getConnection(CONNECTION_STRING)) {
+
+	    PreparedStatement pstCrear = con.prepareStatement(sqlCrear);
+	    pstCrear.executeUpdate();
+
+	    PreparedStatement pstInsertar = con.prepareStatement(sqlInsertar);
+	    pstInsertar.setString(1, "admin");
+	    pstInsertar.setString(2, "12345");
+	    pstInsertar.executeUpdate();
+
+	} catch (Exception e) {
+	    System.out.println("Ha habido un error en la carga de usuarios");
+	    e.printStackTrace();
+	    return false;
+	}
+
+	return true;}
+	
+	//Comprobador del login
+	
+	public static boolean comprobarLogin(String usuario, String password) {
+
+	    String sql = """
+	        SELECT *
+	        FROM usuarios_controladores
+	        WHERE usuario = ?
+	        AND password = ?
+	        """;
+
+	    try (
+	        Connection con = DriverManager.getConnection(CONNECTION_STRING);
+	        PreparedStatement ps = con.prepareStatement(sql)
+	    ) {
+
+	        ps.setString(1, usuario);
+	        ps.setString(2, password);
+
+	        ResultSet rs = ps.executeQuery();
+
+	        return rs.next();
+
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	        return false;
+	    }
+	}
+	
 	
 	
 }

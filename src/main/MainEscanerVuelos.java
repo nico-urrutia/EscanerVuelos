@@ -13,6 +13,7 @@ public class MainEscanerVuelos {
 
 	public static void main(String[] args) {
 		GestorBD gestorBD = new GestorBD();
+		gestorBD.manejoUsuariosControladores();
 
 		Avion a1 = new Avion("EC-LMN", "Airbus A320", null, null, true, new ArrayList<>(), 0.25);     // En vuelo
 		Avion a2 = new Avion("N737AA", "Boeing 737", null, null, false, new ArrayList<>(), 0.22);     // En tierra
