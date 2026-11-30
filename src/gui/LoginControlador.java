@@ -29,7 +29,12 @@ public class LoginControlador extends JFrame {
         ImageIcon imagen = new ImageIcon(getClass().getResource("/recursos/logo.png"));
 		setIconImage(imagen.getImage());
 
+		Color colorFondo = new Color(235, 241, 248);
+        getContentPane().setBackground(colorFondo);
+		
         JPanel panelCampos = new JPanel(new GridLayout(2, 2, 10, 10));
+        panelCampos.setBackground(colorFondo);
+        
         JLabel lblUsuario = new JLabel("Usuario / ID");
         lblUsuario.setHorizontalAlignment(SwingConstants.CENTER);
         panelCampos.add(lblUsuario);
@@ -47,8 +52,13 @@ public class LoginControlador extends JFrame {
         panelCampos.add(txtPassword);
         
         //Mejora visual
-        lblUsuario.setForeground(new Color(60, 60, 60));
-        lblPassword.setForeground(new Color(60, 60, 60));
+        lblUsuario.setForeground(new Color(20, 45, 80));
+        lblPassword.setForeground(new Color(20, 45, 80));
+        
+        txtUsuario.setBackground(Color.WHITE);
+        txtUsuario.setForeground(new Color(20, 45, 80));
+        txtPassword.setBackground(Color.WHITE);
+        txtPassword.setForeground(new Color(20, 45, 80));
         
         txtUsuario.setHorizontalAlignment(JTextField.CENTER);
         txtPassword.setHorizontalAlignment(JTextField.CENTER);
@@ -63,10 +73,12 @@ public class LoginControlador extends JFrame {
         add(panelCampos, BorderLayout.CENTER);
 
         JPanel panelBotones = new JPanel();
+        panelBotones.setBackground(colorFondo);
 
         btnLogin = new JButton("Acceder");
         btnLogin.setHorizontalAlignment(SwingConstants.CENTER);
-
+        btnLogin.setBackground(new Color(20, 75, 140));
+        btnLogin.setForeground(Color.WHITE);
         panelBotones.add(btnLogin);
         
         add(panelBotones, BorderLayout.SOUTH);
