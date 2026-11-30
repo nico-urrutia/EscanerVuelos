@@ -1,8 +1,15 @@
 package gui;
 import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
+
 import javax.swing.*;
 import domain.Aeropuerto;
 public class LoginControlador extends JFrame {
@@ -21,31 +28,79 @@ public class LoginControlador extends JFrame {
 		setIconImage(imagen.getImage());
 
         JPanel panelCampos = new JPanel(new GridLayout(2, 2, 10, 10));
-        panelCampos.add(new JLabel("Usuario / ID:"));
+        JLabel lblUsuario = new JLabel("Usuario / ID");
+        lblUsuario.setHorizontalAlignment(SwingConstants.CENTER);
+        panelCampos.add(lblUsuario);
+
         txtUsuario = new JTextField();
+        txtUsuario.setHorizontalAlignment(SwingConstants.CENTER);
         panelCampos.add(txtUsuario);
-        panelCampos.add(new JLabel("Contraseña:"));
+
+        JLabel lblPassword = new JLabel("Contraseña");
+        lblPassword.setHorizontalAlignment(SwingConstants.CENTER);
+        panelCampos.add(lblPassword);
+
         txtPassword = new JPasswordField();
+        txtPassword.setHorizontalAlignment(JTextField.CENTER);
         panelCampos.add(txtPassword);
+        
+        //Mejora visual
+        lblUsuario.setForeground(new Color(60, 60, 60));
+        lblPassword.setForeground(new Color(60, 60, 60));
+        
+        txtUsuario.setHorizontalAlignment(JTextField.CENTER);
+        txtPassword.setHorizontalAlignment(JTextField.CENTER);
+
+        txtUsuario.setBorder(BorderFactory.createEmptyBorder(5,5,5,5));
+        txtPassword.setBorder(BorderFactory.createEmptyBorder(5,5,5,5));
+        
+        panelCampos.setBorder(
+        	    BorderFactory.createEmptyBorder(10, 10, 10, 10)
+        	);
+        
         add(panelCampos, BorderLayout.CENTER);
 
         JPanel panelBotones = new JPanel();
-        btnLogin = new JButton("Acceder");
-        panelBotones.add(btnLogin);
-        add(panelBotones, BorderLayout.SOUTH);
 
+        btnLogin = new JButton("Acceder");
+        btnLogin.setHorizontalAlignment(SwingConstants.CENTER);
+
+        panelBotones.add(btnLogin);
+        
+        add(panelBotones, BorderLayout.SOUTH);
+        
+
+        
         btnLogin.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                String usuario = txtUsuario.getText().trim();
-                String pass = new String(txtPassword.getPassword());
-                if (usuario.equals("admin") && pass.equals("1234")) {
-                	new VentanaControlador(aeropuerto);
-                    dispose();
-                } else {
-                    JOptionPane.showMessageDialog(LoginControlador.this, "Usuario o contraseña incorrectos", "Error de Login", JOptionPane.ERROR_MESSAGE);
-                }
+            	comprobarCredenciales(aeropuerto);
             }
         });
+        
+        
+        //Ajustar funcionalidad ENTER para necesidades del panel
+        
+        txtUsuario.addActionListener(e -> {
+            txtPassword.requestFocusInWindow();
+        });
+
+        txtPassword.addActionListener(e -> {
+            btnLogin.doClick();
+        });
+
     }
+    private void comprobarCredenciales (Aeropuerto aeropuerto) {
+
+        String usuario = txtUsuario.getText().trim();
+        String pass = new String(txtPassword.getPassword());
+        if (usuario.equals("admin") && pass.equals("1234")) {
+        	new VentanaControlador(aeropuerto);
+            dispose();
+        } else {
+            JOptionPane.showMessageDialog(LoginControlador.this, "Usuario o contraseña incorrectos", "Error de Login", JOptionPane.ERROR_MESSAGE);
+        }
+    
+    }
+
 }

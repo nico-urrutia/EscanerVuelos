@@ -5,11 +5,13 @@ import java.util.ArrayList;
 import domain.Aerolinea;
 import domain.Aeropuerto;
 import domain.Avion;
+import domain.EstadoVuelo;
 import domain.Vuelo;
 
 //Imports para la base de datos
 import java.io.File;
 import java.sql.Connection;
+import java.time.LocalTime;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -51,6 +53,62 @@ public class GestorBD {
 	}
 
 	public boolean cargarVuelos(ArrayList<Vuelo> vuelos, ArrayList<Aeropuerto> aeropuertos, ArrayList<Aerolinea> aerolineas, ArrayList<Avion> aviones) {//NICO
+		String sqlSelect = "SELECT * FROM vuelo";
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
+	             PreparedStatement pst = con.prepareStatement(sqlSelect)){
+			ResultSet rs=pst.executeQuery();
+			Vuelo vuelo;
+			while(rs.next()) {
+				String codVuelo = rs.getString("codVuelo");
+				String codigoAerolinea = rs.getString("codigoAerolinea");
+				String matriculaAvion = rs.getString("matriculaAvion");
+				String origenIATA = rs.getString("origenIATA");
+				String destinoIATA = rs.getString("destinoIATA");
+				LocalTime horaSalida = LocalTime.parse(rs.getString("horaSalida"));
+				LocalTime horaLlegada = LocalTime.parse(rs.getString("horaLlegada"));
+				EstadoVuelo estado = EstadoVuelo.valueOf(rs.getString("estado"));
+
+				Aeropuerto origen = null;
+				Aeropuerto destino = null;
+				for (Aeropuerto a : aeropuertos) {
+					if (a.getCodigoIATA().equals(origenIATA)) {
+						origen = a;
+					}
+					if (a.getCodigoIATA().equals(destinoIATA)) {
+						destino = a;
+					}
+				}
+
+				Aerolinea aerolinea = null;
+				for (Aerolinea al : aerolineas) {
+					if (al.getCodigoIATA().equals(codigoAerolinea)) {
+						aerolinea = al;
+						break;
+					}
+				}
+
+				Avion avion = null;
+				for (Avion av : aviones) {
+					if (av.getMatricula().equals(matriculaAvion)) {
+						avion = av;
+						break;
+					}
+				}
+
+				if (origen != null && destino != null && aerolinea != null && avion != null) {//comprobar que no son nulos antes de crear el vuelo
+					vuelo = new Vuelo(codVuelo, origen.getX(), origen.getY(), 0f,//la direccion del vuelo se calcula en el constructor de Vuelo, asi que de momento le paso 0f
+							aerolinea, avion, new ArrayList<>(), origen, destino,
+							horaSalida, horaLlegada, estado);
+					vuelos.add(vuelo);
+				}
+			}
+			rs.close();
+		} catch (Exception e) {
+			System.out.println("Ha habido un error en la carga de vuelos");
+			e.printStackTrace();
+			return false;
+		}
+
 		for (Vuelo v : vuelos) {//Esto antes iba en el main, pero ahora tiene que estar despues de leer los datos de la BD
 		    v.getAerolinea().getVuelos().add(v);
 		    v.getAeropuertoOrigen().getSalidas().add(v);
