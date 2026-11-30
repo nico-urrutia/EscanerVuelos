@@ -124,6 +124,24 @@ public class GestorBD {
 	
 	
 	public boolean cargarAviones(ArrayList<Avion> aviones) {//UNAI
+		String sqlSelect = "SELECT * FROM avion";
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
+				PreparedStatement pst = con.prepareStatement(sqlSelect)){
+			ResultSet rs = pst.executeQuery();
+			while(rs.next()) {
+				String matricula = rs.getString("matricula");
+				String modelo = rs.getString("modelo");
+				boolean enVuelo = rs.getBoolean("enVuelo");
+				double speed = rs.getDouble("speed");
+				Avion avion = new Avion(matricula, modelo, null, null, enVuelo, new ArrayList<>(), speed);
+				aviones.add(avion);
+			}
+			rs.close();
+		} catch (Exception e) {
+			System.out.println("Ha ocurrido un error en la carga de aviones");
+			e.printStackTrace();
+			return false;
+		}
 		return true;
 	}
 	
