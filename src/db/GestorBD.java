@@ -205,10 +205,7 @@ public class GestorBD {
 	    }
 	}
 	
-	public static boolean cambiarEstadoVuelo(Vuelo vuelo, EstadoVuelo nuevoEstado) {//UNAI
-		//UPDATE en la tabla Vuelo para cambiar el estado de un vuelo(Retrasado, Cancelado, En Vuelo, etc)
-		return true;
-	}
+	
 	
 }
 

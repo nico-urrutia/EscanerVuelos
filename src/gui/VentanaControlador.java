@@ -23,7 +23,6 @@ import javax.swing.JTable;
 import javax.swing.SwingUtilities;
 import javax.swing.table.TableCellRenderer;
 
-import db.GestorBD;
 import domain.Aeropuerto;
 import domain.EstadoVuelo;
 import domain.Vuelo;
@@ -37,7 +36,6 @@ public class VentanaControlador extends JFrame {
     private HiloControlAereo hiloControl;
 
     public VentanaControlador(Aeropuerto aeropuerto) {
-    	GestorBD gestorBD = new GestorBD();
         this.aeropuerto = aeropuerto;
 
         // Arriba: título y combo Salidas/Llegadas
@@ -142,7 +140,6 @@ public class VentanaControlador extends JFrame {
         // Listeners
         comboTipo.addActionListener(e -> cargarTabla());
         botonATiempo.addActionListener(e -> cambiarEstado(EstadoVuelo.A_TIEMPO));
-        //Añadir EN TODOS una llamada al gestor de base de datos para que se actualice el estado del vuelo en la base de datos
         botonRetrasado.addActionListener(e -> cambiarEstado(EstadoVuelo.RETRASADO));
         botonCancelado.addActionListener(e -> cambiarEstado(EstadoVuelo.CANCELADO));
         botonPuerta.addActionListener(e -> asignarPuerta());
