@@ -23,12 +23,12 @@ hs_err_pid*
 .vscode/
 
 # Ficheros de SQLite
-*.db
-*.db-journal
-*.db-wal
-*.db-shm
-*.sqlite
-*.sqlite3
+#*.db
+#*.db-journal
+#*.db-wal
+#*.db-shm
+#*.sqlite
+#*.sqlite3
 
 # Ficheros del sistema operativo y temporales
 .DS_Store
