@@ -15,17 +15,6 @@ public class MainEscanerVuelos {
 		GestorBD gestorBD = new GestorBD();
 		gestorBD.manejoUsuariosControladores();
 
-		Avion a1 = new Avion("EC-LMN", "Airbus A320", null, null, true, new ArrayList<>(), 0.25);     // En vuelo
-		Avion a2 = new Avion("N737AA", "Boeing 737", null, null, false, new ArrayList<>(), 0.22);     // En tierra
-		Avion a3 = new Avion("F-GZNP", "Airbus A350", null, null, true, new ArrayList<>(), 0.35);     // En vuelo
-		Avion a4 = new Avion("G-ZBJB", "Boeing 787", null, null, false, new ArrayList<>(), 0.32);     // En tierra
-		Avion a5 = new Avion("D-AIKQ", "Airbus A330", null, null, true, new ArrayList<>(), 0.28);     // En vuelo
-		Avion a6 = new Avion("JA891A", "Boeing 777", null, null, false, new ArrayList<>(), 0.36);     // En tierra
-		Avion a7 = new Avion("A6-EEU", "Airbus A380", null, null, true, new ArrayList<>(), 0.38);     // En vuelo
-		Avion a8 = new Avion("CC-BGG", "Boeing 787-9", null, null, false, new ArrayList<>(), 0.33);   // En tierra
-		Avion a9 = new Avion("9V-SKA", "Airbus A350-900", null, null, true, new ArrayList<>(), 0.37); // En vuelo
-		Avion a10 = new Avion("VH-OQA", "Boeing 747-8", null, null, false, new ArrayList<>(), 0.34);  // En tierra
-		
 		Aerolinea ib = new Aerolinea("Iberia", "ES", "IB", new ArrayList<>(), new ArrayList<>());
 		Aerolinea vy = new Aerolinea("Vueling", "ES", "VY", new ArrayList<>(), new ArrayList<>());
 		Aerolinea ba = new Aerolinea("British Airways", "GB", "BA", new ArrayList<>(), new ArrayList<>());
@@ -52,7 +41,6 @@ public class MainEscanerVuelos {
 		Aerolinea qf = new Aerolinea("Qantas", "AU", "QF", new ArrayList<>(), new ArrayList<>());
 
 		
-	    ArrayList<Avion> aviones = new ArrayList<>(Arrays.asList(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10));//arrays temporales harcodeados de aviones y aerolineas para pruebas
 	    //, se pueden cargar desde la base de datos descomentando las lineas correspondientes
 	    ArrayList<Aerolinea> aerolineas = new ArrayList<>(Arrays.asList(ib, vy, ba, af, lh, kl, az, tk, dl, aa, ac,
 	    am, av, la, ar, at, ms, ek, ai, sq, ca, ke, nh, qf));
@@ -60,7 +48,7 @@ public class MainEscanerVuelos {
 		//ArrayList<Aerolinea> aerolineas = new ArrayList<>(); Descomentar esta linea para usar la carga de aerolineas desde la base de datos
 		gestorBD.cargarAerolineas(aerolineas);		
 		
-		//ArrayList<Avion> aviones = new ArrayList<>(); Descomentar esta linea para usar la carga de aviones desde la base de datos
+		ArrayList<Avion> aviones = new ArrayList<>();
 		gestorBD.cargarAviones(aviones);
 	
 		ArrayList<Aeropuerto> aeropuertos = new ArrayList<>();
