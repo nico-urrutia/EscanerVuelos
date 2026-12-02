@@ -118,12 +118,42 @@ public class GestorBD {
 	}
 	
 
-	public boolean cargarAerolineas(ArrayList<Aerolinea> aerolineas) {//ZARRA
-		return true;
+	public boolean cargarAerolineas(ArrayList<Aerolinea> aerolineas) {
+
+	    String sqlSelect = "SELECT * FROM aerolinea";
+
+	    try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
+	         PreparedStatement pst = con.prepareStatement(sqlSelect);
+	         ResultSet rs = pst.executeQuery()) {
+
+	        while (rs.next()) {
+
+	            String nombre = rs.getString("nombre");
+	            String pais = rs.getString("pais");
+	            String codigoIATA = rs.getString("codigoIATA");
+
+	            Aerolinea aerolinea = new Aerolinea(
+	                nombre,
+	                pais,
+	                codigoIATA,
+	                new ArrayList<>(),
+	                new ArrayList<>()
+	            );
+
+	            aerolineas.add(aerolinea);
+	        }
+
+	    } catch (Exception e) {
+	        System.out.println("Ha habido un error en la carga de aerolineas");
+	        e.printStackTrace();
+	        return false;
+	    }
+
+	    return true;
 	}
 	
 	
-	public boolean cargarAviones(ArrayList<Avion> aviones) {//UNAI
+	public boolean cargarAviones(ArrayList<Avion> aviones) {
 		String sqlSelect = "SELECT * FROM avion";
 		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
 				PreparedStatement pst = con.prepareStatement(sqlSelect)){
