@@ -21,7 +21,6 @@ public class LoginControlador extends JFrame {
     private JButton btnLogin;
 //login para verificar que el usuario tiene credenciales de controlador aéreo
     public LoginControlador(Aeropuerto aeropuerto) {
-
         setTitle("Login - Controlador Aéreo");
         setSize(350, 180);
         setLocationRelativeTo(null);
