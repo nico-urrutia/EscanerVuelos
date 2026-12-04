@@ -30,14 +30,14 @@ import domain.Vuelo;
 
 public class VentanaControlador extends JFrame {
     private static final long serialVersionUID = 1L;
-
+    public GestorBD gestorBD;
     private Aeropuerto aeropuerto;
     private JTable tabla;
     private JComboBox<String> comboTipo;
     private HiloControlAereo hiloControl;
 
     public VentanaControlador(Aeropuerto aeropuerto) {
-    	GestorBD gestorBD = new GestorBD();
+    	gestorBD = new GestorBD();
         this.aeropuerto = aeropuerto;
 
         // Arriba: título y combo Salidas/Llegadas
@@ -142,7 +142,6 @@ public class VentanaControlador extends JFrame {
         // Listeners
         comboTipo.addActionListener(e -> cargarTabla());
         botonATiempo.addActionListener(e -> cambiarEstado(EstadoVuelo.A_TIEMPO));
-        //Añadir EN TODOS una llamada al gestor de base de datos para que se actualice el estado del vuelo en la base de datos
         botonRetrasado.addActionListener(e -> cambiarEstado(EstadoVuelo.RETRASADO));
         botonCancelado.addActionListener(e -> cambiarEstado(EstadoVuelo.CANCELADO));
         botonPuerta.addActionListener(e -> asignarPuerta());
@@ -197,7 +196,7 @@ public class VentanaControlador extends JFrame {
         return ((ModeloVuelo) tabla.getModel()).getVuelo(fila);
     }
 
-    private void cambiarEstado(EstadoVuelo nuevoEstado) {
+    public void cambiarEstado(EstadoVuelo nuevoEstado) {
         Vuelo v = vueloSeleccionado();
         if (v == null) return;
         v.setEstado(nuevoEstado);
@@ -205,6 +204,7 @@ public class VentanaControlador extends JFrame {
             v.getAeropuertoOrigen().liberarPuerta(v);
             v.getAeropuertoDestino().liberarPuertaLlegada(v);
         }
+        gestorBD.cambiarEstadoVuelo(v, nuevoEstado);
         cargarTabla();
     }
 
@@ -298,6 +298,7 @@ public class VentanaControlador extends JFrame {
                 if (mensaje != null) {
                     System.out.println(mensaje);
                     SwingUtilities.invokeLater(() -> {
+                    	gestorBD.cambiarEstadoVuelo(vuelo, vuelo.getEstado());
                         cargarTabla();
                     });
                 }
