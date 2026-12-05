@@ -175,7 +175,8 @@ public class GestorBD {
 		return true;
 	}
 	
-	public boolean manejoUsuariosControladores () {String sqlCrear = """
+	public boolean manejoUsuariosControladores () {
+		String sqlCrear = """
 		    CREATE TABLE IF NOT EXISTS usuarios_controladores (
 	        usuario TEXT PRIMARY KEY,
 	        password TEXT NOT NULL
@@ -239,6 +240,11 @@ public class GestorBD {
 		//UPDATE en la tabla Vuelo para cambiar el estado de un vuelo(Retrasado, Cancelado, En Vuelo, etc)
 		//IMPORTANTE: Usar nuevoEstado.name(), no nuevoestado.toString()
 		return true;
+	}
+
+	public static boolean registrarControlador(String usuario, String pass) {
+		// TODO Auto-generated method stub
+		return false;
 	}
 	
 }
