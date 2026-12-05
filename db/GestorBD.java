@@ -23,7 +23,7 @@ public class GestorBD {
 	private static final String SQLITE_FILE = "src/recursos/skyport.db";//base de datos creada con Gemini 4 Neon
     protected static final String CONNECTION_STRING = "jdbc:sqlite:" + SQLITE_FILE;
 
- 
+
 	public boolean cargarAeropuertos(ArrayList<Aeropuerto> aeropuertos) {//ASIER
 		
 		String sqlSelect="SELECT * FROM aeropuerto";
