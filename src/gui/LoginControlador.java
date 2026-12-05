@@ -80,6 +80,12 @@ public class LoginControlador extends JFrame {
         btnLogin.setForeground(Color.WHITE);
         panelBotones.add(btnLogin);
         
+        JButton btnRegUsu = new JButton("Nuevo Usuario");
+        btnRegUsu.setHorizontalAlignment(SwingConstants.CENTER);
+        btnRegUsu.setBackground(new Color(20, 75, 140));
+        btnRegUsu.setForeground(Color.WHITE);
+        panelBotones.add(btnRegUsu);
+        
         add(panelBotones, BorderLayout.SOUTH);
         
 
@@ -88,6 +94,13 @@ public class LoginControlador extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
             	comprobarCredenciales(aeropuerto);
+            }
+        });
+        
+        btnRegUsu.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+            	new RegistroControlador(aeropuerto);
             }
         });
         

@@ -242,9 +242,29 @@ public class GestorBD {
 		return true;
 	}
 
-	public static boolean registrarControlador(String usuario, String pass) {
-		// TODO Auto-generated method stub
-		return false;
+	public static boolean registrarControlador(String usuario, String password) {
+
+	    String sql = """
+	        INSERT INTO usuarios_controladores (usuario, password)
+	        VALUES (?, ?)
+	        """;
+
+	    try (
+	        Connection con = DriverManager.getConnection(CONNECTION_STRING);
+	        PreparedStatement ps = con.prepareStatement(sql)
+	    ) {
+
+	        ps.setString(1, usuario);
+	        ps.setString(2, password);
+
+	        int filasAfectadas = ps.executeUpdate();
+	        return filasAfectadas > 0;
+
+	    } catch (SQLException e) {
+	        System.out.println("Ha ocurrido un error al registrar el controlador (posible usuario duplicado)");
+	        e.printStackTrace();
+	        return false;
+	    }
 	}
 	
 }

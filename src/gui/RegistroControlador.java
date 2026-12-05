@@ -38,6 +38,7 @@ public class RegistroControlador extends JFrame {
         setSize(400, 270);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
+        setVisible(true);
         
         ImageIcon imagen = new ImageIcon(getClass().getResource("/recursos/logo.png"));
         setIconImage(imagen.getImage());
