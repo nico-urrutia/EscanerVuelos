@@ -30,7 +30,7 @@ public class MainEscanerVuelos {
 		ArrayList<Vuelo> vuelos = new ArrayList<>();		
 		gestorBD.cargarVuelos(vuelos, aeropuertos, aerolineas, aviones);
 		
-        try {//Apariencia mas parecida a la del sistema operativo.
+        try {//Apariencia mas parecida pa la del sistema operativo.
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
         } catch (Exception e) {
             e.printStackTrace();
