@@ -6,6 +6,8 @@ import java.awt.Component;
 import java.awt.Font;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -108,6 +110,9 @@ public class PantallaLlegadasSalidas {
 		
 		
 		//Tabla de datos
+	    this.modelo = new DefaultTableModel(columnas, 0);
+	    this.tabla = new JTable(this.modelo);
+	    cargarDatosTabla();
 		
 		//Configurar panel
 		
@@ -135,7 +140,16 @@ public class PantallaLlegadasSalidas {
 		ImageIcon icono = new ImageIcon(getClass().getResource("/recursos/logo.png"));
 		ventana.setIconImage(icono.getImage());
 		
-		hiloActualizacion.run();
+		this.hiloActualizacion = new HiloActualizacion();
+		hiloActualizacion.start();
+		
+	    ventana.addWindowListener(new WindowAdapter() {
+	        @Override
+	        public void windowClosed(WindowEvent e) {
+	            hiloActualizacion.detener();
+	        }
+	    });
+		
 	}
 	
 	
@@ -330,8 +344,8 @@ public class PantallaLlegadasSalidas {
 	}
 	
 	private void cargarDatosTabla() {
-		DefaultTableModel modelo = new DefaultTableModel(columnas, 0);
-
+        this.vuelosFiltrados = filtrarVuelos(this.vuelos);
+        this.modelo.setRowCount(0);
 		for (Vuelo vuelo : this.vuelosFiltrados) {
 			String puerta;
 			if (tipoInfo == TipoInformacion.SALIDAS) {
@@ -362,11 +376,15 @@ public class PantallaLlegadasSalidas {
 			}
 		}
 
-		JTable tabla = new JTable(modelo);
 	}
 
 	private class HiloActualizacion extends Thread{
-		private boolean activo = true;
+		private volatile boolean activo = true;
+		
+		public void detener() {
+			activo = false;
+			this.interrupt();
+		}
 	    @Override
         public void run() {
             while (activo) {
