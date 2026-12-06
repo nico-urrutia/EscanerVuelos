@@ -9,6 +9,7 @@ import domain.Avion;
 import domain.Vuelo;
 
 public class BuscaEscalasAlgoritmo {
+	private ArrayList<Vuelo> vuelos;
 	
 	public BuscaEscalasAlgoritmo(Aeropuerto destino, Aeropuerto origen, ArrayList<ArrayList<Vuelo>> escalas) {
 		GestorBD gestorBD = new GestorBD();
@@ -21,16 +22,35 @@ public class BuscaEscalasAlgoritmo {
 		ArrayList<Aeropuerto> aeropuertos = new ArrayList<>();
 		gestorBD.cargarAeropuertos(aeropuertos);
 	
-		ArrayList<Vuelo> vuelos = new ArrayList<>();		
+		vuelos = new ArrayList<>();		
 		gestorBD.cargarVuelos(vuelos, aeropuertos, aerolineas, aviones);
-	
-		BuscaEscalasAlgoritmoRec(destino, origen, escalas);
+		Aeropuerto actual = origen;
+		ArrayList<Vuelo> escala = new ArrayList<Vuelo>();
+		BuscaEscalasAlgoritmoRec(destino, origen, escalas, actual, escala);
 			
 	}
 	
 	//Busca la escala de menor duracion, y con menos de 4 aeropuertos.
-	private ArrayList<ArrayList<Vuelo>> BuscaEscalasAlgoritmoRec(Aeropuerto destino, Aeropuerto origen, ArrayList<ArrayList<Vuelo>> escalas) {
-		return escalas;		
+	private ArrayList<ArrayList<Vuelo>> BuscaEscalasAlgoritmoRec(Aeropuerto destino, Aeropuerto origen, ArrayList<ArrayList<Vuelo>> escalas, Aeropuerto actual, ArrayList<Vuelo> escala) {
+		if(actual.equals(destino)) {
+			escalas.add(new ArrayList<Vuelo>(escala));
+			return escalas;
+		}
+		if(escala.size()>=3) {
+			return null;
+		}
+		for(Vuelo v : vuelos) {
+			if(v.getAeropuertoOrigen().equals(actual)) {
+								
+			}
+		}
+		
+		
+		
+		
+		return null;
+		
+		
 	}
 	
 
