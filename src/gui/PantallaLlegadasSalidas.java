@@ -19,6 +19,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableCellRenderer;
@@ -32,6 +33,10 @@ import domain.Vuelo;
 public class PantallaLlegadasSalidas {
 	private String modalidad;
 	private String[] columnas;
+	
+	private DefaultTableModel modelo;
+	private JTable tabla;
+	private HiloActualizacion hiloActualizacion;
 	private List<Vuelo> vuelos;
 	private List<Vuelo> vuelosFiltrados;
 	private TipoInformacion tipoInfo;
@@ -103,40 +108,7 @@ public class PantallaLlegadasSalidas {
 		
 		
 		//Tabla de datos
-		DefaultTableModel modelo = new DefaultTableModel(columnas, 0);
-
-		for (Vuelo vuelo : this.vuelosFiltrados) {
-			String puerta;
-			if (tipoInfo == TipoInformacion.SALIDAS) {
-				puerta = aeropuerto.asignarPuerta(vuelo);
-			} else {
-				puerta = aeropuerto.asignarPuertaLlegada(vuelo);
-			}
-			if (puerta == null) 
-				puerta = "-";
-			String estado = vuelo.getEstado().toString();
-			
-			if (tipoInfo.equals(TipoInformacion.SALIDAS)) {
-				   modelo.addRow(new Object[] {
-					        vuelo.getHoraSalida(),
-					        vuelo.getAeropuertoDestino().getNombre() +" (" +vuelo.getAeropuertoDestino().getCodigoIATA() + ")",
-					        vuelo.getCodVuelo(),
-					        puerta,
-					        estado
-					    });
-			} else {
-				   modelo.addRow(new Object[] {
-					        vuelo.getHoraLlegada(),
-					        vuelo.getAeropuertoOrigen().getNombre() +" (" +vuelo.getAeropuertoOrigen().getCodigoIATA() + ")",
-					        vuelo.getCodVuelo(),
-					        puerta,
-					        estado
-					    });
-			}
-		}
-
-		JTable tabla = new JTable(modelo);
-
+		
 		//Configurar panel
 		
 		panelPrincipal.add(titulo, BorderLayout.NORTH);
@@ -153,15 +125,17 @@ public class PantallaLlegadasSalidas {
 		
 		// Pantalla aeropuerto
 		// ---------- Ventana ----------
-			ventana = new JFrame("Informacion" +this.aeropuerto.getCodigoIATA()+ " "+this.tipoInfo);
-			ventana.setContentPane(panelPrincipal);
-			ventana.setTitle(this.tipoInfo.toString()+"("+this.aeropuerto.getCodigoIATA()+")");
-			ventana.setSize(800, 600);
-			ventana.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-			ventana.setLocationRelativeTo(null);
-			ventana.setVisible(true);
-			ImageIcon icono = new ImageIcon(getClass().getResource("/recursos/logo.png"));
-			ventana.setIconImage(icono.getImage());
+		ventana = new JFrame("Informacion" +this.aeropuerto.getCodigoIATA()+ " "+this.tipoInfo);
+		ventana.setContentPane(panelPrincipal);
+		ventana.setTitle(this.tipoInfo.toString()+"("+this.aeropuerto.getCodigoIATA()+")");
+		ventana.setSize(800, 600);
+		ventana.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		ventana.setLocationRelativeTo(null);
+		ventana.setVisible(true);
+		ImageIcon icono = new ImageIcon(getClass().getResource("/recursos/logo.png"));
+		ventana.setIconImage(icono.getImage());
+		
+		hiloActualizacion.run();
 	}
 	
 	
@@ -355,5 +329,57 @@ public class PantallaLlegadasSalidas {
 		
 	}
 	
+	private void cargarDatosTabla() {
+		DefaultTableModel modelo = new DefaultTableModel(columnas, 0);
+
+		for (Vuelo vuelo : this.vuelosFiltrados) {
+			String puerta;
+			if (tipoInfo == TipoInformacion.SALIDAS) {
+				puerta = aeropuerto.asignarPuerta(vuelo);
+			} else {
+				puerta = aeropuerto.asignarPuertaLlegada(vuelo);
+			}
+			if (puerta == null) 
+				puerta = "-";
+			String estado = vuelo.getEstado().toString();
+			
+			if (tipoInfo.equals(TipoInformacion.SALIDAS)) {
+				   modelo.addRow(new Object[] {
+					        vuelo.getHoraSalida(),
+					        vuelo.getAeropuertoDestino().getNombre() +" (" +vuelo.getAeropuertoDestino().getCodigoIATA() + ")",
+					        vuelo.getCodVuelo(),
+					        puerta,
+					        estado
+					    });
+			} else {
+				   modelo.addRow(new Object[] {
+					        vuelo.getHoraLlegada(),
+					        vuelo.getAeropuertoOrigen().getNombre() +" (" +vuelo.getAeropuertoOrigen().getCodigoIATA() + ")",
+					        vuelo.getCodVuelo(),
+					        puerta,
+					        estado
+					    });
+			}
+		}
+
+		JTable tabla = new JTable(modelo);
+	}
+
+	private class HiloActualizacion extends Thread{
+		private boolean activo = true;
+	    @Override
+        public void run() {
+            while (activo) {
+                try {
+                    Thread.sleep(10000);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    break;
+                }
+                if (!activo) break;
+                SwingUtilities.invokeLater(() -> cargarDatosTabla());
+            }
+        }
+    }
+	}
 	
-}
