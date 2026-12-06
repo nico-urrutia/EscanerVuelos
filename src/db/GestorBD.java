@@ -236,9 +236,25 @@ public class GestorBD {
 	    }
 	}
 	
-	public boolean cambiarEstadoVuelo(Vuelo vuelo, EstadoVuelo nuevoEstado) {//UNAI
-		//UPDATE en la tabla Vuelo para cambiar el estado de un vuelo(Retrasado, Cancelado, En Vuelo, etc)
-		//IMPORTANTE: Usar nuevoEstado.name(), no nuevoestado.toString()
+	public boolean cambiarEstadoVuelo(Vuelo vuelo, EstadoVuelo nuevoEstado) {
+		String sqlUpdate = "UPDATE vuelo SET estado = ? WHERE codVuelo = ?";
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
+			PreparedStatement pst = con.prepareStatement(sqlUpdate)) {	
+			
+			pst.setString(1, nuevoEstado.name());
+			pst.setString(2, vuelo.getCodVuelo());
+			
+			int filasCambiadas = pst.executeUpdate();
+			
+			if(filasCambiadas == 0) {
+				return false;
+			}
+			vuelo.setEstado(nuevoEstado);
+		} catch (Exception e) {
+			System.out.println("Ha habido un error al cambiar el estado del vuelo");
+			e.printStackTrace();
+			return false;
+		}
 		return true;
 	}
 
