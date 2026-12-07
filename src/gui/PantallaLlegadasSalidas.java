@@ -57,7 +57,7 @@ public class PantallaLlegadasSalidas {
 	//Declaración del panel y componentes
 	JPanel panelPrincipal = new JPanel(new BorderLayout());
 	JLabel titulo = new JLabel();
-	ImageIcon imagenAvion = new ImageIcon(getClass().getResource("/recursos/volando.png"));
+	ImageIcon imagenAvion = new ImageIcon("resources/volando.png");
 
 	
 	//Constructor
@@ -137,7 +137,7 @@ public class PantallaLlegadasSalidas {
 		ventana.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		ventana.setLocationRelativeTo(null);
 		ventana.setVisible(true);
-		ImageIcon icono = new ImageIcon(getClass().getResource("/recursos/logo.png"));
+		ImageIcon icono = new ImageIcon("resources/logo.png");
 		ventana.setIconImage(icono.getImage());
 		
 		this.hiloActualizacion = new HiloActualizacion();

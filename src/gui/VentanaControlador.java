@@ -166,7 +166,7 @@ public class VentanaControlador extends JFrame {
         setSize(900, 500);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
-        ImageIcon imagen = new ImageIcon(getClass().getResource("/recursos/logo.png"));
+        ImageIcon imagen = new ImageIcon("resources/logo.png");
 		setIconImage(imagen.getImage());
         setVisible(true);
         

@@ -25,7 +25,7 @@ public class LoginControlador extends JFrame {
         setSize(350, 180);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
-        ImageIcon imagen = new ImageIcon(getClass().getResource("/recursos/logo.png"));
+        ImageIcon imagen = new ImageIcon("resources/logo.png");
 		setIconImage(imagen.getImage());
 
 		Color colorFondo = new Color(235, 241, 248);

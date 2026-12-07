@@ -12,7 +12,7 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.net.URL;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -50,13 +50,13 @@ public class VentanaInicial extends JFrame {
 		
 // NORTH: cabecera con logo y título
 		JPanel panelTitulo = new JPanel(new FlowLayout(FlowLayout.CENTER));
-		URL url = getClass().getResource("/recursos/logo.png");
-		if (url != null) {
-			ImageIcon icono = new ImageIcon(url);
+		File archivoLogo = new File("resources/logo.png");
+		if (archivoLogo.exists()) {
+			ImageIcon icono = new ImageIcon(archivoLogo.getPath());
 			Image img = icono.getImage().getScaledInstance(80, 80, Image.SCALE_SMOOTH); // Imagen escalada a 80x80 píxeles con IA
 			panelTitulo.add(new JLabel(new ImageIcon(img)));
 		} else {
-			System.err.println("No se encuentra la imagen /recursos/logo.png");
+			System.err.println("No se encuentra la imagen resources/logo.png");
 		}
 		JLabel titulo = new JLabel("SKYPORT OPERATIONS", JLabel.CENTER);
 		titulo.setFont(new Font("SansSerif", Font.BOLD, 20));
@@ -183,10 +183,10 @@ public class VentanaInicial extends JFrame {
 
 				
 				if (column == 0) {
-					String ruta = "/recursos/logos_aerolineas/" + value.toString() + ".png";
+					String ruta = "resources/logos_aerolineas/" + value.toString() + ".png";
 
-					if (getClass().getResource(ruta) != null) {
-						Image img = new ImageIcon(getClass().getResource(ruta)).getImage().getScaledInstance(24, 24,
+					if (new File(ruta).exists()) {
+						Image img = new ImageIcon(ruta).getImage().getScaledInstance(24, 24,
 								Image.SCALE_SMOOTH);
 						label.setIcon(new ImageIcon(img));
 						label.setText("");
@@ -195,11 +195,11 @@ public class VentanaInicial extends JFrame {
 
 				if (column == 6) {
 					if (Boolean.FALSE.equals(value)) {
-						label.setIcon(new ImageIcon(getClass().getResource("/recursos/enPista.png")));
+						label.setIcon(new ImageIcon("resources/enPista.png"));
 						label.setText("");
 						label.setToolTipText("EN PISTA");
 					} else {
-						label.setIcon(new ImageIcon(getClass().getResource("/recursos/volando.png")));
+						label.setIcon(new ImageIcon("resources/volando.png"));
 						label.setText("");
 						label.setToolTipText("VOLANDO");
 					}
@@ -262,7 +262,7 @@ public class VentanaInicial extends JFrame {
 		setSize(950, 600);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setLocationRelativeTo(null);
-		ImageIcon imagen = new ImageIcon(getClass().getResource("/recursos/logo.png"));
+		ImageIcon imagen = new ImageIcon("resources/logo.png");
 		setIconImage(imagen.getImage());
 		setVisible(true);
 	}

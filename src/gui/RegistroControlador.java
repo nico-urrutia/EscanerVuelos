@@ -40,7 +40,7 @@ public class RegistroControlador extends JFrame {
         setLayout(new BorderLayout(10, 10));
         setVisible(true);
         
-        ImageIcon imagen = new ImageIcon(getClass().getResource("/recursos/logo.png"));
+        ImageIcon imagen = new ImageIcon("resources/logo.png");
         setIconImage(imagen.getImage());
 
         Color colorFondo = new Color(235, 241, 248);

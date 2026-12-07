@@ -50,7 +50,7 @@ public class BuscarEscalas extends JFrame {
 		JPanel panelCabecera = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 14));
 		panelCabecera.setBackground(COLOR_NAVY);
 
-		ImageIcon imagen = new ImageIcon(getClass().getResource("/recursos/logo.png"));
+		ImageIcon imagen = new ImageIcon("resources/logo.png");
 		Image img = imagen.getImage().getScaledInstance(48, 48, Image.SCALE_SMOOTH);
 		panelCabecera.add(new JLabel(new ImageIcon(img)));
 

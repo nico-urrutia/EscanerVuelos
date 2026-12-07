@@ -46,9 +46,9 @@ public class TrackerVuelo extends JFrame {
 		add(labelSecundario, BorderLayout.SOUTH);
 		BufferedImage imagenMapa, imagenAvion, imagenAeropuerto;
 		try {
-			imagenMapa = ImageIO.read(new File("src/recursos/mapa.png"));
-			imagenAvion = ImageIO.read(new File("src/recursos/avion.png"));
-			imagenAeropuerto = ImageIO.read(new File("src/recursos/location.png"));
+			imagenMapa = ImageIO.read(new File("resources/mapa.png"));
+			imagenAvion = ImageIO.read(new File("resources/avion.png"));
+			imagenAeropuerto = ImageIO.read(new File("resources/location.png"));
 		} catch (IOException e) {
 			imagenMapa = null;
 			imagenAvion = null;
@@ -117,7 +117,7 @@ public class TrackerVuelo extends JFrame {
 		this.setResizable(false);
 		this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		this.setLocationRelativeTo(null);
-		ImageIcon imagen = new ImageIcon(getClass().getResource("/recursos/logo.png"));
+		ImageIcon imagen = new ImageIcon("resources/logo.png");
 		setIconImage(imagen.getImage());
 		this.setVisible(true);
 		final class TrackerV extends Thread{

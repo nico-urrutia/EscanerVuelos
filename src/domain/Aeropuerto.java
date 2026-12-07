@@ -41,7 +41,7 @@ public class Aeropuerto {
 	}
 	
 	public ImageIcon getImagen() {
-	    String ruta = "src/recursos/aeropuertos/" + codigoIATA + ".jpg";
+	    String ruta = "resources/aeropuertos/" + codigoIATA + ".jpg";
 	    ImageIcon imagen = new ImageIcon(ruta);
 	    return imagen;
 	}
