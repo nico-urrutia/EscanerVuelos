@@ -7,6 +7,8 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Image;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
 import javax.swing.BorderFactory;
@@ -20,6 +22,7 @@ import javax.swing.JPanel;
 
 import db.GestorBD;
 import domain.Aeropuerto;
+import domain.Vuelo;
 
 public class BuscarEscalas extends JFrame {
 	private static final long serialVersionUID = 1L;
@@ -66,7 +69,7 @@ public class BuscarEscalas extends JFrame {
 		panelTitulos.add(subtitulo, BorderLayout.SOUTH);
 		panelCabecera.add(panelTitulos);
 
-		// Tarjeta de búsqueda
+
 		JPanel contenedorCentro = new JPanel(new BorderLayout(0, 15));
 		contenedorCentro.setBackground(COLOR_FONDO);
 		contenedorCentro.setBorder(BorderFactory.createEmptyBorder(10, 24, 24, 24));
@@ -106,6 +109,20 @@ public class BuscarEscalas extends JFrame {
 		botonBuscar.setFont(new Font("SansSerif", Font.BOLD, 13));
 		botonBuscar.setFocusPainted(false);
 		botonBuscar.setCursor(new Cursor(Cursor.HAND_CURSOR));
+		
+		botonBuscar.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				int destinoIndex = destino.getSelectedIndex();
+				int origenIndex = origen.getSelectedIndex();
+				aeropuertoDestino = aeropuertos.get(destinoIndex);
+				aeropuertoOrigen = aeropuertos.get(origenIndex);
+				BuscaEscalasAlgoritmo algoritmo = new BuscaEscalasAlgoritmo(aeropuertoDestino, aeropuertoOrigen);
+				ArrayList<ArrayList<Vuelo>> escalas = algoritmo.getEscalas();//la arraylist de arraylists de vuelos que devuelve el algoritmo.
+				//hay que pensar como ponerlo bien en una tabla.
+			}
+		});
 
 		panelBusqueda.add(lblOrigen);
 		panelBusqueda.add(origen);
@@ -131,6 +148,6 @@ public class BuscarEscalas extends JFrame {
 		ArrayList<Aeropuerto> aeropuertos = new ArrayList<>();
 		GestorBD gestorBD = new GestorBD();
 		gestorBD.cargarAeropuertos(aeropuertos);
-		new BuscarEscalas(aeropuertos);
+	
 	}
 }
