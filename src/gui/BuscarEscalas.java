@@ -148,6 +148,7 @@ public class BuscarEscalas extends JFrame {
 		ArrayList<Aeropuerto> aeropuertos = new ArrayList<>();
 		GestorBD gestorBD = new GestorBD();
 		gestorBD.cargarAeropuertos(aeropuertos);
+		new BuscarEscalas(aeropuertos);
 	
 	}
 }
