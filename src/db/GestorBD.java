@@ -39,7 +39,7 @@ public class GestorBD {
 				rs.getString("pais"),
 				rs.getDouble("x"),
 				rs.getDouble("y"),
-				rs.getInt("numPistas"));
+				rs.getInt("numPitas"));
 				
 				aeropuertos.add(aeropuerto);
 			}
