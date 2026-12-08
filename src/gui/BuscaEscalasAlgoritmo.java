@@ -24,15 +24,14 @@ public class BuscaEscalasAlgoritmo {
 	
 		vuelos = new ArrayList<>();		
 		gestorBD.cargarVuelos(vuelos, aeropuertos, aerolineas, aviones);
-		Aeropuerto actual = origen;
 		ArrayList<Vuelo> escala = new ArrayList<Vuelo>();
-		BuscaEscalasAlgoritmoRec(destino, origen, escalas, actual, escala);
+		BuscaEscalasAlgoritmoRec(destino, origen, escalas, escala);
 			
 	}
 	
-	//Busca la escala de menor duracion, y con menos de 4 aeropuertos.
-	private ArrayList<ArrayList<Vuelo>> BuscaEscalasAlgoritmoRec(Aeropuerto destino, Aeropuerto origen, ArrayList<ArrayList<Vuelo>> escalas, Aeropuerto actual, ArrayList<Vuelo> escala) {
-		if(actual.equals(destino)) {
+	//Busca la escala de menor duracion, y con menos de o 4 aeropuertos.
+	private ArrayList<ArrayList<Vuelo>> BuscaEscalasAlgoritmoRec(Aeropuerto destino, Aeropuerto origen, ArrayList<ArrayList<Vuelo>> escalas , ArrayList<Vuelo> escala) {
+		if(origen.equals(destino)) {
 			escalas.add(new ArrayList<Vuelo>(escala));
 			return escalas;
 		}
@@ -40,14 +39,13 @@ public class BuscaEscalasAlgoritmo {
 			return null;
 		}
 		for(Vuelo v : vuelos) {
-			if(v.getAeropuertoOrigen().equals(actual)) {
+			if(v.getAeropuertoOrigen().equals(origen)) {
+				escala.add(v);
+				BuscaEscalasAlgoritmoRec(destino, v.getAeropuertoDestino(), escalas, escala);
+				escala.removeLast();
 								
 			}
 		}
-		
-		
-		
-		
 		return null;
 		
 		
