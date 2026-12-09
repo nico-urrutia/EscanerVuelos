@@ -29,9 +29,10 @@ public class MenuPrincipal extends JFrame {
 
 	private static final Color AZUL_OSCURO = new Color(16, 42, 67);
 	private static final Color GRIS_FONDO = new Color(244, 247, 251);
-	private static final Color AZUL_CLARO = new Color(182, 221, 255);
 	private static final Color VERDE_CLARO = new Color(185, 242, 220);
-	private static final Color AMARILLO_CLARO = new Color(255, 236, 190);
+	private static final Color COLOR_AEROPUERTOS = new Color(176, 58, 72); // Rojo vino (como tabla Aeropuertos)
+	private static final Color COLOR_VUELOS = new Color(55, 90, 180);      // Azul intenso (como tabla Vuelos)
+
 
 	public MenuPrincipal(ArrayList<Aeropuerto> aeropuertos, ArrayList<Vuelo> vuelos) {
 
@@ -71,16 +72,17 @@ public class MenuPrincipal extends JFrame {
 		tarjetas.setOpaque(false);
 		tarjetas.setBorder(new EmptyBorder(10, 30, 30, 30));
 
+		// En el constructor, cambia las llamadas así:
 		tarjetas.add(crearTarjeta("AEROPUERTOS", "Llegadas y salidas",
-				"resources/location.png", AZUL_CLARO,
+				"resources/location.png", "Ver  aeropuertos", COLOR_AEROPUERTOS,
 				e -> new VentanaInicial(aeropuertos, vuelos, "Aeropuertos")));
 
 		tarjetas.add(crearTarjeta("VUELOS", "Seguimiento en el mapa",
-				"resources/avion.png", VERDE_CLARO,
+				"resources/avion.png", "Ver  vuelos", COLOR_VUELOS,
 				e -> new VentanaInicial(aeropuertos, vuelos, "Vuelos")));
 
 		tarjetas.add(crearTarjeta("BUSCAR ESCALAS", "Rutas entre dos aeropuertos",
-				"resources/volando.png", AMARILLO_CLARO,
+				"resources/volando.png", "Calcular ruta", VERDE_CLARO,
 				e -> new BuscarEscalas(aeropuertos)));
 
 		principal.add(tarjetas, BorderLayout.CENTER);
@@ -96,13 +98,13 @@ public class MenuPrincipal extends JFrame {
 		setVisible(true);
 	}
 
-	// Tarjeta blanca con icono, título, descripción y botón "Abrir"
-	private JPanel crearTarjeta(String texto, String descripcion, String rutaIcono, Color color, ActionListener accion) {
+
+	private JPanel crearTarjeta(String texto, String descripcion, String rutaIcono, String textoBoton, Color color, ActionListener accion) {
 		JPanel tarjeta = new JPanel(new BorderLayout(0, 12));
 		tarjeta.setBackground(Color.WHITE);
-		tarjeta.setBorder(BorderFactory.createCompoundBorder(
+		tarjeta.setBorder(BorderFactory.createCompoundBorder(		//Ayuda de la IA
 				new LineBorder(new Color(210, 220, 230), 1, true),
-				new EmptyBorder(25, 15, 25, 15)));
+				new EmptyBorder(22, 18, 22, 18)));
 
 		// Icono arriba
 		Image img = new ImageIcon(rutaIcono).getImage().getScaledInstance(64, 64, Image.SCALE_SMOOTH);
@@ -126,11 +128,12 @@ public class MenuPrincipal extends JFrame {
 		tarjeta.add(centro, BorderLayout.CENTER);
 
 		// Botón abajo
-		JButton boton = new JButton("Abrir");
+		JButton boton = new JButton(textoBoton);
 		boton.setFont(new Font("Arial", Font.BOLD, 14));
-		boton.setForeground(AZUL_OSCURO);
+		boton.setForeground(Color.WHITE);
 		boton.setBackground(color);
 		boton.setOpaque(true);
+		boton.setBorderPainted(false);
 		boton.setBorder(new EmptyBorder(10, 15, 10, 15));
 		boton.setFocusPainted(false);
 		boton.addActionListener(accion);

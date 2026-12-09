@@ -255,7 +255,7 @@ public class VentanaInicial extends JFrame {
 			}
 		});
 		aplicarFiltrosAeropuertos(); // Para evitar que se renderize distinto al principio
-		comboBoxBusqueda.setSelectedItem(modoInicial); // Si viene "Vuelos", dispara el listener y cambia de modo
+		comboBoxBusqueda.setSelectedItem(modoInicial); // Si viene "Vuelos", ejecuta el listener y cambia de modo
 		tabla.setShowVerticalLines(false);
 		panelPrincipal.add(panelCentro, BorderLayout.CENTER);
 
