@@ -25,8 +25,8 @@ import domain.Aeropuerto;
 public class RegistroControlador extends JFrame {
     private static final long serialVersionUID = 1L;
     
-    // Contraseña maestra del responsable de controladores (puedes moverla a GestorBD o un archivo de configuración)
-    private static final String PASSWORD_MAESTRA = "ADMIN_ATC_2026";
+    // Contraseña maestra del responsable de controladores
+    private static final String PASSWORD_MAESTRA = "ADMIN_2026";
     
     private JTextField txtUsuario;
     private JPasswordField txtPassword;
