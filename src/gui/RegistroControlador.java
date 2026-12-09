@@ -2,6 +2,8 @@ package gui;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -35,60 +37,71 @@ public class RegistroControlador extends JFrame {
 
     public RegistroControlador(Aeropuerto aeropuerto) {
         setTitle("Registro - Nuevo Controlador Aéreo");
-        setSize(400, 270);
+        setSize(420, 290);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
-        setVisible(true);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         
         ImageIcon imagen = new ImageIcon("resources/logo.png");
         setIconImage(imagen.getImage());
 
-        Color colorFondo = new Color(235, 241, 248);
-        Color colorTexto = new Color(20, 45, 80);
+        // Paleta de colores "Torre de Control / Radar" SELECCIONADOS CON IA
+        Color colorFondo = new Color(18, 25, 38);           // Azul marino muy oscuro
+        Color colorTexto = new Color(226, 232, 240);        // Blanco hielo legible
+        Color colorFondoCampo = new Color(30, 41, 59);      // Azul pizarra para campos
+        Color colorBordeCampo = new Color(51, 65, 85);      // Borde sutil para campos
+        Color colorAlerta = new Color(248, 113, 113);       // Rojo coral suave para Clave Maestra
+        Color colorBtnPrimario = new Color(14, 165, 233);   // Cian radar vibrante
+        Color colorBtnSecundario = new Color(51, 65, 85);   // Gris azulado neutro
+
         getContentPane().setBackground(colorFondo);
 
-        JPanel panelCampos = new JPanel(new GridLayout(4, 2, 10, 10));
+        JPanel panelCampos = new JPanel(new GridLayout(4, 2, 12, 12));
         panelCampos.setBackground(colorFondo);
-        panelCampos.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        panelCampos.setBorder(BorderFactory.createEmptyBorder(15, 20, 10, 20));
 
         // 1. Nuevo Usuario / ID
         JLabel lblUsuario = new JLabel("Nuevo Usuario / ID");
         lblUsuario.setHorizontalAlignment(SwingConstants.CENTER);
         lblUsuario.setForeground(colorTexto);
+        lblUsuario.setFont(new Font("SansSerif", Font.BOLD, 12));
         panelCampos.add(lblUsuario);
 
         txtUsuario = new JTextField();
-        configurarCampoTexto(txtUsuario, colorTexto);
+        configurarCampoTexto(txtUsuario, colorFondoCampo, colorBordeCampo, colorBtnPrimario);
         panelCampos.add(txtUsuario);
 
         // 2. Nueva Contraseña
         JLabel lblPassword = new JLabel("Contraseña");
         lblPassword.setHorizontalAlignment(SwingConstants.CENTER);
         lblPassword.setForeground(colorTexto);
+        lblPassword.setFont(new Font("SansSerif", Font.BOLD, 12));
         panelCampos.add(lblPassword);
 
         txtPassword = new JPasswordField();
-        configurarCampoTexto(txtPassword, colorTexto);
+        configurarCampoTexto(txtPassword, colorFondoCampo, colorBordeCampo, colorBtnPrimario);
         panelCampos.add(txtPassword);
 
         // 3. Confirmar Contraseña
         JLabel lblConfirmar = new JLabel("Confirmar Contraseña");
         lblConfirmar.setHorizontalAlignment(SwingConstants.CENTER);
         lblConfirmar.setForeground(colorTexto);
+        lblConfirmar.setFont(new Font("SansSerif", Font.BOLD, 12));
         panelCampos.add(lblConfirmar);
 
         txtConfirmarPassword = new JPasswordField();
-        configurarCampoTexto(txtConfirmarPassword, colorTexto);
+        configurarCampoTexto(txtConfirmarPassword, colorFondoCampo, colorBordeCampo, colorBtnPrimario);
         panelCampos.add(txtConfirmarPassword);
 
         // 4. Contraseña Maestra del Responsable
         JLabel lblMaestra = new JLabel("Clave Maestra");
         lblMaestra.setHorizontalAlignment(SwingConstants.CENTER);
-        lblMaestra.setForeground(new Color(140, 30, 30)); // Ligero énfasis visual para seguridad
+        lblMaestra.setForeground(colorAlerta);
+        lblMaestra.setFont(new Font("SansSerif", Font.BOLD, 12));
         panelCampos.add(lblMaestra);
 
         txtPasswordMaestra = new JPasswordField();
-        configurarCampoTexto(txtPasswordMaestra, colorTexto);
+        configurarCampoTexto(txtPasswordMaestra, colorFondoCampo, colorBordeCampo, colorBtnPrimario);
         panelCampos.add(txtPasswordMaestra);
 
         add(panelCampos, BorderLayout.CENTER);
@@ -96,17 +109,30 @@ public class RegistroControlador extends JFrame {
         // Panel de Botones
         JPanel panelBotones = new JPanel();
         panelBotones.setBackground(colorFondo);
+        panelBotones.setBorder(BorderFactory.createEmptyBorder(0, 10, 15, 10));
 
         btnVolver = new JButton("Volver");
         btnVolver.setHorizontalAlignment(SwingConstants.CENTER);
-        btnVolver.setBackground(new Color(100, 120, 145));
-        btnVolver.setForeground(Color.BLACK);
+        btnVolver.setBackground(colorBtnSecundario);
+        btnVolver.setForeground(colorTexto);
+        btnVolver.setFont(new Font("SansSerif", Font.BOLD, 12));
+        btnVolver.setFocusPainted(false);
+        btnVolver.setBorderPainted(false);
+        btnVolver.setOpaque(true);
+        btnVolver.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnVolver.setBorder(BorderFactory.createEmptyBorder(8, 16, 8, 16));
         panelBotones.add(btnVolver);
 
         btnRegistrar = new JButton("Registrar Controlador");
         btnRegistrar.setHorizontalAlignment(SwingConstants.CENTER);
-        btnRegistrar.setBackground(new Color(20, 75, 140));
-        btnRegistrar.setForeground(Color.BLACK);
+        btnRegistrar.setBackground(colorBtnPrimario);
+        btnRegistrar.setForeground(Color.WHITE);
+        btnRegistrar.setFont(new Font("SansSerif", Font.BOLD, 12));
+        btnRegistrar.setFocusPainted(false);
+        btnRegistrar.setBorderPainted(false);
+        btnRegistrar.setOpaque(true);
+        btnRegistrar.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnRegistrar.setBorder(BorderFactory.createEmptyBorder(8, 16, 8, 16));
         panelBotones.add(btnRegistrar);
 
         add(panelBotones, BorderLayout.SOUTH);
@@ -132,14 +158,20 @@ public class RegistroControlador extends JFrame {
         txtPassword.addActionListener(e -> txtConfirmarPassword.requestFocusInWindow());
         txtConfirmarPassword.addActionListener(e -> txtPasswordMaestra.requestFocusInWindow());
         txtPasswordMaestra.addActionListener(e -> btnRegistrar.doClick());
+
+        setVisible(true);
     }
 
-    // Método auxiliar para mantener exactamente la estética de los campos del Login
-    private void configurarCampoTexto(JTextField campo, Color colorTexto) {
-        campo.setBackground(Color.WHITE);
-        campo.setForeground(colorTexto);
+    // Método auxiliar para mantener la estética oscura de los campos
+    private void configurarCampoTexto(JTextField campo, Color colorFondo, Color colorBorde, Color colorCursor) {
+        campo.setBackground(colorFondo);
+        campo.setForeground(Color.WHITE);
+        campo.setCaretColor(colorCursor);
         campo.setHorizontalAlignment(JTextField.CENTER);
-        campo.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        campo.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createLineBorder(colorBorde, 1),
+            BorderFactory.createEmptyBorder(5, 8, 5, 8)
+        ));
     }
 
     private void registrarNuevoControlador(Aeropuerto aeropuerto) {
