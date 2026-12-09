@@ -10,6 +10,7 @@ import domain.Aerolinea;
 import domain.Aeropuerto;
 import domain.Avion;
 import domain.Vuelo;
+import gui.MenuPrincipal;
 import gui.VentanaInicial;
 
 public class MainEscanerVuelos {
@@ -35,6 +36,6 @@ public class MainEscanerVuelos {
         } catch (Exception e) {
             e.printStackTrace();
         }
-		new VentanaInicial(aeropuertos, vuelos);
+		new MenuPrincipal(aeropuertos, vuelos);
 	}
 }
