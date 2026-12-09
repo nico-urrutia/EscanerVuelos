@@ -29,9 +29,9 @@ public class MenuPrincipal extends JFrame {
 
 	private static final Color AZUL_OSCURO = new Color(16, 42, 67);
 	private static final Color GRIS_FONDO = new Color(244, 247, 251);
-	private static final Color VERDE_CLARO = new Color(185, 242, 220);
-	private static final Color COLOR_AEROPUERTOS = new Color(176, 58, 72); // Rojo vino (como tabla Aeropuertos)
-	private static final Color COLOR_VUELOS = new Color(55, 90, 180);      // Azul intenso (como tabla Vuelos)
+	private static final Color COLOR_AEROPUERTOS = new Color(176, 58, 72); 
+	private static final Color COLOR_VUELOS = new Color(55, 90, 180);      
+	private static final Color COLOR_ESCALAS = new Color(34, 120, 82);
 
 
 	public MenuPrincipal(ArrayList<Aeropuerto> aeropuertos, ArrayList<Vuelo> vuelos) {
@@ -39,7 +39,7 @@ public class MenuPrincipal extends JFrame {
 		JPanel principal = new JPanel(new BorderLayout(0, 30));
 		principal.setBackground(GRIS_FONDO);
 
-		// ---------- Cabecera: logo + título ----------
+		// Cabecera: logo + título
 		JPanel cabecera = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 18));
 		cabecera.setBackground(AZUL_OSCURO);
 
@@ -67,7 +67,7 @@ public class MenuPrincipal extends JFrame {
 
 		principal.add(cabecera, BorderLayout.NORTH);
 
-		// ---------- Tarjetas ----------
+		//  Tarjetas
 		JPanel tarjetas = new JPanel(new GridLayout(1, 3, 25, 0));
 		tarjetas.setOpaque(false);
 		tarjetas.setBorder(new EmptyBorder(10, 30, 30, 30));
@@ -82,12 +82,14 @@ public class MenuPrincipal extends JFrame {
 				e -> new VentanaInicial(aeropuertos, vuelos, "Vuelos")));
 
 		tarjetas.add(crearTarjeta("BUSCAR ESCALAS", "Rutas entre dos aeropuertos",
-				"resources/volando.png", "Calcular ruta", VERDE_CLARO,
+				"resources/volando.png", "Calcular ruta", COLOR_ESCALAS,
 				e -> new BuscarEscalas(aeropuertos)));
 
 		principal.add(tarjetas, BorderLayout.CENTER);
+		
+	
 
-		// ---------- Ventana ----------
+		// Ventana
 		setContentPane(principal);
 		setTitle("Skyport Operations");
 		setSize(950, 470);
@@ -102,7 +104,7 @@ public class MenuPrincipal extends JFrame {
 	private JPanel crearTarjeta(String texto, String descripcion, String rutaIcono, String textoBoton, Color color, ActionListener accion) {
 		JPanel tarjeta = new JPanel(new BorderLayout(0, 12));
 		tarjeta.setBackground(Color.WHITE);
-		tarjeta.setBorder(BorderFactory.createCompoundBorder(		//Ayuda de la IA
+		tarjeta.setBorder(BorderFactory.createCompoundBorder(		// Ayuda de la IA
 				new LineBorder(new Color(210, 220, 230), 1, true),
 				new EmptyBorder(22, 18, 22, 18)));
 
