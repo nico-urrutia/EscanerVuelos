@@ -100,13 +100,13 @@ public class RegistroControlador extends JFrame {
         btnVolver = new JButton("Volver");
         btnVolver.setHorizontalAlignment(SwingConstants.CENTER);
         btnVolver.setBackground(new Color(100, 120, 145));
-        btnVolver.setForeground(Color.WHITE);
+        btnVolver.setForeground(Color.BLACK);
         panelBotones.add(btnVolver);
 
         btnRegistrar = new JButton("Registrar Controlador");
         btnRegistrar.setHorizontalAlignment(SwingConstants.CENTER);
         btnRegistrar.setBackground(new Color(20, 75, 140));
-        btnRegistrar.setForeground(Color.WHITE);
+        btnRegistrar.setForeground(Color.BLACK);
         panelBotones.add(btnRegistrar);
 
         add(panelBotones, BorderLayout.SOUTH);

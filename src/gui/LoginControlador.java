@@ -77,13 +77,13 @@ public class LoginControlador extends JFrame {
         btnLogin = new JButton("Acceder");
         btnLogin.setHorizontalAlignment(SwingConstants.CENTER);
         btnLogin.setBackground(new Color(20, 75, 140));
-        btnLogin.setForeground(Color.WHITE);
+        btnLogin.setForeground(Color.BLACK);
         panelBotones.add(btnLogin);
         
         JButton btnRegUsu = new JButton("Nuevo Usuario");
         btnRegUsu.setHorizontalAlignment(SwingConstants.CENTER);
         btnRegUsu.setBackground(new Color(20, 75, 140));
-        btnRegUsu.setForeground(Color.WHITE);
+        btnRegUsu.setForeground(Color.BLACK);
         panelBotones.add(btnRegUsu);
         
         add(panelBotones, BorderLayout.SOUTH);
