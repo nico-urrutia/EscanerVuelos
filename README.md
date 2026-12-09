@@ -6,3 +6,8 @@ Mejorar detalles del algoritmo(No valida si origen == destino ni contempla marge
       vuelos que crucen medianoche)
 
 -*Threads*: Hacer algo que esta flojisimo lo que tenemos
+
+
+-*Logger*: Añadir logger
+
+-*JUnit testing*: Añadir tests unitarios
