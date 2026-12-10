@@ -20,7 +20,7 @@ import java.sql.Statement;
 
 
 public class GestorBD {
-	private static final String SQLITE_FILE = "resources/skyport.db";//base de datos creada con Gemini 4 Neon
+	private static final String SQLITE_FILE = "resources/db/skyport.db";//base de datos creada con Gemini 4 Neon
     protected static final String CONNECTION_STRING = "jdbc:sqlite:" + SQLITE_FILE;
 
 
