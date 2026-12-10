@@ -214,10 +214,6 @@ public class PantallaLlegadasSalidas {
 		} else {
 			lista = aeropuerto.getLlegadas();
 		}
-		// Respaldo por si las listas del aeropuerto no están cargadas (ej. en pruebas)
-		if (lista == null || lista.isEmpty()) {
-			lista = this.vuelos;
-		}
 		new PantallaLlegadasSalidas(lista, aeropuerto, nuevoTipo);
 	}
 	
@@ -236,7 +232,7 @@ public class PantallaLlegadasSalidas {
 		return header;
 	};
 	
-	// Renderer para las celdas estilo panel LED
+	// Renderer para las celdas
 	TableCellRenderer miRendererCeldas = new DefaultTableCellRenderer() {
 		private static final long serialVersionUID = 1L;
 
@@ -251,7 +247,7 @@ public class PantallaLlegadasSalidas {
 			cell.setBorder(BorderFactory.createEmptyBorder(0, 12, 0, 12));
 			cell.setHorizontalAlignment(column == 1 ? SwingConstants.LEFT : SwingConstants.CENTER);
 
-			// Fondo alternado (efecto cebra) y selección
+			// Colores de fondo alternos
 			if (isSelected) {
 				cell.setBackground(seleccion);
 			} else {
@@ -272,7 +268,7 @@ public class PantallaLlegadasSalidas {
 				case 3: // PUERTA
 					cell.setForeground(amarilloLed);
 					break;
-				case 4: // ESTADO (Colores semánticos)
+				case 4: // ESTADO
 					if (texto.contains("TIEMPO")) {
 						cell.setForeground(colorATiempo);
 					} else if (texto.contains("RETRASADO")) {
