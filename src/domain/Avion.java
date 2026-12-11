@@ -3,7 +3,8 @@ package domain;
 import java.util.ArrayList;
 import java.util.Objects;
 
-public class Avion {
+public class Avion
+{
 	
 	private String matricula;
 	private String modelo;
@@ -13,7 +14,8 @@ public class Avion {
 	private ArrayList<Asiento> asientos;
 	private double speed;
 	
-	public Avion(String matricula, String modelo, Aerolinea aerolinea, Vuelo vuelo, boolean enVuelo, ArrayList<Asiento> asientos, double speed) {
+	public Avion(String matricula, String modelo, Aerolinea aerolinea, Vuelo vuelo, boolean enVuelo, ArrayList<Asiento> asientos, double speed)
+	{
 		super();
 		this.matricula = matricula;
 		this.modelo = modelo;
@@ -24,73 +26,106 @@ public class Avion {
 		this.speed = speed;
 	}
 
-	public Avion(String matricula, String modelo, Aerolinea aerolinea, Vuelo vuelo, boolean enVuelo, ArrayList<Asiento> asientos) {
+	public Avion(String matricula, String modelo, Aerolinea aerolinea, Vuelo vuelo, boolean enVuelo, ArrayList<Asiento> asientos)
+	{
 		this(matricula, modelo, aerolinea, vuelo, enVuelo, asientos, 0.25);
 	}
-	public String getMatricula() {
+	public String getMatricula()
+	{
 		return matricula;
 	}
-	public void setMatricula(String matricula) {
+	public void setMatricula(String matricula)
+	{
 		this.matricula = matricula;
 	}
-	public String getModelo() {
+	public String getModelo()
+	{
 		return modelo;
 	}
-	public void setModelo(String modelo) {
+	public void setModelo(String modelo)
+	{
 		this.modelo = modelo;
 	}
-	public int getCapacidad() {
+	public int getCapacidad()
+	{
 		return asientos.size();
 	}
 	
-	public Aerolinea getAerolinea() {
+	public Aerolinea getAerolinea()
+	{
 		return aerolinea;
 	}
-	public void setAerolinea(Aerolinea aerolinea) {
+	public void setAerolinea(Aerolinea aerolinea)
+	{
 		this.aerolinea = aerolinea;
 	}
-	public Vuelo getVuelo() {
+	public Vuelo getVuelo()
+	{
 		return vuelo;
 	}
-	public void setVuelo(Vuelo vuelo) {
+	public void setVuelo(Vuelo vuelo)
+	{
 		this.vuelo = vuelo;
 	}
-	public boolean isEnVuelo() {
+	public boolean isEnVuelo()
+	{
 		return enVuelo;
 	}
-	public void setEnVuelo(boolean enVuelo) {
+	public void setEnVuelo(boolean enVuelo)
+	{
 		this.enVuelo = enVuelo;
 	}
 	
-	public ArrayList<Asiento> getAsientos() {
+	public ArrayList<Asiento> getAsientos()
+	{
 		return asientos;
 	}
-	public void setAsientos(ArrayList<Asiento> asientos) {
+	public void setAsientos(ArrayList<Asiento> asientos)
+	{
 		this.asientos = asientos;
 	}
-	public double getSpeed() {
+	public double getSpeed()
+	{
 		return speed;
 	}
-	public void setSpeed(double speed) {
+	public void setSpeed(double speed)
+	{
 		this.speed = speed;
 	}
 	
 	
 	@Override
-	public int hashCode() {
+	public int hashCode()
+	{
 	    return Objects.hash(matricula);
 	}
 
 	@Override
-	public boolean equals(Object obj) {
-	    if (this == obj) return true;
-	    if (obj == null || getClass() != obj.getClass()) return false;
+	public boolean equals(Object obj)
+	{
+	    if (this == obj)
+	    {
+	        return true;
+	    }
+	    if (obj == null || getClass() != obj.getClass())
+	    {
+	        return false;
+	    }
 	    Avion other = (Avion) obj;
 	    return Objects.equals(matricula, other.matricula);
 	}
 	@Override
-	public String toString() {
-		return "Avion [matricula=" + matricula + ", modelo=" + modelo + ", capacidad=" + asientos.size() + ", enVuelo=" + enVuelo + "]";
+	public String toString()
+	{
+		return "Avion [matricula="
+				+ matricula
+				+ ", modelo="
+				+ modelo
+				+ ", capacidad="
+				+ asientos.size()
+				+ ", enVuelo="
+				+ enVuelo
+				+ "]";
 
 	}
 	

@@ -22,14 +22,16 @@ import javax.swing.SwingConstants;
 import db.GestorBD;
 import domain.Aeropuerto;
 
-public class LoginControlador extends JFrame {
+public class LoginControlador extends JFrame
+{
     private static final long serialVersionUID = 1L;
     private JTextField txtUsuario;
     private JPasswordField txtPassword;
     private JButton btnLogin;
 
     // Login para verificar que el usuario tiene credenciales de controlador aéreo
-    public LoginControlador(Aeropuerto aeropuerto) {
+    public LoginControlador(Aeropuerto aeropuerto)
+    {
         setTitle("Login - Controlador Aéreo");
         setSize(380, 210);
         setLocationRelativeTo(null);
@@ -40,12 +42,18 @@ public class LoginControlador extends JFrame {
         setIconImage(imagen.getImage());
 
         // Paleta de colores "Torre de Control / Radar"  SELECCIONADOS CON IA
-        Color colorFondo = new Color(18, 25, 38);           // Azul marino muy oscuro
-        Color colorTexto = new Color(226, 232, 240);        // Blanco hielo legible
-        Color colorFondoCampo = new Color(30, 41, 59);      // Azul pizarra para campos
-        Color colorBordeCampo = new Color(51, 65, 85);      // Borde sutil para campos
-        Color colorBtnPrimario = new Color(14, 165, 233);   // Cian radar vibrante
-        Color colorBtnSecundario = new Color(51, 65, 85);   // Gris azulado neutro
+        // Azul marino muy oscuro
+        Color colorFondo = new Color(18, 25, 38);
+        // Blanco hielo legible
+        Color colorTexto = new Color(226, 232, 240);
+        // Azul pizarra para campos
+        Color colorFondoCampo = new Color(30, 41, 59);
+        // Borde sutil para campos
+        Color colorBordeCampo = new Color(51, 65, 85);
+        // Cian radar vibrante
+        Color colorBtnPrimario = new Color(14, 165, 233);
+        // Gris azulado neutro
+        Color colorBtnSecundario = new Color(51, 65, 85);
 
         getContentPane().setBackground(colorFondo);
 
@@ -109,32 +117,39 @@ public class LoginControlador extends JFrame {
         add(panelBotones, BorderLayout.SOUTH);
 
         // Eventos
-        btnLogin.addActionListener(new ActionListener() {
+        btnLogin.addActionListener(new ActionListener()
+        {
             @Override
-            public void actionPerformed(ActionEvent e) {
+            public void actionPerformed(ActionEvent e)
+            {
                 comprobarCredenciales(aeropuerto);
             }
         });
 
-        btnRegUsu.addActionListener(new ActionListener() {
+        btnRegUsu.addActionListener(new ActionListener()
+        {
             @Override
-            public void actionPerformed(ActionEvent e) {
+            public void actionPerformed(ActionEvent e)
+            {
                 new RegistroControlador(aeropuerto);
                 dispose();
             }
         });
 
         // Ajustar funcionalidad ENTER para necesidades del panel
-        txtUsuario.addActionListener(e -> {
+        txtUsuario.addActionListener(e ->
+        {
             txtPassword.requestFocusInWindow();
         });
 
-        txtPassword.addActionListener(e -> {
+        txtPassword.addActionListener(e ->
+        {
             btnLogin.doClick();
         });
     }
 
-    private void configurarCampoTexto(JTextField campo, Color colorFondo, Color colorBorde, Color colorCursor) {
+    private void configurarCampoTexto(JTextField campo, Color colorFondo, Color colorBorde, Color colorCursor)
+    {
         campo.setBackground(colorFondo);
         campo.setForeground(Color.WHITE);
         campo.setCaretColor(colorCursor);
@@ -145,13 +160,17 @@ public class LoginControlador extends JFrame {
         ));
     }
 
-    private void comprobarCredenciales(Aeropuerto aeropuerto) {
+    private void comprobarCredenciales(Aeropuerto aeropuerto)
+    {
         String usuario = txtUsuario.getText().trim();
         String pass = new String(txtPassword.getPassword());
-        if (GestorBD.comprobarLogin(usuario, pass)) {
+        if (GestorBD.comprobarLogin(usuario, pass))
+        {
             new VentanaControlador(aeropuerto);
             dispose();
-        } else {
+        }
+        else
+        {
             JOptionPane.showMessageDialog(LoginControlador.this, "Usuario o contraseña incorrectos", "Error de Login", JOptionPane.ERROR_MESSAGE);
         }
     }

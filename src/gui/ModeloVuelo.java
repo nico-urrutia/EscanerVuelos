@@ -6,7 +6,8 @@ import javax.swing.table.DefaultTableModel;
 
 import domain.Vuelo;
 
-public class ModeloVuelo extends DefaultTableModel {
+public class ModeloVuelo extends DefaultTableModel
+{
 	
 	/**
 	 * 
@@ -15,49 +16,63 @@ public class ModeloVuelo extends DefaultTableModel {
 	private String[] columnas= {"Aerolinea", "Codigo del vuelo","Origen","Destino","Hora de salida","Hora de llegada","Estado"};
 	private List<Vuelo> vuelos;
 	
-	public ModeloVuelo(List<Vuelo> vuelos) {
+	public ModeloVuelo(List<Vuelo> vuelos)
+	{
 		this.vuelos = vuelos;
 	}
 	
-	public int getRowCount() {
-		if (vuelos == null) {
+	public int getRowCount()
+	{
+		if (vuelos == null)
+		{
 			return 0;
-		}else {
+		}
+		else
+		{
 		return vuelos.size();
 		}
 	}
 	
-	public int getColumnCount() {
+	public int getColumnCount()
+	{
 		return columnas.length;
 	}
 	
-	public boolean isCellEditable(int row, int column) {
+	public boolean isCellEditable(int row, int column)
+	{
 		return false;
 	}
 	
-	public String getColumnName(int column) {
+	public String getColumnName(int column)
+	{
 		return this.columnas[column];	
 	}
 	
-	public Object getValueAt(int row, int column) {
+	public Object getValueAt(int row, int column)
+	{
 		Vuelo vuelo = vuelos.get(row);
-		switch(column) {
+		switch(column)
+		{
 			case 0: return vuelo.getAerolinea().getCodigoIATA();
 			case 1: return vuelo.getCodVuelo();
 			case 2: return vuelo.getAeropuertoOrigen().getCodigoIATA();
 			case 3: return vuelo.getAeropuertoDestino().getCodigoIATA();
 			case 4: return vuelo.getHoraSalida();
 			case 5: return vuelo.getHoraLlegada();
-			case 6: if(vuelo.getAvion() != null) {
+			case 6: if(vuelo.getAvion() != null)
+			{
 				return vuelo.getAvion().isEnVuelo();
-			}else {
+			}
+			else
+			{
 				return false;
 			}	
 			default: return null;
 		}
 	}
 	
-	public Vuelo getVuelo(int fila) {
+	public Vuelo getVuelo(int fila)
+	{
 	    return vuelos.get(fila);
 	}
 	

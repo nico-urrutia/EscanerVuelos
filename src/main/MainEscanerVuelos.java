@@ -13,9 +13,11 @@ import domain.Vuelo;
 import gui.MenuPrincipal;
 import gui.VentanaInicial;
 
-public class MainEscanerVuelos {
+public class MainEscanerVuelos
+{
 
-	public static void main(String[] args) {
+	public static void main(String[] args)
+	{
 		GestorBD gestorBD = new GestorBD();
 		gestorBD.manejoUsuariosControladores();
 
@@ -31,9 +33,13 @@ public class MainEscanerVuelos {
 		ArrayList<Vuelo> vuelos = new ArrayList<>();		
 		gestorBD.cargarVuelos(vuelos, aeropuertos, aerolineas, aviones);
 		
-        try {//Apariencia mas parecida pa la del sistema operativo.
+        try
+        {
+            //Apariencia mas parecida pa la del sistema operativo.
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        } catch (Exception e) {
+        }
+        catch (Exception e)
+        {
             e.printStackTrace();
         }
 		new MenuPrincipal(aeropuertos, vuelos);

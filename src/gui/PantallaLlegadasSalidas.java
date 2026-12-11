@@ -35,7 +35,8 @@ import domain.Avion;
 import domain.EstadoVuelo;
 import domain.Vuelo;
 
-public class PantallaLlegadasSalidas {
+public class PantallaLlegadasSalidas
+{
 	private String modalidad;
 	private String[] columnas;
 	
@@ -49,18 +50,28 @@ public class PantallaLlegadasSalidas {
 	private JFrame ventana;
 	
 	// Paleta estilo panel mecánico / LED de aeropuerto (FIDS)      Colores seleccionados con IA
-	private final Color negroFondo     = new Color(12, 12, 14);     // Negro carbón profundo (fila par)
-	private final Color negroAlterno   = new Color(22, 22, 26);     // Gris muy oscuro (fila impar / efecto cebra)
-	private final Color negroOscuro    = new Color(8, 8, 10);       // Negro puro para cabeceras y texto sobre amarillo
-	private final Color amarilloLed    = new Color(255, 204, 0);    // Amarillo ámbar/LED clásico de aeropuerto
-	private final Color blancoHielo    = new Color(240, 240, 245);  // Blanco suave para textos secundarios
-	private final Color grisBorde      = new Color(45, 45, 52);     // Líneas divisoras sutiles
-	private final Color seleccion      = new Color(55, 48, 15);     // Resaltado ámbar oscuro al seleccionar fila
+	// Negro carbón profundo (fila par)
+	private final Color negroFondo     = new Color(12, 12, 14);
+	// Gris muy oscuro (fila impar / efecto cebra)
+	private final Color negroAlterno   = new Color(22, 22, 26);
+	// Negro puro para cabeceras y texto sobre amarillo
+	private final Color negroOscuro    = new Color(8, 8, 10);
+	// Amarillo ámbar/LED clásico de aeropuerto
+	private final Color amarilloLed    = new Color(255, 204, 0);
+	// Blanco suave para textos secundarios
+	private final Color blancoHielo    = new Color(240, 240, 245);
+	// Líneas divisoras sutiles
+	private final Color grisBorde      = new Color(45, 45, 52);
+	// Resaltado ámbar oscuro al seleccionar fila
+	private final Color seleccion      = new Color(55, 48, 15);
 
 	// Colores semánticos para la columna ESTADO
-	private final Color colorATiempo   = new Color(74, 222, 128);   // Verde LED
-	private final Color colorRetrasado = new Color(251, 146, 60);   // Naranja ámbar intenso
-	private final Color colorCancelado = new Color(248, 113, 113);  // Rojo coral brillante
+	// Verde LED
+	private final Color colorATiempo   = new Color(74, 222, 128);
+	// Naranja ámbar intenso
+	private final Color colorRetrasado = new Color(251, 146, 60);
+	// Rojo coral brillante
+	private final Color colorCancelado = new Color(248, 113, 113);
 	
 	// Declaración del panel y componentes
 	JPanel panelPrincipal = new JPanel(new BorderLayout());
@@ -68,7 +79,8 @@ public class PantallaLlegadasSalidas {
 	ImageIcon imagenAvion = new ImageIcon("resources/volando.png");
 
 	// Constructor
-	public PantallaLlegadasSalidas(List<Vuelo> vuelos, Aeropuerto aeropuerto, TipoInformacion tipoInfo) {
+	public PantallaLlegadasSalidas(List<Vuelo> vuelos, Aeropuerto aeropuerto, TipoInformacion tipoInfo)
+	{
 		
 		modalidad = (tipoInfo == TipoInformacion.SALIDAS) ? "Destino" : "Origen";
 		this.tipoInfo = tipoInfo;
@@ -79,8 +91,15 @@ public class PantallaLlegadasSalidas {
 		
 		// Crear label parte superior
 		titulo.setIcon(imagenAvion);
-		titulo.setText("  " + this.tipoInfo.toString() + "  |  " + this.aeropuerto.getNombre().toUpperCase() 
-				+ ", " + this.aeropuerto.getCiudad().toUpperCase() + " (" + this.aeropuerto.getCodigoIATA() + ")  ▾");
+		titulo.setText("  "
+				+ this.tipoInfo.toString()
+				+ "  |  "
+				+ this.aeropuerto.getNombre().toUpperCase() 
+				+ ", "
+				+ this.aeropuerto.getCiudad().toUpperCase()
+				+ " ("
+				+ this.aeropuerto.getCodigoIATA()
+				+ ")  ▾");
 		titulo.setBackground(amarilloLed);
 		titulo.setForeground(negroOscuro);
 		titulo.setFont(new Font("SansSerif", Font.BOLD, 16));
@@ -95,9 +114,11 @@ public class PantallaLlegadasSalidas {
 		));
 
 		// Añadir listener al título
-		titulo.addMouseListener(new MouseAdapter() {
+		titulo.addMouseListener(new MouseAdapter()
+		{
 			@Override
-			public void mouseClicked(MouseEvent e) {
+			public void mouseClicked(MouseEvent e)
+			{
 				String[] opciones = {"LLEGADAS", "SALIDAS"};
 				int seleccion = JOptionPane.showOptionDialog(
 						ventana,
@@ -110,19 +131,24 @@ public class PantallaLlegadasSalidas {
 						tipoInfo == TipoInformacion.SALIDAS ? "SALIDAS" : "LLEGADAS"
 				);
 				
-				if (seleccion == 0 && tipoInfo != TipoInformacion.LLEGADAS) {
+				if (seleccion == 0 && tipoInfo != TipoInformacion.LLEGADAS)
+				{
 					actualizarVista(TipoInformacion.LLEGADAS);
-				} else if (seleccion == 1 && tipoInfo != TipoInformacion.SALIDAS) {
+				}
+				else if (seleccion == 1 && tipoInfo != TipoInformacion.SALIDAS)
+				{
 					actualizarVista(TipoInformacion.SALIDAS);
 				}
 			}
 		});
 		
 		// Tabla de datos (modelo no editable para evitar modificaciones)
-		this.modelo = new DefaultTableModel(columnas, 0) {
+		this.modelo = new DefaultTableModel(columnas, 0)
+		{
 			private static final long serialVersionUID = 1L;
 			@Override
-			public boolean isCellEditable(int row, int column) {
+			public boolean isCellEditable(int row, int column)
+			{
 				return false;
 			}
 		};
@@ -146,11 +172,16 @@ public class PantallaLlegadasSalidas {
 		tabla.getTableHeader().setPreferredSize(new Dimension(0, 36));
 
 		// Ajustar proporciones de columnas
-		tabla.getColumnModel().getColumn(0).setPreferredWidth(90);  // HORA
-		tabla.getColumnModel().getColumn(1).setPreferredWidth(260); // DESTINO / ORIGEN
-		tabla.getColumnModel().getColumn(2).setPreferredWidth(100); // VUELO
-		tabla.getColumnModel().getColumn(3).setPreferredWidth(80);  // PUERTA
-		tabla.getColumnModel().getColumn(4).setPreferredWidth(150); // ESTADO
+		// HORA
+		tabla.getColumnModel().getColumn(0).setPreferredWidth(90);
+		// DESTINO / ORIGEN
+		tabla.getColumnModel().getColumn(1).setPreferredWidth(260);
+		// VUELO
+		tabla.getColumnModel().getColumn(2).setPreferredWidth(100);
+		// PUERTA
+		tabla.getColumnModel().getColumn(3).setPreferredWidth(80);
+		// ESTADO
+		tabla.getColumnModel().getColumn(4).setPreferredWidth(150);
 
 		// Configurar panel y ScrollPane
 		panelPrincipal.add(titulo, BorderLayout.NORTH);
@@ -168,7 +199,10 @@ public class PantallaLlegadasSalidas {
 		panelPrincipal.add(scrollPane, BorderLayout.CENTER);
 		
 		// ---------- Ventana ----------
-		ventana = new JFrame(this.tipoInfo.toString() + " (" + this.aeropuerto.getCodigoIATA() + ")");
+		ventana = new JFrame(this.tipoInfo.toString()
+				+ " ("
+				+ this.aeropuerto.getCodigoIATA()
+				+ ")");
 		ventana.setContentPane(panelPrincipal);
 		ventana.setSize(850, 560);
 		ventana.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -180,24 +214,33 @@ public class PantallaLlegadasSalidas {
 		this.hiloActualizacion = new HiloActualizacion();
 		hiloActualizacion.start();
 		
-		ventana.addWindowListener(new WindowAdapter() {
+		ventana.addWindowListener(new WindowAdapter()
+		{
 			@Override
-			public void windowClosed(WindowEvent e) {
+			public void windowClosed(WindowEvent e)
+			{
 				hiloActualizacion.detener();
 			}
 		});
 	}
 	
 	// Método para filtrar aviones
-	public List<Vuelo> filtrarVuelos(List<Vuelo> vuelos) {
+	public List<Vuelo> filtrarVuelos(List<Vuelo> vuelos)
+	{
 		List<Vuelo> vuelosFiltrados = new ArrayList<Vuelo>();
-		for (Vuelo vuelo : vuelos) {
-			if (this.tipoInfo == TipoInformacion.SALIDAS) {
-				if (vuelo.getAeropuertoOrigen().equals(this.aeropuerto)) {
+		for (Vuelo vuelo : vuelos)
+		{
+			if (this.tipoInfo == TipoInformacion.SALIDAS)
+			{
+				if (vuelo.getAeropuertoOrigen().equals(this.aeropuerto))
+				{
 					vuelosFiltrados.add(vuelo);
 				}
-			} else {
-				if (vuelo.getAeropuertoDestino().equals(this.aeropuerto)) {
+			}
+			else
+			{
+				if (vuelo.getAeropuertoDestino().equals(this.aeropuerto))
+				{
 					vuelosFiltrados.add(vuelo);
 				}
 			}
@@ -206,22 +249,29 @@ public class PantallaLlegadasSalidas {
 	}
 	
 	// Método cambio LLEGADAS : SALIDAS
-	private void actualizarVista(TipoInformacion nuevoTipo) {
+	private void actualizarVista(TipoInformacion nuevoTipo)
+	{
 		ventana.dispose();
 		List<Vuelo> lista;
-		if (nuevoTipo == TipoInformacion.SALIDAS) {
+		if (nuevoTipo == TipoInformacion.SALIDAS)
+		{
 			lista = aeropuerto.getSalidas();
-		} else {
+		}
+		else
+		{
 			lista = aeropuerto.getLlegadas();
 		}
 		new PantallaLlegadasSalidas(lista, aeropuerto, nuevoTipo);
 	}
 	
 	// Renderer para cabecera
-	TableCellRenderer miRendererHeader = (table, value, isSelected, hasFocus, row, column) -> {
+	TableCellRenderer miRendererHeader = (table, value, isSelected, hasFocus, row, column) ->
+	{
 		JLabel header = new JLabel(value != null ? value.toString().toUpperCase() : "");
 		header.setOpaque(true);
-		header.setHorizontalAlignment(column == 1 ? SwingConstants.LEFT : SwingConstants.CENTER);
+		header.setHorizontalAlignment(column == 1
+				? SwingConstants.LEFT
+				: SwingConstants.CENTER);
 		header.setBackground(negroOscuro);
 		header.setForeground(new Color(180, 180, 190));
 		header.setFont(new Font("Monospaced", Font.BOLD, 13));
@@ -233,49 +283,69 @@ public class PantallaLlegadasSalidas {
 	};
 	
 	// Renderer para las celdas
-	TableCellRenderer miRendererCeldas = new DefaultTableCellRenderer() {
+	TableCellRenderer miRendererCeldas = new DefaultTableCellRenderer()
+	{
 		private static final long serialVersionUID = 1L;
 
 		@Override
 		public Component getTableCellRendererComponent(
-				JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
+				JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column)
+		{
 			
 			JLabel cell = (JLabel) super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
 			String texto = value != null ? value.toString() : "";
 
 			cell.setFont(new Font("Monospaced", Font.BOLD, 14));
 			cell.setBorder(BorderFactory.createEmptyBorder(0, 12, 0, 12));
-			cell.setHorizontalAlignment(column == 1 ? SwingConstants.LEFT : SwingConstants.CENTER);
+			cell.setHorizontalAlignment(column == 1
+					? SwingConstants.LEFT
+					: SwingConstants.CENTER);
 
 			// Colores de fondo alternos
-			if (isSelected) {
+			if (isSelected)
+			{
 				cell.setBackground(seleccion);
-			} else {
+			}
+			else
+			{
 				cell.setBackground(row % 2 == 0 ? negroFondo : negroAlterno);
 			}
 
 			// Colores según la columna
-			switch (column) {
-				case 0: // HORA
+			switch (column)
+			{
+				// HORA
+				case 0:
 					cell.setForeground(blancoHielo);
 					break;
-				case 1: // DESTINO / ORIGEN
+				// DESTINO / ORIGEN
+				case 1:
 					cell.setForeground(amarilloLed);
 					break;
-				case 2: // CÓDIGO DE VUELO
+				// CÓDIGO DE VUELO
+				case 2:
 					cell.setForeground(blancoHielo);
 					break;
-				case 3: // PUERTA
+				// PUERTA
+				case 3:
 					cell.setForeground(amarilloLed);
 					break;
-				case 4: // ESTADO
-					if (texto.contains("TIEMPO")) {
+				// ESTADO
+				case 4:
+					if (texto.contains("TIEMPO"))
+					{
 						cell.setForeground(colorATiempo);
-					} else if (texto.contains("RETRASADO")) {
+					}
+					else if (texto.contains("RETRASADO"))
+					{
 						cell.setForeground(colorRetrasado);
-					} else if (texto.contains("CANCELADO")) {
+					}
+					else if (texto.contains("CANCELADO"))
+					{
 						cell.setForeground(colorCancelado);
-					} else {
+					}
+					else
+					{
 						cell.setForeground(amarilloLed);
 					}
 					break;
@@ -287,12 +357,14 @@ public class PantallaLlegadasSalidas {
 		}
 	};
 	
-	public enum TipoInformacion {
+	public enum TipoInformacion
+	{
 		SALIDAS, LLEGADAS
 	}
 	
 	// Programa principal para pruebas
-	public static void main(String[] args) {
+	public static void main(String[] args)
+	{
 		Aerolinea aerolinea = new Aerolinea(
 				"Iberia", "España", "IB",
 				new ArrayList<>(), new ArrayList<>());
@@ -397,33 +469,51 @@ public class PantallaLlegadasSalidas {
 		new PantallaLlegadasSalidas(vuelos, madrid, TipoInformacion.LLEGADAS);
 	}
 	
-	private void cargarDatosTabla() {
+	private void cargarDatosTabla()
+	{
 		this.vuelosFiltrados = filtrarVuelos(this.vuelos);
 		this.modelo.setRowCount(0);
-		for (Vuelo vuelo : this.vuelosFiltrados) {
+		for (Vuelo vuelo : this.vuelosFiltrados)
+		{
 			String puerta;
-			if (tipoInfo == TipoInformacion.SALIDAS) {
+			if (tipoInfo == TipoInformacion.SALIDAS)
+			{
 				puerta = aeropuerto.asignarPuerta(vuelo);
-			} else {
+			}
+			else
+			{
 				puerta = aeropuerto.asignarPuertaLlegada(vuelo);
 			}
-			if (puerta == null) 
+			if (puerta == null)
+			{
 				puerta = "-";
+			}
 			
 			String estado = vuelo.getEstado().toString().replace("_", " ");
 			
-			if (tipoInfo.equals(TipoInformacion.SALIDAS)) {
-				modelo.addRow(new Object[] {
+			if (tipoInfo.equals(TipoInformacion.SALIDAS))
+			{
+				modelo.addRow(new Object[]
+				{
 						vuelo.getHoraSalida(),
-						vuelo.getAeropuertoDestino().getCiudad().toUpperCase() + " (" + vuelo.getAeropuertoDestino().getCodigoIATA() + ")",
+						vuelo.getAeropuertoDestino().getCiudad().toUpperCase()
+						+ " ("
+						+ vuelo.getAeropuertoDestino().getCodigoIATA()
+						+ ")",
 						vuelo.getCodVuelo(),
 						puerta,
 						estado
 				});
-			} else {
-				modelo.addRow(new Object[] {
+			}
+			else
+			{
+				modelo.addRow(new Object[]
+				{
 						vuelo.getHoraLlegada(),
-						vuelo.getAeropuertoOrigen().getCiudad().toUpperCase() + " (" + vuelo.getAeropuertoOrigen().getCodigoIATA() + ")",
+						vuelo.getAeropuertoOrigen().getCiudad().toUpperCase()
+						+ " ("
+						+ vuelo.getAeropuertoOrigen().getCodigoIATA()
+						+ ")",
 						vuelo.getCodVuelo(),
 						puerta,
 						estado
@@ -432,24 +522,34 @@ public class PantallaLlegadasSalidas {
 		}
 	}
 
-	private class HiloActualizacion extends Thread {
+	private class HiloActualizacion extends Thread
+	{
 		private volatile boolean activo = true;
 		
-		public void detener() {
+		public void detener()
+		{
 			activo = false;
 			this.interrupt();
 		}
 		
 		@Override
-		public void run() {
-			while (activo) {
-				try {
+		public void run()
+		{
+			while (activo)
+			{
+				try
+				{
 					Thread.sleep(10000);
-				} catch (InterruptedException e) {
+				}
+				catch (InterruptedException e)
+				{
 					Thread.currentThread().interrupt();
 					break;
 				}
-				if (!activo) break;
+				if (!activo)
+				{
+					break;
+				}
 				SwingUtilities.invokeLater(() -> cargarDatosTabla());
 			}
 		}

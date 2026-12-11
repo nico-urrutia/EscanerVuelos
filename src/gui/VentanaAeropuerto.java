@@ -23,7 +23,8 @@ import javax.swing.border.LineBorder;
 import domain.Aeropuerto;
 import gui.PantallaLlegadasSalidas.TipoInformacion;
 
-public class VentanaAeropuerto extends JFrame {
+public class VentanaAeropuerto extends JFrame
+{
 
     private static final long serialVersionUID = 1L;
 
@@ -32,7 +33,8 @@ public class VentanaAeropuerto extends JFrame {
     private final Color verdeClaro = new Color(185, 242, 220);
     private final Color grisFondo = new Color(244, 247, 251);
 
-    public VentanaAeropuerto(Aeropuerto aeropuerto) {
+    public VentanaAeropuerto(Aeropuerto aeropuerto)
+    {
 
         // Panel principal
         JPanel principal = new JPanel(new BorderLayout(20, 25));
@@ -129,7 +131,8 @@ public class VentanaAeropuerto extends JFrame {
     }
 
     private void agregarDato(
-            JPanel panel, String etiqueta, String valor) {
+            JPanel panel, String etiqueta, String valor)
+    {
 
         JPanel fila = new JPanel(new BorderLayout(8, 0));
         fila.setBackground(Color.WHITE);
@@ -150,7 +153,8 @@ public class VentanaAeropuerto extends JFrame {
         panel.add(fila);
     }
 
-    private JButton crearBoton(String texto, Color color) {
+    private JButton crearBoton(String texto, Color color)
+    {
 
         JButton boton = new JButton(texto);
         boton.setFont(new Font("Arial", Font.BOLD, 25));
@@ -165,7 +169,8 @@ public class VentanaAeropuerto extends JFrame {
         return boton;
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
 
         Aeropuerto bio = new Aeropuerto("BIO", "Loiu", "Bilbao", "ES", 120, 80, 1);
                 new VentanaAeropuerto(bio);

@@ -6,7 +6,8 @@ import javax.swing.table.DefaultTableModel;
 
 import domain.Aeropuerto;
 
-public class ModeloAeropuerto extends DefaultTableModel {
+public class ModeloAeropuerto extends DefaultTableModel
+{
 	
 	/**
 	 * 
@@ -15,34 +16,44 @@ public class ModeloAeropuerto extends DefaultTableModel {
 	private List<Aeropuerto> aeropuertos;
 	private final String[] columnas= {"CodigoIATA","Nombre","Ciudad","Pais","x","y","Numero de pistas"};
 	
-	public ModeloAeropuerto(List<Aeropuerto> aeropuertos) {
+	public ModeloAeropuerto(List<Aeropuerto> aeropuertos)
+	{
 		this.aeropuertos=aeropuertos;
 	}
 	
 	
-	public int getRowCount() {
-		if (aeropuertos == null) {
+	public int getRowCount()
+	{
+		if (aeropuertos == null)
+		{
 			return 0;
-		}else {
+		}
+		else
+		{
 			return aeropuertos.size();
 		}
 	}
 	
-	public int getColumnCount() {
+	public int getColumnCount()
+	{
 		return columnas.length;
 	}
 	
-	public boolean isCellEditable(int row, int column) {
+	public boolean isCellEditable(int row, int column)
+	{
 		return false;
 	}
 	
-	public String getColumnName(int column) {
+	public String getColumnName(int column)
+	{
 		return this.columnas[column];	
 	}
 	
-	public Object getValueAt(int row, int column) {
+	public Object getValueAt(int row, int column)
+	{
 		Aeropuerto aeropuerto = aeropuertos.get(row);
-		switch(column) {
+		switch(column)
+		{
 			case 0: return aeropuerto.getCodigoIATA();
 			case 1: return aeropuerto.getNombre();
 			case 2: return aeropuerto.getCiudad();
@@ -54,7 +65,8 @@ public class ModeloAeropuerto extends DefaultTableModel {
 		}
 	}
 	
-	public Aeropuerto getAeropuerto(int fila) {
+	public Aeropuerto getAeropuerto(int fila)
+	{
 	    return aeropuertos.get(fila);
 	}
 	

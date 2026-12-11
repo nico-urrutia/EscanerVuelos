@@ -23,7 +23,8 @@ import javax.swing.border.LineBorder;
 import domain.Aeropuerto;
 import domain.Vuelo;
 
-public class MenuPrincipal extends JFrame {
+public class MenuPrincipal extends JFrame
+{
 
 	private static final long serialVersionUID = 1L;
 
@@ -34,7 +35,8 @@ public class MenuPrincipal extends JFrame {
 	private static final Color COLOR_ESCALAS = new Color(34, 120, 82);
 
 
-	public MenuPrincipal(ArrayList<Aeropuerto> aeropuertos, ArrayList<Vuelo> vuelos) {
+	public MenuPrincipal(ArrayList<Aeropuerto> aeropuertos, ArrayList<Vuelo> vuelos)
+	{
 
 		JPanel principal = new JPanel(new BorderLayout(0, 30));
 		principal.setBackground(GRIS_FONDO);
@@ -44,7 +46,8 @@ public class MenuPrincipal extends JFrame {
 		cabecera.setBackground(AZUL_OSCURO);
 
 		File archivoLogo = new File("resources/logo.png");
-		if (archivoLogo.exists()) {
+		if (archivoLogo.exists())
+		{
 			Image img = new ImageIcon(archivoLogo.getPath()).getImage()
 					.getScaledInstance(64, 64, Image.SCALE_SMOOTH);
 			cabecera.add(new JLabel(new ImageIcon(img)));
@@ -94,17 +97,20 @@ public class MenuPrincipal extends JFrame {
 		setTitle("Skyport Operations");
 		setSize(950, 470);
 		setResizable(false);
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // El menú es el que cierra la aplicación
+		// El menú es el que cierra la aplicación
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setLocationRelativeTo(null);
 		setIconImage(new ImageIcon("resources/logo.png").getImage());
 		setVisible(true);
 	}
 
 
-	private JPanel crearTarjeta(String texto, String descripcion, String rutaIcono, String textoBoton, Color color, ActionListener accion) {
+	private JPanel crearTarjeta(String texto, String descripcion, String rutaIcono, String textoBoton, Color color, ActionListener accion)
+	{
 		JPanel tarjeta = new JPanel(new BorderLayout(0, 12));
 		tarjeta.setBackground(Color.WHITE);
-		tarjeta.setBorder(BorderFactory.createCompoundBorder(		// Ayuda de la IA
+		// Ayuda de la IA
+		tarjeta.setBorder(BorderFactory.createCompoundBorder(
 				new LineBorder(new Color(210, 220, 230), 1, true),
 				new EmptyBorder(22, 18, 22, 18)));
 

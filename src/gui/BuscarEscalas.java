@@ -24,7 +24,8 @@ import db.GestorBD;
 import domain.Aeropuerto;
 import domain.Vuelo;
 
-public class BuscarEscalas extends JFrame {
+public class BuscarEscalas extends JFrame
+{
 	private static final long serialVersionUID = 1L;
 
 	private static final Color COLOR_FONDO = new Color(235, 241, 248);
@@ -37,12 +38,14 @@ public class BuscarEscalas extends JFrame {
 	private Aeropuerto aeropuertoOrigen;
 	private Aeropuerto aeropuertoDestino;
 
-	public BuscarEscalas(ArrayList<Aeropuerto> aeropuertos) {
+	public BuscarEscalas(ArrayList<Aeropuerto> aeropuertos)
+	{
 		this.aeropuertos = aeropuertos;
 
 		String[] aeropuertosOpciones = new String[aeropuertos.size()];
 		int i = 0;
-		for (Aeropuerto a : aeropuertos) {
+		for (Aeropuerto a : aeropuertos)
+		{
 			aeropuertosOpciones[i] = a.getCodigoIATA() + " - " + a.getNombre();
 			i++;
 		}
@@ -110,16 +113,19 @@ public class BuscarEscalas extends JFrame {
 		botonBuscar.setFocusPainted(false);
 		botonBuscar.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		
-		botonBuscar.addActionListener(new ActionListener() {
+		botonBuscar.addActionListener(new ActionListener()
+		{
 			
 			@Override
-			public void actionPerformed(ActionEvent e) {
+			public void actionPerformed(ActionEvent e)
+			{
 				int destinoIndex = destino.getSelectedIndex();
 				int origenIndex = origen.getSelectedIndex();
 				aeropuertoDestino = aeropuertos.get(destinoIndex);
 				aeropuertoOrigen = aeropuertos.get(origenIndex);
 				BuscaEscalasAlgoritmo algoritmo = new BuscaEscalasAlgoritmo(aeropuertoDestino, aeropuertoOrigen);
-				ArrayList<ArrayList<Vuelo>> escalas = algoritmo.getEscalas();//la arraylist de arraylists de vuelos que devuelve el algoritmo.
+				//la arraylist de arraylists de vuelos que devuelve el algoritmo.
+				ArrayList<ArrayList<Vuelo>> escalas = algoritmo.getEscalas();
 				//hay que pensar como ponerlo bien en una tabla.
 			}
 		});
@@ -144,7 +150,8 @@ public class BuscarEscalas extends JFrame {
 		setVisible(true);
 	}
 
-	public static void main(String[] args) {
+	public static void main(String[] args)
+	{
 		ArrayList<Aeropuerto> aeropuertos = new ArrayList<>();
 		GestorBD gestorBD = new GestorBD();
 		gestorBD.cargarAeropuertos(aeropuertos);

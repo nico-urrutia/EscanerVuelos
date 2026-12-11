@@ -22,7 +22,8 @@ import javax.swing.SwingConstants;
 import db.GestorBD;
 import domain.Aeropuerto;
 
-public class RegistroControlador extends JFrame {
+public class RegistroControlador extends JFrame
+{
     private static final long serialVersionUID = 1L;
     
     // Contraseña maestra del responsable de controladores
@@ -35,7 +36,8 @@ public class RegistroControlador extends JFrame {
     private JButton btnRegistrar;
     private JButton btnVolver;
 
-    public RegistroControlador(Aeropuerto aeropuerto) {
+    public RegistroControlador(Aeropuerto aeropuerto)
+    {
         setTitle("Registro - Nuevo Controlador Aéreo");
         setSize(420, 290);
         setLocationRelativeTo(null);
@@ -46,13 +48,20 @@ public class RegistroControlador extends JFrame {
         setIconImage(imagen.getImage());
 
         // Paleta de colores "Torre de Control / Radar" SELECCIONADOS CON IA
-        Color colorFondo = new Color(18, 25, 38);           // Azul marino muy oscuro
-        Color colorTexto = new Color(226, 232, 240);        // Blanco hielo legible
-        Color colorFondoCampo = new Color(30, 41, 59);      // Azul pizarra para campos
-        Color colorBordeCampo = new Color(51, 65, 85);      // Borde sutil para campos
-        Color colorAlerta = new Color(248, 113, 113);       // Rojo coral suave para Clave Maestra
-        Color colorBtnPrimario = new Color(14, 165, 233);   // Cian radar vibrante
-        Color colorBtnSecundario = new Color(51, 65, 85);   // Gris azulado neutro
+        // Azul marino muy oscuro
+        Color colorFondo = new Color(18, 25, 38);
+        // Blanco hielo legible
+        Color colorTexto = new Color(226, 232, 240);
+        // Azul pizarra para campos
+        Color colorFondoCampo = new Color(30, 41, 59);
+        // Borde sutil para campos
+        Color colorBordeCampo = new Color(51, 65, 85);
+        // Rojo coral suave para Clave Maestra
+        Color colorAlerta = new Color(248, 113, 113);
+        // Cian radar vibrante
+        Color colorBtnPrimario = new Color(14, 165, 233);
+        // Gris azulado neutro
+        Color colorBtnSecundario = new Color(51, 65, 85);
 
         getContentPane().setBackground(colorFondo);
 
@@ -138,16 +147,20 @@ public class RegistroControlador extends JFrame {
         add(panelBotones, BorderLayout.SOUTH);
 
         // Eventos de botones
-        btnRegistrar.addActionListener(new ActionListener() {
+        btnRegistrar.addActionListener(new ActionListener()
+        {
             @Override
-            public void actionPerformed(ActionEvent e) {
+            public void actionPerformed(ActionEvent e)
+            {
                 registrarNuevoControlador(aeropuerto);
             }
         });
 
-        btnVolver.addActionListener(new ActionListener() {
+        btnVolver.addActionListener(new ActionListener()
+        {
             @Override
-            public void actionPerformed(ActionEvent e) {
+            public void actionPerformed(ActionEvent e)
+            {
                 new LoginControlador(aeropuerto).setVisible(true);
                 dispose();
             }
@@ -163,7 +176,8 @@ public class RegistroControlador extends JFrame {
     }
 
     // Método auxiliar para mantener la estética oscura de los campos
-    private void configurarCampoTexto(JTextField campo, Color colorFondo, Color colorBorde, Color colorCursor) {
+    private void configurarCampoTexto(JTextField campo, Color colorFondo, Color colorBorde, Color colorCursor)
+    {
         campo.setBackground(colorFondo);
         campo.setForeground(Color.WHITE);
         campo.setCaretColor(colorCursor);
@@ -174,20 +188,26 @@ public class RegistroControlador extends JFrame {
         ));
     }
 
-    private void registrarNuevoControlador(Aeropuerto aeropuerto) {
+    private void registrarNuevoControlador(Aeropuerto aeropuerto)
+    {
         String usuario = txtUsuario.getText().trim();
         String pass = new String(txtPassword.getPassword());
         String confirmarPass = new String(txtConfirmarPassword.getPassword());
         String maestra = new String(txtPasswordMaestra.getPassword());
 
         // 1. Validar campos vacíos
-        if (usuario.isEmpty() || pass.isEmpty() || confirmarPass.isEmpty() || maestra.isEmpty()) {
+        if (usuario.isEmpty()
+                || pass.isEmpty()
+                || confirmarPass.isEmpty()
+                || maestra.isEmpty())
+        {
             JOptionPane.showMessageDialog(this, "Por favor, rellene todos los campos.", "Campos incompletos", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
         // 2. Validar contraseña maestra del responsable
-        if (!maestra.equals(PASSWORD_MAESTRA)) {
+        if (!maestra.equals(PASSWORD_MAESTRA))
+        {
             JOptionPane.showMessageDialog(this, "Contraseña maestra incorrecta. Autorización denegada.", "Error de Autorización", JOptionPane.ERROR_MESSAGE);
             txtPasswordMaestra.setText("");
             txtPasswordMaestra.requestFocusInWindow();
@@ -195,7 +215,8 @@ public class RegistroControlador extends JFrame {
         }
 
         // 3. Validar que ambas contraseñas coincidan
-        if (!pass.equals(confirmarPass)) {
+        if (!pass.equals(confirmarPass))
+        {
             JOptionPane.showMessageDialog(this, "Las contraseñas no coinciden.", "Error de Validación", JOptionPane.ERROR_MESSAGE);
             txtPassword.setText("");
             txtConfirmarPassword.setText("");
@@ -204,11 +225,16 @@ public class RegistroControlador extends JFrame {
         }
 
         // 4. Registrar en la Base de Datos
-        if (GestorBD.registrarControlador(usuario, pass)) {
-            JOptionPane.showMessageDialog(this, "Controlador '" + usuario + "' registrado correctamente.", "Registro Exitoso", JOptionPane.INFORMATION_MESSAGE);
+        if (GestorBD.registrarControlador(usuario, pass))
+        {
+            JOptionPane.showMessageDialog(this, "Controlador '"
+                    + usuario
+                    + "' registrado correctamente.", "Registro Exitoso", JOptionPane.INFORMATION_MESSAGE);
             new LoginControlador(aeropuerto).setVisible(true);
             dispose();
-        } else {
+        }
+        else
+        {
             JOptionPane.showMessageDialog(this, "No se pudo registrar el usuario (es posible que el ID ya exista).", "Error de Registro", JOptionPane.ERROR_MESSAGE);
         }
     }

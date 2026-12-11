@@ -28,7 +28,8 @@ import domain.Aeropuerto;
 import domain.EstadoVuelo;
 import domain.Vuelo;
 
-public class VentanaControlador extends JFrame {
+public class VentanaControlador extends JFrame
+{
     private static final long serialVersionUID = 1L;
     public GestorBD gestorBD;
     private Aeropuerto aeropuerto;
@@ -36,7 +37,8 @@ public class VentanaControlador extends JFrame {
     private JComboBox<String> comboTipo;
     private HiloControlAereo hiloControl;
 
-    public VentanaControlador(Aeropuerto aeropuerto) {
+    public VentanaControlador(Aeropuerto aeropuerto)
+    {
     	gestorBD = new GestorBD();
         this.aeropuerto = aeropuerto;
 
@@ -59,7 +61,8 @@ public class VentanaControlador extends JFrame {
         tabla.setRowHeight(36);
         tabla.setShowVerticalLines(false);
         
-        tabla.getTableHeader().setDefaultRenderer((table, value, isSelected, hasFocus, row, column) -> {
+        tabla.getTableHeader().setDefaultRenderer((table, value, isSelected, hasFocus, row, column) ->
+        {
             JLabel cabecera = new JLabel(value.toString(), JLabel.CENTER);
             cabecera.setOpaque(true);
             cabecera.setBackground(new Color(16, 42, 67));
@@ -69,16 +72,21 @@ public class VentanaControlador extends JFrame {
             return cabecera;
         });
 
-        TableCellRenderer renderer = (table, value, isSelected, hasFocus, row, column) -> {
+        TableCellRenderer renderer = (table, value, isSelected, hasFocus, row, column) ->
+        {
 
             // 1. Color de fondo de la fila: pares y impares distintos
             Color fondoFila;
-            if (row % 2 == 0) {
+            if (row % 2 == 0)
+            {
                 fondoFila = Color.WHITE;
-            } else {
+            }
+            else
+            {
                 fondoFila = new Color(232, 240, 252);
             }
-            if (isSelected) {
+            if (isSelected)
+            {
                 fondoFila = new Color(180, 205, 240);
             }
 
@@ -88,34 +96,53 @@ public class VentanaControlador extends JFrame {
             JLabel label = new JLabel();
             label.setHorizontalAlignment(JLabel.CENTER);
             label.setForeground(new Color(30, 41, 59));
-            if (value != null) {
+            if (value != null)
+            {
                 label.setText(value.toString());
             }
 
-            if (column == 5) {
+            if (column == 5)
+            {
                 // ESTADO: etiqueta con fondo y letra de colores según el estado
                 label.setOpaque(true);
                 label.setFont(label.getFont().deriveFont(Font.BOLD));
                 label.setBorder(BorderFactory.createEmptyBorder(4, 14, 4, 14));
 
-                if (value == EstadoVuelo.A_TIEMPO) {
-                    label.setBackground(new Color(198, 239, 206));   // verde claro
-                    label.setForeground(new Color(0, 97, 0));        // verde oscuro
-                } else if (value == EstadoVuelo.RETRASADO) {
-                    label.setBackground(new Color(255, 224, 178));   // naranja claro
-                    label.setForeground(new Color(191, 87, 0));      // naranja oscuro
-                } else if (value == EstadoVuelo.CANCELADO) {
-                    label.setBackground(new Color(255, 199, 206));   // rojo claro
-                    label.setForeground(new Color(156, 0, 6));       // rojo oscuro
+                if (value == EstadoVuelo.A_TIEMPO)
+                {
+                    // verde claro
+                    label.setBackground(new Color(198, 239, 206));
+                    // verde oscuro
+                    label.setForeground(new Color(0, 97, 0));
+                }
+                else if (value == EstadoVuelo.RETRASADO)
+                {
+                    // naranja claro
+                    label.setBackground(new Color(255, 224, 178));
+                    // naranja oscuro
+                    label.setForeground(new Color(191, 87, 0));
+                }
+                else if (value == EstadoVuelo.CANCELADO)
+                {
+                    // rojo claro
+                    label.setBackground(new Color(255, 199, 206));
+                    // rojo oscuro
+                    label.setForeground(new Color(156, 0, 6));
                 }
 
-            } else if (column == 6) {
+            }
+            else if (column == 6)
+            {
                 // PUERTA
-                if ("-".equals(value)) {
+                if ("-".equals(value))
+                {
                     label.setForeground(Color.GRAY);
-                } else {
+                }
+                else
+                {
                     label.setOpaque(true);
-                    label.setBackground(new Color(16, 42, 67));      // azul oscuro
+                    // azul oscuro
+                    label.setBackground(new Color(16, 42, 67));
                     label.setForeground(Color.WHITE);
                     label.setFont(new Font("Monospaced", Font.BOLD, 14));
                     label.setBorder(BorderFactory.createEmptyBorder(4, 16, 4, 16));  
@@ -155,9 +182,12 @@ public class VentanaControlador extends JFrame {
         hiloControl = new HiloControlAereo();
         hiloControl.start();
 
-        addWindowListener(new WindowAdapter() {		//Ayuda con la IA para el listener
+        addWindowListener(new WindowAdapter()
+        {
+            //Ayuda con la IA para el listener
             @Override
-            public void windowClosing(WindowEvent e) {
+            public void windowClosing(WindowEvent e)
+            {
                 hiloControl.detener();
             }
         });	
@@ -172,35 +202,48 @@ public class VentanaControlador extends JFrame {
         
     }
 
-    private boolean verSalidas() {
-        return "Salidas".equals(comboTipo.getSelectedItem());	//Con ayuda de la IA
+    private boolean verSalidas()
+    {
+        //Con ayuda de la IA
+        return "Salidas".equals(comboTipo.getSelectedItem());
     }
 
-    private void cargarTabla() {
+    private void cargarTabla()
+    {
     	    ArrayList<Vuelo> lista;
-    	    if (verSalidas()) {
+    	    if (verSalidas())
+    	    {
     	        lista = aeropuerto.getSalidas();
-    	    } else {
+    	    }
+    	    else
+    	    {
     	        lista = aeropuerto.getLlegadas();
     	    }
     	    tabla.setModel(new ModeloControlador(lista, verSalidas()));
     }
 
     // Devuelve el vuelo seleccionado, o null si no hay ninguno
-    private Vuelo vueloSeleccionado() {
+    private Vuelo vueloSeleccionado()
+    {
         int fila = tabla.getSelectedRow();
-        if (fila == -1) {
+        if (fila == -1)
+        {
             JOptionPane.showMessageDialog(this, "Selecciona un vuelo primero");
             return null;
         }
         return ((ModeloVuelo) tabla.getModel()).getVuelo(fila);
     }
 
-    public void cambiarEstado(EstadoVuelo nuevoEstado) {
+    public void cambiarEstado(EstadoVuelo nuevoEstado)
+    {
         Vuelo v = vueloSeleccionado();
-        if (v == null) return;
+        if (v == null)
+        {
+            return;
+        }
         v.setEstado(nuevoEstado);
-        if (nuevoEstado == EstadoVuelo.CANCELADO) {
+        if (nuevoEstado == EstadoVuelo.CANCELADO)
+        {
             v.getAeropuertoOrigen().liberarPuerta(v);
             v.getAeropuertoDestino().liberarPuertaLlegada(v);
         }
@@ -208,11 +251,16 @@ public class VentanaControlador extends JFrame {
         cargarTabla();
     }
 
-    private void asignarPuerta() {
+    private void asignarPuerta()
+    {
         Vuelo v = vueloSeleccionado();
-        if (v == null) return;
+        if (v == null)
+        {
+            return;
+        }
 
-        if (v.getEstado() == EstadoVuelo.CANCELADO) {
+        if (v.getEstado() == EstadoVuelo.CANCELADO)
+        {
             JOptionPane.showMessageDialog(this, "El vuelo " + v.getCodVuelo()
                     + " está cancelado, no se le puede asignar puerta");
             return;
@@ -220,49 +268,71 @@ public class VentanaControlador extends JFrame {
         
 
         String puerta;
-        if (verSalidas()) {
+        if (verSalidas())
+        {
             puerta = aeropuerto.asignarPuerta(v);
-        } else {
+        }
+        else
+        {
             puerta = aeropuerto.asignarPuertaLlegada(v);
         }
 
-        if (puerta == null) {
+        if (puerta == null)
+        {
             JOptionPane.showMessageDialog(this, "No quedan puertas libres");
-        } else {
-            JOptionPane.showMessageDialog(this, "Vuelo " + v.getCodVuelo() + " → puerta " + puerta);
+        }
+        else
+        {
+            JOptionPane.showMessageDialog(this, "Vuelo "
+                    + v.getCodVuelo()
+                    + " → puerta "
+                    + puerta);
             cargarTabla();
         }
     }
     
-    private class HiloControlAereo extends Thread {
+    private class HiloControlAereo extends Thread
+    {
 
         private volatile boolean activo = true;
 
 
 
-        public void detener() {
+        public void detener()
+        {
             activo = false;
             this.interrupt();
         }
 
         @Override
-        public void run() {
+        public void run()
+        {
             Random random = new Random();
 
-            while (activo) {
-                try {
+            while (activo)
+            {
+                try
+                {
                     Thread.sleep(3000);
-                } catch (InterruptedException e) {
+                }
+                catch (InterruptedException e)
+                {
                 	Thread.currentThread().interrupt();
                     break;
                 }
-                if (!activo) break;
+                if (!activo)
+                {
+                    break;
+                }
 
                 ArrayList<Vuelo> vuelos = new ArrayList<>();
                 vuelos.addAll(aeropuerto.getSalidas());
                 vuelos.addAll(aeropuerto.getLlegadas());
 
-                if (vuelos.isEmpty()) continue;
+                if (vuelos.isEmpty())
+                {
+                    continue;
+                }
 
                 Vuelo vuelo = vuelos.get(random.nextInt(vuelos.size()));
                 String mensaje = null;
@@ -272,32 +342,54 @@ public class VentanaControlador extends JFrame {
                 EstadoVuelo nuevoEstado = estados[random.nextInt(estados.length)];
 
                 // Si sale un estado distinto al actual (por ejemplo con un 40% de probabilidad)
-                if (nuevoEstado != vuelo.getEstado() && random.nextInt(100) < 40) {
+                if (nuevoEstado != vuelo.getEstado() && random.nextInt(100) < 40)
+                {
                     vuelo.setEstado(nuevoEstado);
-                    mensaje = "Aviso radar: vuelo " + vuelo.getCodVuelo() + " cambia a " + nuevoEstado;
+                    mensaje = "Aviso radar: vuelo "
+                            + vuelo.getCodVuelo()
+                            + " cambia a "
+                            + nuevoEstado;
 
-                    if (nuevoEstado == EstadoVuelo.CANCELADO) {
+                    if (nuevoEstado == EstadoVuelo.CANCELADO)
+                    {
                         vuelo.getAeropuertoOrigen().liberarPuerta(vuelo);
                         vuelo.getAeropuertoDestino().liberarPuertaLlegada(vuelo);
                     }
-                } else if (vuelo.getEstado() != EstadoVuelo.CANCELADO) {
+                }
+                else if (vuelo.getEstado() != EstadoVuelo.CANCELADO)
+                {
                     // Si no cambió de estado y no está cancelado, intenta asignarle una puerta si le falta
-                    if (aeropuerto.getSalidas().contains(vuelo) && vuelo.getPuertaEmbarque() == null) {
+                    if (aeropuerto.getSalidas().contains(vuelo)
+                            && vuelo.getPuertaEmbarque() == null)
+                    {
                         String puerta = aeropuerto.asignarPuerta(vuelo);
-                        if (puerta != null) {
-                            mensaje = "Asignación automática: vuelo " + vuelo.getCodVuelo() + " -> puerta " + puerta;
+                        if (puerta != null)
+                        {
+                            mensaje = "Asignación automática: vuelo "
+                                    + vuelo.getCodVuelo()
+                                    + " -> puerta "
+                                    + puerta;
                         }
-                    } else if (aeropuerto.getLlegadas().contains(vuelo) && vuelo.getPuertaLlegada() == null) {
+                    }
+                    else if (aeropuerto.getLlegadas().contains(vuelo)
+                            && vuelo.getPuertaLlegada() == null)
+                    {
                         String puerta = aeropuerto.asignarPuertaLlegada(vuelo);
-                        if (puerta != null) {
-                            mensaje = "Asignación automática: llegada " + vuelo.getCodVuelo() + " -> puerta " + puerta;
+                        if (puerta != null)
+                        {
+                            mensaje = "Asignación automática: llegada "
+                                    + vuelo.getCodVuelo()
+                                    + " -> puerta "
+                                    + puerta;
                         }
                     }
                 }
 
-                if (mensaje != null) {
+                if (mensaje != null)
+                {
                     System.out.println(mensaje);
-                    SwingUtilities.invokeLater(() -> {
+                    SwingUtilities.invokeLater(() ->
+                    {
                     	gestorBD.cambiarEstadoVuelo(vuelo, vuelo.getEstado());
                         cargarTabla();
                     });

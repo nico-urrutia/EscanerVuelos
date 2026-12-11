@@ -2,14 +2,16 @@ package domain;
 
 import java.util.Objects;
 
-public class Equipaje {
+public class Equipaje
+{
 
 	private String id;
 	private float peso;
 	private Pasajero pasajero;
 	private Vuelo vuelo;
 
-	public Equipaje(String id, float peso, Pasajero pasajero, Vuelo vuelo) {
+	public Equipaje(String id, float peso, Pasajero pasajero, Vuelo vuelo)
+	{
 		super();
 		this.id = id;
 		this.peso = peso;
@@ -17,57 +19,74 @@ public class Equipaje {
 		this.vuelo = vuelo;
 	}
 
-	public String getId() {
+	public String getId()
+	{
 		return id;
 	}
 
-	public void setId(String id) {
+	public void setId(String id)
+	{
 		this.id = id;
 	}
 
-	public float getPeso() {
+	public float getPeso()
+	{
 		return peso;
 	}
 
-	public void setPeso(float peso) {
+	public void setPeso(float peso)
+	{
 		this.peso = peso;
 	}
 
-	public Pasajero getPasajero() {
+	public Pasajero getPasajero()
+	{
 		return pasajero;
 	}
 
-	public void setPasajero(Pasajero pasajero) {
+	public void setPasajero(Pasajero pasajero)
+	{
 		this.pasajero = pasajero;
 	}
 
-	public Vuelo getVuelo() {
+	public Vuelo getVuelo()
+	{
 		return vuelo;
 	}
 
-	public void setVuelo(Vuelo vuelo) {
+	public void setVuelo(Vuelo vuelo)
+	{
 		this.vuelo = vuelo;
 	}
 
 	@Override
-	public int hashCode() {
+	public int hashCode()
+	{
 		return Objects.hash(id);
 	}
 
 	@Override
-	public boolean equals(Object obj) {
+	public boolean equals(Object obj)
+	{
 		if (this == obj)
+		{
 			return true;
+		}
 		if (obj == null)
+		{
 			return false;
+		}
 		if (getClass() != obj.getClass())
+		{
 			return false;
+		}
 		Equipaje other = (Equipaje) obj;
 		return Objects.equals(id, other.id);
 	}
 
 	@Override
-	public String toString() {
+	public String toString()
+	{
 		return "Equipaje [id=" + id + ", peso=" + peso + "]";
 
 	}

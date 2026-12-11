@@ -4,7 +4,8 @@ import java.util.List;
 
 import domain.Vuelo;
 
-public class ModeloControlador extends ModeloVuelo {
+public class ModeloControlador extends ModeloVuelo
+{
     private static final long serialVersionUID = 1L;
 
     private String[] columnasControl = { "Vuelo", "Origen", "Destino",
@@ -13,40 +14,50 @@ public class ModeloControlador extends ModeloVuelo {
 
     private boolean salidas;
 
-    public ModeloControlador(List<Vuelo> vuelos, boolean salidas) {
+    public ModeloControlador(List<Vuelo> vuelos, boolean salidas)
+    {
         super(vuelos);
         this.listaVuelos = vuelos;
         this.salidas = salidas;
     }
 
     @Override
-    public int getColumnCount() {
+    public int getColumnCount()
+    {
         return columnasControl.length;
     }
 
     @Override
-    public String getColumnName(int column) {
+    public String getColumnName(int column)
+    {
         return columnasControl[column];
     }
 
     @Override
-    public Object getValueAt(int row, int column) {
+    public Object getValueAt(int row, int column)
+    {
         Vuelo vuelo = listaVuelos.get(row);
-        switch (column) {
+        switch (column)
+        {
             case 0: return vuelo.getCodVuelo();
             case 1: return vuelo.getAeropuertoOrigen().getCodigoIATA();
             case 2: return vuelo.getAeropuertoDestino().getCodigoIATA();
             case 3: return vuelo.getHoraSalida();
             case 4: return vuelo.getHoraLlegada();
             case 5: return vuelo.getEstado();
-            case 6: {
+            case 6:
+            {
                 String puerta;
-                if (salidas) {
+                if (salidas)
+                {
                     puerta = vuelo.getPuertaEmbarque();
-                } else {
+                }
+                else
+                {
                     puerta = vuelo.getPuertaLlegada();
                 }
-                if (puerta != null) {
+                if (puerta != null)
+                {
                     return puerta;
                 }
                 return "-";
