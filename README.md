@@ -7,6 +7,7 @@ Mejorar detalles del algoritmo(No valida si origen == destino ni contempla marge
 
 -*Threads*: Hacer algo que esta flojisimo lo que tenemos
 
+-*IObserver*: Añadir IObserver a las ventanas, para que se actualicen con la base de datos.
 
 -*Logger*: Añadir logger
 
