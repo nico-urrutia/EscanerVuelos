@@ -154,7 +154,9 @@ public class GestorBD
 	    String sqlSelect = "SELECT * FROM aerolinea";
 
 	    try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
+	    		
 	         PreparedStatement pst = con.prepareStatement(sqlSelect);
+	    		
 	         ResultSet rs = pst.executeQuery())
 	    {
 
@@ -162,7 +164,9 @@ public class GestorBD
 	        {
 
 	            String nombre = rs.getString("nombre");
+	            
 	            String pais = rs.getString("pais");
+	            
 	            String codigoIATA = rs.getString("codigoIATA");
 
 	            Aerolinea aerolinea = new Aerolinea(
@@ -191,19 +195,28 @@ public class GestorBD
 	public boolean cargarAviones(ArrayList<Avion> aviones)
 	{
 		String sqlSelect = "SELECT * FROM avion";
+		
 		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
+				
 				PreparedStatement pst = con.prepareStatement(sqlSelect))
 		{
 			ResultSet rs = pst.executeQuery();
+			
 			while(rs.next())
 			{
 				String matricula = rs.getString("matricula");
+				
 				String modelo = rs.getString("modelo");
+				
 				boolean enVuelo = rs.getBoolean("enVuelo");
+				
 				double speed = rs.getDouble("speed");
+				
 				Avion avion = new Avion(matricula, modelo, null, null, enVuelo, new ArrayList<>(), speed);
+				
 				aviones.add(avion);
 			}
+			
 			rs.close();
 		}
 		catch (Exception e)
@@ -287,11 +300,14 @@ public class GestorBD
 	public boolean cambiarEstadoVuelo(Vuelo vuelo, EstadoVuelo nuevoEstado)
 	{
 		String sqlUpdate = "UPDATE vuelo SET estado = ? WHERE codVuelo = ?";
+		
 		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
+				
 			PreparedStatement pst = con.prepareStatement(sqlUpdate))
 		{	
 			
 			pst.setString(1, nuevoEstado.name());
+			
 			pst.setString(2, vuelo.getCodVuelo());
 			
 			int filasCambiadas = pst.executeUpdate();
