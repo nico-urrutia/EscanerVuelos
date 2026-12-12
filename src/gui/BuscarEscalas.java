@@ -170,7 +170,7 @@ public class BuscarEscalas extends JFrame
         );
 
         tablaResultados.setAutoResizeMode(
-                JTable.AUTO_RESIZE_OFF
+        		JTable.AUTO_RESIZE_SUBSEQUENT_COLUMNS
         );
 
         tablaResultados.getColumnModel()
