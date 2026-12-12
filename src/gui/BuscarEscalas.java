@@ -9,7 +9,13 @@ import java.awt.Font;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.time.Duration;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
 
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
@@ -140,10 +146,10 @@ public class BuscarEscalas extends JFrame
         );
 
         String[] columnas = {
-                "Nº",
                 "Aeropuertos de la ruta",
                 "Vuelos",
                 "Horarios",
+                "Duración total",
                 "Número de escalas"
         };
 
@@ -174,19 +180,19 @@ public class BuscarEscalas extends JFrame
         );
 
         tablaResultados.getColumnModel()
-                .getColumn(0).setPreferredWidth(45);
+                .getColumn(0).setPreferredWidth(300);
 
         tablaResultados.getColumnModel()
-                .getColumn(1).setPreferredWidth(260);
+                .getColumn(1).setPreferredWidth(150);
 
         tablaResultados.getColumnModel()
-                .getColumn(2).setPreferredWidth(150);
+                .getColumn(2).setPreferredWidth(230);
 
         tablaResultados.getColumnModel()
-                .getColumn(3).setPreferredWidth(230);
+                .getColumn(3).setPreferredWidth(120);
 
         tablaResultados.getColumnModel()
-                .getColumn(4).setPreferredWidth(140);
+                .getColumn(4).setPreferredWidth(110);
 
         tablaResultados.getTableHeader().setFont(
                 new Font("SansSerif", Font.BOLD, 12)
@@ -279,8 +285,12 @@ public class BuscarEscalas extends JFrame
                     return;
                 }
 
+                // Aquí se guardan las filas antes de ordenarlas.
+                // Cada fila lleva al final la duración (sin formatear)
+                // para poder ordenar por ella.
+                ArrayList<Object[]> filas = new ArrayList<>();
+
                 // Recorrer las rutas.
-                int numeroRuta = 1;
                 for (ArrayList<Vuelo> ruta : escalas)
                 {
                     if (ruta == null || ruta.isEmpty())
@@ -294,14 +304,16 @@ public class BuscarEscalas extends JFrame
                     StringBuilder horariosRuta =
                             new StringBuilder();
 
+                    // Primera ciudad de la ruta (origen).
                     aeropuertosRuta.append(
                             ruta.get(0)
                                     .getAeropuertoOrigen()
-                                    .getCodigoIATA()
+                                    .getCiudad()
                     );
 
-                    int diasExtra = 0;
-                    java.time.LocalTime horaAnterior = null;
+                    LocalDateTime inicioRuta = null;
+                    LocalDateTime llegadaAnterior = null;
+                    long diaMostrado = 0;
 
                     // Recorrer los vuelos de la ruta.
                     for (int i = 0; i < ruta.size(); i++)
@@ -311,46 +323,120 @@ public class BuscarEscalas extends JFrame
                         aeropuertosRuta.append(" → ");
                         aeropuertosRuta.append(
                                 vuelo.getAeropuertoDestino()
-                                        .getCodigoIATA()
+                                        .getCiudad()
                         );
-                        
-                        // Añadir el código del vuelo.
+
                         if (i > 0)
                         {
                             vuelosRuta.append(" / ");
                             horariosRuta.append(" | ");
                         }
-
                         vuelosRuta.append(vuelo.getCodVuelo());
 
-                        // 1. Comprobar si cambia de día durante la espera antes de salir
+                        // Calcular fecha y hora de salida.
+                        LocalDateTime salida;
+                        if (llegadaAnterior == null)
+                        {
+                            salida = LocalDateTime.of(
+                                    LocalDate.of(2000, 1, 1),
+                                    vuelo.getHoraSalida()
+                            );
+                            inicioRuta = salida;
+                        }
+                        else
+                        {
+                            salida = LocalDateTime.of(
+                                    llegadaAnterior.toLocalDate(),
+                                    vuelo.getHoraSalida()
+                            );
+                            if (salida.isBefore(llegadaAnterior))
+                            {
+                                salida = salida.plusDays(1);
+                            }
+                        }
+
+                        // Calcular fecha y hora de llegada.
+                        LocalDateTime llegada = LocalDateTime.of(
+                                salida.toLocalDate(),
+                                vuelo.getHoraLlegada()
+                        );
+                        if (llegada.isBefore(salida))
+                        {
+                            llegada = llegada.plusDays(1);
+                        }
+
+                        // Días respecto al día de salida de la ruta.
+                        long diasSalida = ChronoUnit.DAYS.between(
+                                inicioRuta.toLocalDate(),
+                                salida.toLocalDate()
+                        );
+                        long diasLlegada = ChronoUnit.DAYS.between(
+                                inicioRuta.toLocalDate(),
+                                llegada.toLocalDate()
+                        );
+
+                        // El "(+Nd)" solo se escribe cuando cambia el día
+                        // respecto al último que se mostró.
                         horariosRuta.append(vuelo.getHoraSalida());
-                        if (horaAnterior != null && vuelo.getHoraSalida().isBefore(horaAnterior))
+                        if (diasSalida > diaMostrado)
                         {
-                            diasExtra++;
-                            horariosRuta.append(" (+").append(diasExtra).append("d)");
+                            horariosRuta.append(" (+")
+                                    .append(diasSalida).append("d)");
+                            diaMostrado = diasSalida;
+                        }
+                        horariosRuta.append(" - ")
+                                .append(vuelo.getHoraLlegada());
+                        if (diasLlegada > diaMostrado)
+                        {
+                            horariosRuta.append(" (+")
+                                    .append(diasLlegada).append("d)");
+                            diaMostrado = diasLlegada;
                         }
 
-                        // 2. Comprobar si cambia de día durante el propio vuelo
-                        horariosRuta.append(" - ").append(vuelo.getHoraLlegada());
-                        if (vuelo.getHoraLlegada().isBefore(vuelo.getHoraSalida()))
-                        {
-                            diasExtra++;
-                            horariosRuta.append(" (+").append(diasExtra).append("d)");
-                        }
-
-                        horaAnterior = vuelo.getHoraLlegada();
+                        llegadaAnterior = llegada;
                     }
 
+                    // Duración total: desde la primera salida
+                    // hasta la llegada al aeropuerto final.
+                    Duration duracionTotal =
+                            Duration.between(inicioRuta, llegadaAnterior);
+
                     int numeroEscalas = ruta.size() - 1;
-                    modeloTabla.addRow(new Object[] {
-                            numeroRuta,
+                    Object textoEscalas;
+                    if (numeroEscalas == 0)
+                    {
+                        textoEscalas = "Directo";
+                    }
+                    else
+                    {
+                        textoEscalas = numeroEscalas;
+                    }
+
+                    filas.add(new Object[] {
                             aeropuertosRuta.toString(),
                             vuelosRuta.toString(),
                             horariosRuta.toString(),
-                            numeroEscalas
+                            formatearDuracion(duracionTotal),
+                            textoEscalas,
+                            duracionTotal
                     });
-                    numeroRuta++;
+                }
+
+                // Ordenar de menor a mayor duración total.
+                filas.sort(new Comparator<Object[]>()
+                {
+                    @Override
+                    public int compare(Object[] a, Object[] b)
+                    {
+                        return ((Duration) a[5]).compareTo((Duration) b[5]);
+                    }
+                });
+
+                // Añadir las filas ya ordenadas a la tabla
+                // (sin la duración sin formatear del final).
+                for (Object[] fila : filas)
+                {
+                    modeloTabla.addRow(Arrays.copyOf(fila, 5));
                 }
 
                 // Actualizar el mensaje de resultados.
@@ -358,9 +444,9 @@ public class BuscarEscalas extends JFrame
                         "Se han encontrado "
                         + modeloTabla.getRowCount()
                         + " rutas desde "
-                        + aeropuertoOrigen.getCodigoIATA()
+                        + aeropuertoOrigen.getCiudad()
                         + " hasta "
-                        + aeropuertoDestino.getCodigoIATA()
+                        + aeropuertoDestino.getCiudad()
                         + "."
                 );
             }
@@ -393,6 +479,23 @@ public class BuscarEscalas extends JFrame
         setLocationRelativeTo(null);
         setIconImage(imagen.getImage());
         setVisible(true);
+    }
+
+    // Convierte una duración a texto: "1h 25min", "8h" o "45min".
+    private static String formatearDuracion(Duration d)
+    {
+        long horas = d.toHours();
+        long minutos = d.toMinutesPart();
+
+        if (horas == 0)
+        {
+            return minutos + "min";
+        }
+        if (minutos == 0)
+        {
+            return horas + "h";
+        }
+        return horas + "h " + minutos + "min";
     }
 
     public static void main(String[] args)
