@@ -18,6 +18,7 @@ import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JOptionPane;
 
 
 import db.GestorBD;
@@ -119,14 +120,49 @@ public class BuscarEscalas extends JFrame
 			@Override
 			public void actionPerformed(ActionEvent e)
 			{
-				int destinoIndex = destino.getSelectedIndex();
-				int origenIndex = origen.getSelectedIndex();
-				aeropuertoDestino = aeropuertos.get(destinoIndex);
-				aeropuertoOrigen = aeropuertos.get(origenIndex);
-				BuscaEscalasAlgoritmo algoritmo = new BuscaEscalasAlgoritmo(aeropuertoDestino, aeropuertoOrigen);
-				//la arraylist de arraylists de vuelos que devuelve el algoritmo.
-				ArrayList<ArrayList<Vuelo>> escalas = algoritmo.getEscalas();
-				//hay que pensar como ponerlo bien en una tabla.
+			    int destinoIndex = destino.getSelectedIndex();
+			    int origenIndex = origen.getSelectedIndex();
+
+			    aeropuertoDestino = aeropuertos.get(destinoIndex);
+			    aeropuertoOrigen = aeropuertos.get(origenIndex);
+
+			    // Comprobar que no se selecciona el mismo aeropuerto.
+			    if (aeropuertoOrigen.equals(aeropuertoDestino))
+			    {
+			        JOptionPane.showMessageDialog(
+			                BuscarEscalas.this,
+			                "El aeropuerto de origen y destino no pueden ser iguales.",
+			                "Error en la búsqueda",
+			                JOptionPane.WARNING_MESSAGE
+			        );
+			        return;
+			    }
+
+			    // Ejecutar el algoritmo.
+			    BuscaEscalasAlgoritmo algoritmo =
+			            new BuscaEscalasAlgoritmo(aeropuertoDestino, aeropuertoOrigen);
+
+			    ArrayList<ArrayList<Vuelo>> escalas = algoritmo.getEscalas();
+
+			    // Comprobar si se han encontrado rutas.
+			    if (escalas.isEmpty())
+			    {
+			        JOptionPane.showMessageDialog(
+			                BuscarEscalas.this,
+			                "No se han encontrado rutas disponibles entre estos aeropuertos.",
+			                "Sin resultados",
+			                JOptionPane.INFORMATION_MESSAGE
+			        );
+			    }
+			    else
+			    {
+			        JOptionPane.showMessageDialog(
+			                BuscarEscalas.this,
+			                "Se han encontrado " + escalas.size() + " rutas.",
+			                "Resultados de búsqueda",
+			                JOptionPane.INFORMATION_MESSAGE
+			        );
+			    }
 			}
 		});
 
