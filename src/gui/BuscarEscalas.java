@@ -1,4 +1,3 @@
-
 package gui;
 
 import java.awt.BorderLayout;
@@ -51,72 +50,45 @@ public class BuscarEscalas extends JFrame
     public BuscarEscalas(ArrayList<Aeropuerto> aeropuertos)
     {
         this.aeropuertos = aeropuertos;
-
-        // Configuración inicial de la ventana.
         setLayout(new BorderLayout(0, 12));
         getContentPane().setBackground(COLOR_FONDO);
-
-        // -------------------------------------------------
-        // CABECERA
-        // -------------------------------------------------
-
         JPanel panelCabecera = new JPanel(
                 new FlowLayout(FlowLayout.CENTER, 15, 14)
         );
-
         panelCabecera.setBackground(COLOR_NAVY);
-
         ImageIcon imagen = new ImageIcon("resources/logo.png");
-
         Image img = imagen.getImage().getScaledInstance(
                 48, 48, Image.SCALE_SMOOTH
         );
-
         panelCabecera.add(new JLabel(new ImageIcon(img)));
-
         JPanel panelTitulos = new JPanel(new BorderLayout(0, 2));
         panelTitulos.setOpaque(false);
-
         JLabel titulo = new JLabel("BUSCADOR DE ESCALAS");
         titulo.setFont(new Font("SansSerif", Font.BOLD, 20));
         titulo.setForeground(Color.WHITE);
-
         JLabel subtitulo = new JLabel(
                 "Selecciona aeropuerto de origen y destino"
         );
-
+        
         subtitulo.setFont(new Font("SansSerif", Font.PLAIN, 12));
         subtitulo.setForeground(new Color(200, 215, 235));
-
         panelTitulos.add(titulo, BorderLayout.NORTH);
         panelTitulos.add(subtitulo, BorderLayout.SOUTH);
-
         panelCabecera.add(panelTitulos);
-
-        // -------------------------------------------------
-        // CONTENEDOR PRINCIPAL
-        // -------------------------------------------------
-
         JPanel contenedorCentro = new JPanel(
                 new BorderLayout(0, 15)
         );
-
+        
         contenedorCentro.setBackground(COLOR_FONDO);
-
         contenedorCentro.setBorder(
                 BorderFactory.createEmptyBorder(10, 24, 24, 24)
         );
-
-        // -------------------------------------------------
-        // PANEL DE BÚSQUEDA
-        // -------------------------------------------------
 
         JPanel panelBusqueda = new JPanel(
                 new FlowLayout(FlowLayout.CENTER, 10, 15)
         );
 
         panelBusqueda.setBackground(Color.WHITE);
-
         panelBusqueda.setBorder(
                 BorderFactory.createCompoundBorder(
                         BorderFactory.createLineBorder(COLOR_BORDE, 1),
@@ -127,7 +99,6 @@ public class BuscarEscalas extends JFrame
         JLabel lblOrigen = new JLabel("Origen:");
         lblOrigen.setFont(new Font("SansSerif", Font.BOLD, 13));
         lblOrigen.setForeground(COLOR_TEXTO);
-
         JLabel lblDestino = new JLabel("Destino:");
         lblDestino.setFont(new Font("SansSerif", Font.BOLD, 13));
         lblDestino.setForeground(COLOR_TEXTO);
@@ -139,7 +110,6 @@ public class BuscarEscalas extends JFrame
         for (int i = 0; i < aeropuertos.size(); i++)
         {
             Aeropuerto a = aeropuertos.get(i);
-
             aeropuertosOpciones[i] =
                     a.getCodigoIATA() + " - " + a.getNombre();
         }
@@ -150,20 +120,16 @@ public class BuscarEscalas extends JFrame
         origen.setPreferredSize(new Dimension(230, 34));
         origen.setBackground(Color.WHITE);
         origen.setFont(new Font("SansSerif", Font.PLAIN, 13));
-
         JComboBox<String> destino =
                 new JComboBox<>(aeropuertosOpciones);
 
         destino.setPreferredSize(new Dimension(230, 34));
         destino.setBackground(Color.WHITE);
         destino.setFont(new Font("SansSerif", Font.PLAIN, 13));
-
         JLabel lblFlecha = new JLabel("→");
         lblFlecha.setFont(new Font("SansSerif", Font.BOLD, 20));
         lblFlecha.setForeground(COLOR_BOTON);
-
         JButton botonBuscar = new JButton("Buscar escalas");
-
         botonBuscar.setPreferredSize(new Dimension(150, 34));
         botonBuscar.setBackground(COLOR_BOTON);
         botonBuscar.setForeground(Color.WHITE);
@@ -172,10 +138,6 @@ public class BuscarEscalas extends JFrame
         botonBuscar.setCursor(
                 new Cursor(Cursor.HAND_CURSOR)
         );
-
-        // -------------------------------------------------
-        // CREACIÓN DE LA TABLA
-        // -------------------------------------------------
 
         String[] columnas = {
                 "Nº",
@@ -188,7 +150,6 @@ public class BuscarEscalas extends JFrame
         modeloTabla = new DefaultTableModel(columnas, 0)
         {
             private static final long serialVersionUID = 1L;
-
             @Override
             public boolean isCellEditable(int fila, int columna)
             {
@@ -197,16 +158,13 @@ public class BuscarEscalas extends JFrame
         };
 
         tablaResultados = new JTable(modeloTabla);
-
         tablaResultados.setRowHeight(35);
-
         tablaResultados.setFont(
                 new Font("SansSerif", Font.PLAIN, 12)
         );
 
         tablaResultados.setForeground(COLOR_TEXTO);
         tablaResultados.setBackground(Color.WHITE);
-
         tablaResultados.setSelectionMode(
                 ListSelectionModel.SINGLE_SELECTION
         );
@@ -237,25 +195,17 @@ public class BuscarEscalas extends JFrame
         tablaResultados.getTableHeader().setBackground(COLOR_NAVY);
         tablaResultados.getTableHeader().setForeground(Color.WHITE);
 
-        // Panel con desplazamiento para mostrar todas las rutas.
         JScrollPane scrollTabla = new JScrollPane(tablaResultados);
-
         scrollTabla.setBorder(
                 BorderFactory.createLineBorder(COLOR_BORDE)
         );
 
-        // -------------------------------------------------
-        // INFORMACIÓN DE RESULTADOS
-        // -------------------------------------------------
-
         lblResultados = new JLabel(
                 "Selecciona los aeropuertos para buscar rutas."
         );
-
         lblResultados.setFont(
                 new Font("SansSerif", Font.PLAIN, 13)
         );
-
         lblResultados.setForeground(COLOR_TEXTO);
 
         JPanel panelResultados = new JPanel(
@@ -263,13 +213,8 @@ public class BuscarEscalas extends JFrame
         );
 
         panelResultados.setBackground(COLOR_FONDO);
-
         panelResultados.add(lblResultados, BorderLayout.NORTH);
         panelResultados.add(scrollTabla, BorderLayout.CENTER);
-
-        // -------------------------------------------------
-        // ACCIÓN DEL BOTÓN BUSCAR
-        // -------------------------------------------------
 
         botonBuscar.addActionListener(new ActionListener()
         {
@@ -285,17 +230,14 @@ public class BuscarEscalas extends JFrame
                             "Error",
                             JOptionPane.WARNING_MESSAGE
                     );
-
                     return;
                 }
 
                 int destinoIndex = destino.getSelectedIndex();
                 int origenIndex = origen.getSelectedIndex();
-
                 aeropuertoDestino = aeropuertos.get(destinoIndex);
                 aeropuertoOrigen = aeropuertos.get(origenIndex);
 
-                // Limpiar los resultados anteriores.
                 modeloTabla.setRowCount(0);
 
                 // Comprobar que origen y destino sean diferentes.
@@ -304,65 +246,54 @@ public class BuscarEscalas extends JFrame
                     lblResultados.setText(
                             "El origen y el destino deben ser diferentes."
                     );
-
                     JOptionPane.showMessageDialog(
                             BuscarEscalas.this,
                             "El aeropuerto de origen y destino no pueden ser iguales.",
                             "Error en la búsqueda",
                             JOptionPane.WARNING_MESSAGE
                     );
-
                     return;
                 }
 
-                // Ejecutar el algoritmo de búsqueda.
                 BuscaEscalasAlgoritmo algoritmo =
                         new BuscaEscalasAlgoritmo(
                                 aeropuertoDestino,
                                 aeropuertoOrigen
                         );
 
-                // Obtener todas las rutas encontradas.
+                // Obtener las rutas.
                 ArrayList<ArrayList<Vuelo>> escalas =
                         algoritmo.getEscalas();
 
-                // Comprobar si existen resultados.
                 if (escalas == null || escalas.isEmpty())
                 {
                     lblResultados.setText(
                             "No se han encontrado rutas disponibles."
                     );
-
                     JOptionPane.showMessageDialog(
                             BuscarEscalas.this,
                             "No se han encontrado rutas entre los aeropuertos seleccionados.",
                             "Sin resultados",
                             JOptionPane.INFORMATION_MESSAGE
                     );
-
                     return;
                 }
 
-                // Recorrer todas las rutas encontradas.
+                // Recorrer las rutas.
                 int numeroRuta = 1;
-
                 for (ArrayList<Vuelo> ruta : escalas)
                 {
                     if (ruta == null || ruta.isEmpty())
                     {
                         continue;
                     }
-
                     StringBuilder aeropuertosRuta =
                             new StringBuilder();
-
                     StringBuilder vuelosRuta =
                             new StringBuilder();
-
                     StringBuilder horariosRuta =
                             new StringBuilder();
 
-                    // Añadir el aeropuerto inicial.
                     aeropuertosRuta.append(
                             ruta.get(0)
                                     .getAeropuertoOrigen()
@@ -374,14 +305,12 @@ public class BuscarEscalas extends JFrame
                     {
                         Vuelo vuelo = ruta.get(i);
 
-                        // Añadir el aeropuerto de destino.
                         aeropuertosRuta.append(" → ");
-
                         aeropuertosRuta.append(
                                 vuelo.getAeropuertoDestino()
                                         .getCodigoIATA()
                         );
-
+                        
                         // Añadir el código del vuelo.
                         if (i > 0)
                         {
@@ -390,19 +319,14 @@ public class BuscarEscalas extends JFrame
                         }
 
                         vuelosRuta.append(vuelo.getCodVuelo());
-
+                        
                         // Añadir las horas de salida y llegada.
                         horariosRuta.append(vuelo.getHoraSalida());
-
                         horariosRuta.append(" - ");
-
                         horariosRuta.append(vuelo.getHoraLlegada());
                     }
 
-                    // Calcular el número de escalas.
                     int numeroEscalas = ruta.size() - 1;
-
-                    // Añadir la ruta a la tabla.
                     modeloTabla.addRow(new Object[] {
                             numeroRuta,
                             aeropuertosRuta.toString(),
@@ -410,7 +334,6 @@ public class BuscarEscalas extends JFrame
                             horariosRuta.toString(),
                             numeroEscalas
                     });
-
                     numeroRuta++;
                 }
 
@@ -427,7 +350,6 @@ public class BuscarEscalas extends JFrame
             }
         });
 
-        // Añadir los componentes al panel de búsqueda.
         panelBusqueda.add(lblOrigen);
         panelBusqueda.add(origen);
         panelBusqueda.add(lblFlecha);
@@ -435,12 +357,11 @@ public class BuscarEscalas extends JFrame
         panelBusqueda.add(destino);
         panelBusqueda.add(botonBuscar);
 
-        // Organizar los paneles.
         contenedorCentro.add(
                 panelBusqueda,
                 BorderLayout.NORTH
         );
-
+        
         contenedorCentro.add(
                 panelResultados,
                 BorderLayout.CENTER
@@ -449,29 +370,20 @@ public class BuscarEscalas extends JFrame
         add(panelCabecera, BorderLayout.NORTH);
         add(contenedorCentro, BorderLayout.CENTER);
 
-        // Configuración final de la ventana.
         setTitle("Buscador de escalas");
         setSize(1100, 650);
-
         setMinimumSize(new Dimension(900, 550));
-
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-
         setLocationRelativeTo(null);
-
         setIconImage(imagen.getImage());
-
         setVisible(true);
     }
 
     public static void main(String[] args)
     {
         ArrayList<Aeropuerto> aeropuertos = new ArrayList<>();
-
         GestorBD gestorBD = new GestorBD();
-
         gestorBD.cargarAeropuertos(aeropuertos);
-
         new BuscarEscalas(aeropuertos);
     }
 }
