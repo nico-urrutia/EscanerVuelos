@@ -300,6 +300,9 @@ public class BuscarEscalas extends JFrame
                                     .getCodigoIATA()
                     );
 
+                    int diasExtra = 0;
+                    java.time.LocalTime horaAnterior = null;
+
                     // Recorrer los vuelos de la ruta.
                     for (int i = 0; i < ruta.size(); i++)
                     {
@@ -319,11 +322,24 @@ public class BuscarEscalas extends JFrame
                         }
 
                         vuelosRuta.append(vuelo.getCodVuelo());
-                        
-                        // Añadir las horas de salida y llegada.
+
+                        // 1. Comprobar si cambia de día durante la espera antes de salir
                         horariosRuta.append(vuelo.getHoraSalida());
-                        horariosRuta.append(" - ");
-                        horariosRuta.append(vuelo.getHoraLlegada());
+                        if (horaAnterior != null && vuelo.getHoraSalida().isBefore(horaAnterior))
+                        {
+                            diasExtra++;
+                            horariosRuta.append(" (+").append(diasExtra).append("d)");
+                        }
+
+                        // 2. Comprobar si cambia de día durante el propio vuelo
+                        horariosRuta.append(" - ").append(vuelo.getHoraLlegada());
+                        if (vuelo.getHoraLlegada().isBefore(vuelo.getHoraSalida()))
+                        {
+                            diasExtra++;
+                            horariosRuta.append(" (+").append(diasExtra).append("d)");
+                        }
+
+                        horaAnterior = vuelo.getHoraLlegada();
                     }
 
                     int numeroEscalas = ruta.size() - 1;
