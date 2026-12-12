@@ -72,3 +72,9 @@ public class ModeloAeropuerto extends DefaultTableModel
 	
 	
 }
+
+
+
+
+
+
