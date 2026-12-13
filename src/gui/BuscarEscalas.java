@@ -39,6 +39,9 @@ public class BuscarEscalas extends JFrame
     private static final Color COLOR_BOTON = new Color(20, 75, 140);
     private static final Color COLOR_TEXTO = new Color(30, 41, 59);
     private static final Color COLOR_BORDE = new Color(215, 222, 235);
+	private static final Color COLOR_ESCALAS = new Color(34, 120, 82);
+    private static final Color COLOR_ESCALAS_CLARO = new Color(234, 246, 239);
+
 
     public ArrayList<Aeropuerto> aeropuertos;
 
@@ -124,7 +127,7 @@ public class BuscarEscalas extends JFrame
 
         JButton botonBuscar = new JButton("Buscar escalas");
         botonBuscar.setPreferredSize(new Dimension(150, 34));
-        botonBuscar.setBackground(COLOR_BOTON);
+        botonBuscar.setBackground(COLOR_ESCALAS);
         botonBuscar.setForeground(Color.WHITE);
         botonBuscar.setFont(new Font("SansSerif", Font.BOLD, 13));
         botonBuscar.setFocusPainted(false);
@@ -134,7 +137,7 @@ public class BuscarEscalas extends JFrame
         modeloTabla = new ModeloEscalas(new ArrayList<>());
         tablaResultados = new JTable(modeloTabla);
 
-        // Renderer
+        // Renderer de las celdas
         tablaResultados.setDefaultRenderer(Object.class, new DefaultTableCellRenderer()
         {
             private static final long serialVersionUID = 1L;
@@ -143,40 +146,28 @@ public class BuscarEscalas extends JFrame
             public Component getTableCellRendererComponent(JTable table, Object value,
                     boolean isSelected, boolean hasFocus, int row, int column)
             {
+                // Se pasa false en hasFocus para que no salga el borde en la celda
                 super.getTableCellRendererComponent(
-                        table, value, isSelected, hasFocus, row, column);
+                        table, value, isSelected, false, row, column);
 
-                // Columnas cortas centradas, las largas a la izquierda
-                if (column == 0 || column == 2)
+                setHorizontalAlignment(SwingConstants.CENTER);
+
+                if (isSelected)
                 {
-                    setHorizontalAlignment(SwingConstants.LEFT);
+                    setBackground(COLOR_ESCALAS);
+                    setForeground(Color.WHITE);
                 }
                 else
                 {
-                    setHorizontalAlignment(SwingConstants.CENTER);
-                }
+                    setForeground(COLOR_TEXTO);
 
-                // Si la fila está seleccionada, se dejan los colores de selección
-                if (!isSelected)
-                {
-                    // Filas alternas
                     if (row % 2 == 0)
                     {
                         setBackground(Color.WHITE);
                     }
                     else
                     {
-                        setBackground(COLOR_FONDO);
-                    }
-
-                    // Vuelos directos en verde
-                    if ("Directo".equals(value))
-                    {
-                        setForeground(new Color(22, 130, 70));
-                    }
-                    else
-                    {
-                        setForeground(COLOR_TEXTO);
+                        setBackground(COLOR_ESCALAS_CLARO);
                     }
                 }
 
@@ -187,9 +178,34 @@ public class BuscarEscalas extends JFrame
             }
         });
 
-        tablaResultados.setRowHeight(35);
+        // Renderer de la cabecera
+        tablaResultados.getTableHeader().setDefaultRenderer(new DefaultTableCellRenderer()
+        {
+            private static final long serialVersionUID = 1L;
+
+            @Override
+            public Component getTableCellRendererComponent(JTable table, Object value,
+                    boolean isSelected, boolean hasFocus, int row, int column)
+            {
+                super.getTableCellRendererComponent(
+                        table, value, false, false, row, column);
+
+                setHorizontalAlignment(SwingConstants.CENTER);
+                setBackground(COLOR_ESCALAS);
+                setForeground(Color.WHITE);
+                setFont(new Font("SansSerif", Font.BOLD, 12));
+
+                return this;
+            }
+        });
+
+        tablaResultados.getTableHeader().setPreferredSize(new Dimension(0, 40));
+
+        tablaResultados.setRowHeight(42);
         tablaResultados.setFont(new Font("SansSerif", Font.PLAIN, 12));
-        tablaResultados.setForeground(COLOR_TEXTO);
+        tablaResultados.setShowGrid(true);
+        tablaResultados.setGridColor(COLOR_BORDE);
+        tablaResultados.setFillsViewportHeight(true);
         tablaResultados.setBackground(Color.WHITE);
         tablaResultados.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         tablaResultados.setAutoResizeMode(JTable.AUTO_RESIZE_SUBSEQUENT_COLUMNS);
@@ -199,10 +215,6 @@ public class BuscarEscalas extends JFrame
         tablaResultados.getColumnModel().getColumn(2).setPreferredWidth(230);
         tablaResultados.getColumnModel().getColumn(3).setPreferredWidth(120);
         tablaResultados.getColumnModel().getColumn(4).setPreferredWidth(110);
-
-        tablaResultados.getTableHeader().setFont(new Font("SansSerif", Font.BOLD, 12));
-        tablaResultados.getTableHeader().setBackground(COLOR_NAVY);
-        tablaResultados.getTableHeader().setForeground(Color.WHITE);
 
         JScrollPane scrollTabla = new JScrollPane(tablaResultados);
         scrollTabla.setBorder(BorderFactory.createLineBorder(COLOR_BORDE));
@@ -221,7 +233,7 @@ public class BuscarEscalas extends JFrame
             @Override
             public void actionPerformed(ActionEvent e)
             {
-                // Comprobar que hay aeropuertos disponibles.
+                // Comprobar que hay aeropuertos disponibles
                 if (aeropuertos.isEmpty())
                 {
                     JOptionPane.showMessageDialog(
@@ -236,10 +248,10 @@ public class BuscarEscalas extends JFrame
                 aeropuertoDestino = aeropuertos.get(destino.getSelectedIndex());
                 aeropuertoOrigen = aeropuertos.get(origen.getSelectedIndex());
 
-                // Vaciar la tabla.
+                // Vaciar la tabla
                 modeloTabla.setEscalas(new ArrayList<>());
 
-                // Comprobar que origen y destino sean diferentes.
+                // Comprobar que origen y destino sean diferentes
                 if (aeropuertoOrigen.equals(aeropuertoDestino))
                 {
                     lblResultados.setText("El origen y el destino deben ser diferentes.");
@@ -255,7 +267,7 @@ public class BuscarEscalas extends JFrame
                 BuscaEscalasAlgoritmo algoritmo =
                         new BuscaEscalasAlgoritmo(aeropuertoDestino, aeropuertoOrigen);
 
-                // Obtener las rutas.
+                // Obtener las rutas
                 ArrayList<ArrayList<Vuelo>> escalas = algoritmo.getEscalas();
 
                 if (escalas == null || escalas.isEmpty())
@@ -270,7 +282,7 @@ public class BuscarEscalas extends JFrame
                     return;
                 }
 
-                // Mostrar las rutas en la tabla.
+                // Mostrar las rutas en la tabla
                 modeloTabla.setEscalas(escalas);
 
                 lblResultados.setText(
