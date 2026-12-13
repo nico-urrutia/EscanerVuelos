@@ -1,6 +1,7 @@
 package gui;
 
 import java.awt.BorderLayout;
+import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
@@ -9,6 +10,8 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.util.ArrayList;
 import java.util.Random;
+import java.util.Set;
+import java.util.TreeSet;
 
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
@@ -20,11 +23,14 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
+import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 import javax.swing.table.TableCellRenderer;
 
 import db.GestorBD;
+import domain.Aerolinea;
 import domain.Aeropuerto;
+import domain.Avion;
 import domain.EstadoVuelo;
 import domain.Vuelo;
 
@@ -159,12 +165,15 @@ public class VentanaControlador extends JFrame
         JButton botonRetrasado = new JButton("Retrasado");
         JButton botonCancelado = new JButton("Cancelado");
         JButton botonPuerta = new JButton("Asignar puerta");
+        JButton botonCambiarAeropuerto = new JButton("Cambiar aeropuerto");
+
 
         JPanel panelBotones = new JPanel();
         panelBotones.add(botonATiempo);
         panelBotones.add(botonRetrasado);
         panelBotones.add(botonCancelado);
         panelBotones.add(botonPuerta);
+        panelBotones.add(botonCambiarAeropuerto);
 
         // Listeners
         comboTipo.addActionListener(e -> cargarTabla());
@@ -172,6 +181,7 @@ public class VentanaControlador extends JFrame
         botonRetrasado.addActionListener(e -> cambiarEstado(EstadoVuelo.RETRASADO));
         botonCancelado.addActionListener(e -> cambiarEstado(EstadoVuelo.CANCELADO));
         botonPuerta.addActionListener(e -> asignarPuerta());
+        botonCambiarAeropuerto.addActionListener(e -> cambiarAeropuerto());
 
         add(panelNorte, BorderLayout.NORTH);
         add(new JScrollPane(tabla), BorderLayout.CENTER);
@@ -233,7 +243,97 @@ public class VentanaControlador extends JFrame
         }
         return ((ModeloVuelo) tabla.getModel()).getVuelo(fila);
     }
+    
+    private void cambiarAeropuerto()
+    {
+        ArrayList<Aeropuerto> listaAeropuertos = new ArrayList<>();
+        ArrayList<Aerolinea> listaAerolineas = new ArrayList<>();
+        ArrayList<Avion> listaAviones = new ArrayList<>();
+        ArrayList<Vuelo> listaVuelos = new ArrayList<>();
 
+        gestorBD.cargarAeropuertos(listaAeropuertos);
+        gestorBD.cargarAerolineas(listaAerolineas);
+        gestorBD.cargarAviones(listaAviones);
+        gestorBD.cargarVuelos(listaVuelos, listaAeropuertos, listaAerolineas, listaAviones);
+
+        if (listaAeropuertos.isEmpty())
+        {
+            JOptionPane.showMessageDialog(this, "No hay aeropuertos disponibles");
+            return;
+        }
+
+        // Filtro por País y Ciudad en un solo JOptionPane
+        Set<String> paises = new TreeSet<>();
+        for (Aeropuerto a : listaAeropuertos)
+        {
+            paises.add(a.getPais());
+        }
+
+        JComboBox<String> comboPaisFiltro = new JComboBox<>();
+        comboPaisFiltro.addItem("Todos");
+        for (String p : paises)
+        {
+            comboPaisFiltro.addItem(p);
+        }
+
+        JTextField campoCiudadFiltro = new JTextField(15);
+
+        JPanel panelFiltro = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        panelFiltro.add(new JLabel("País:"));
+        panelFiltro.add(comboPaisFiltro);
+        panelFiltro.add(new JLabel("Ciudad:"));
+        panelFiltro.add(campoCiudadFiltro);
+
+        int opcion = JOptionPane.showConfirmDialog(
+                this,
+                panelFiltro,
+                "Buscar aeropuerto",
+                JOptionPane.OK_CANCEL_OPTION,
+                JOptionPane.PLAIN_MESSAGE
+        );
+        if (opcion != JOptionPane.OK_OPTION)
+        {
+            return;
+        }
+
+        String paisSel = (String) comboPaisFiltro.getSelectedItem();
+        String ciudadBuscada = campoCiudadFiltro.getText().trim().toLowerCase();
+
+        ArrayList<Aeropuerto> filtrados = new ArrayList<>();
+        for (Aeropuerto a : listaAeropuertos)
+        {
+            boolean okPais = "Todos".equals(paisSel) || a.getPais().equals(paisSel);
+            boolean okCiudad = a.getCiudad().toLowerCase().contains(ciudadBuscada);
+            if (okPais && okCiudad)
+            {
+                filtrados.add(a);
+            }
+        }
+
+        if (filtrados.isEmpty())
+        {
+            JOptionPane.showMessageDialog(this, "No hay aeropuertos con ese filtro");
+            return;
+        }
+
+        Aeropuerto seleccionado = (Aeropuerto) JOptionPane.showInputDialog(
+                this,
+                "Selecciona un aeropuerto:",
+                "Cambiar aeropuerto",
+                JOptionPane.PLAIN_MESSAGE,
+                null,
+                filtrados.toArray(new Aeropuerto[0]),
+                filtrados.get(0)
+        );
+
+        if (seleccionado != null && !seleccionado.equals(this.aeropuerto))
+        {
+            hiloControl.detener();
+            new VentanaControlador(seleccionado);
+            dispose();
+        }
+    }
+    
     public void cambiarEstado(EstadoVuelo nuevoEstado)
     {
         Vuelo v = vueloSeleccionado();

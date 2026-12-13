@@ -251,24 +251,19 @@ public class Aeropuerto
 	@Override
 	public String toString()
 	{
-		return "Aeropuerto [codigoIATA="
-				+ codigoIATA
-				+ ", nombre="
-				+ nombre
-				+ ", ciudad="
-				+ ciudad
-				+ ", pais="
-				+ pais
-				+ ", x="
-				+ x
-				+ ", y="
-				+ y
-				+ ", numPistas="
-				+ numPistas
-				+ ", salidas="
-				+ salidas.size()
-				+ ", llegadas="
-				+ llegadas.size() + ", avionesEnTierra=" + avionesEnTierra.size() + "]";
+		int numSalidas = (salidas != null) ? salidas.size() : 0;
+		int numLlegadas = (llegadas != null) ? llegadas.size() : 0;
+
+		return String.format(
+				"[%s] %s — %s (%s) | Pistas: %d | Salidas: %d · Llegadas: %d",
+				codigoIATA,
+				nombre,
+				ciudad,
+				pais,
+				numPistas,
+				numSalidas,
+				numLlegadas
+		);
 	}
 	
 	
