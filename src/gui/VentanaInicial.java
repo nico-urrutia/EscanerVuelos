@@ -1,6 +1,8 @@
 package gui;
 
 import java.awt.BorderLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -22,6 +24,7 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -44,6 +47,11 @@ public class VentanaInicial extends JFrame
 	private JComboBox<String> comboOrigen;
 	private JComboBox<String> comboDestino;
 	private TableCellRenderer rendererVuelos;
+	private JButton btnLogin;
+	private JButton btnRegistro;
+	private JPanel panelUsuario;
+	private JPanel cabecera;
+	private String usuarioActual = null;
 
 	public VentanaInicial(ArrayList<Aeropuerto> aeropuertos, ArrayList<Vuelo> vuelos)
 	{
@@ -74,8 +82,49 @@ public class VentanaInicial extends JFrame
 		JLabel titulo = new JLabel("SKYPORT OPERATIONS", JLabel.CENTER);
 		titulo.setFont(new Font("SansSerif", Font.BOLD, 20));
 		panelTitulo.add(titulo);
-		panelPrincipal.add(panelTitulo, BorderLayout.NORTH);
+		
+		// Botones de usuario
+		btnLogin = new JButton("Iniciar sesión");
+		btnLogin.setFont(new Font("SansSerif", Font.BOLD, 12));
+		btnLogin.setFocusPainted(false);
 
+		btnRegistro = new JButton("Crear usuario");
+		btnRegistro.setFont(new Font("SansSerif", Font.BOLD, 12));
+		btnRegistro.setFocusPainted(false);
+
+		// Panel que agrupa los dos botones
+		panelUsuario = new JPanel();
+		panelUsuario.setLayout(new FlowLayout(FlowLayout.RIGHT, 8, 30));
+		panelUsuario.add(btnLogin);
+		panelUsuario.add(btnRegistro);
+
+		// Cabecera completa: título centrado + botones a la derecha
+		cabecera = new JPanel();
+		cabecera.setLayout(new BorderLayout());
+		cabecera.add(panelTitulo, BorderLayout.CENTER);
+		cabecera.add(panelUsuario, BorderLayout.EAST);
+
+		panelPrincipal.add(cabecera, BorderLayout.NORTH);
+
+		// Listener del botón de login 
+		btnLogin.addActionListener(new ActionListener()
+		{
+			@Override
+			public void actionPerformed(ActionEvent e)
+			{
+				abrirLogin();
+			}
+		});
+
+		// Listener del botón de registro
+		btnRegistro.addActionListener(new ActionListener()
+		{
+			@Override
+			public void actionPerformed(ActionEvent e)
+			{
+				abrirRegistro();
+			}
+		});
 		// CENTER: búsqueda arriba, tabla abajo
 		JPanel panelCentro = new JPanel(new BorderLayout());
 
@@ -372,6 +421,44 @@ public class VentanaInicial extends JFrame
 		for (String dato : datos)
 		{
 			comboBox.addItem(dato);
+		}
+	}
+	private void abrirLogin()
+	{
+		DialogoLogin dialogo = new DialogoLogin(this);
+		dialogo.setVisible(true); 
+
+		if (dialogo.isAceptado())
+		{
+			String usuario = dialogo.getUsuario();
+			String password = dialogo.getPassword();
+
+			// TODO: comprobar con la base de datos
+			usuarioActual = usuario;
+			btnLogin.setText("Hola, " + usuario);
+			btnLogin.setEnabled(false);
+			btnRegistro.setEnabled(false);
+
+			JOptionPane.showMessageDialog(this,
+					"Sesión iniciada como " + usuario,
+					"Login", JOptionPane.INFORMATION_MESSAGE);
+		}
+	}
+
+	private void abrirRegistro()
+	{
+		DialogoRegistro dialogo = new DialogoRegistro(this);
+		dialogo.setVisible(true);
+
+		if (dialogo.isAceptado())
+		{
+			String usuario = dialogo.getUsuario();
+			String password = dialogo.getPassword();
+
+			// TODO: guardar en la base de datos
+			JOptionPane.showMessageDialog(this,
+					"Usuario creado: " + usuario,
+					"Registro", JOptionPane.INFORMATION_MESSAGE);
 		}
 	}
 }
