@@ -128,6 +128,8 @@ public class BuscarEscalas extends JFrame
         JButton botonBuscar = new JButton("Buscar escalas");
         botonBuscar.setPreferredSize(new Dimension(150, 34));
         botonBuscar.setBackground(COLOR_ESCALAS);
+        botonBuscar.setContentAreaFilled(false); // AYUDA CON LA IA PARA QUE WINDOWS NO CAMBIE EL COLOR DEL BOTON
+        botonBuscar.setOpaque(true);        
         botonBuscar.setForeground(Color.WHITE);
         botonBuscar.setFont(new Font("SansSerif", Font.BOLD, 13));
         botonBuscar.setFocusPainted(false);
@@ -319,11 +321,5 @@ public class BuscarEscalas extends JFrame
         setVisible(true);
     }
 
-    public static void main(String[] args)
-    {
-        ArrayList<Aeropuerto> aeropuertos = new ArrayList<>();
-        GestorBD gestorBD = new GestorBD();
-        gestorBD.cargarAeropuertos(aeropuertos);
-        new BuscarEscalas(aeropuertos);
-    }
+   
 }
