@@ -3,6 +3,10 @@ import java.awt.*;
 import java.time.LocalTime;
 import java.util.ArrayList;
 
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import observer.GestorEventos;
+
 import javax.swing.*;
 import domain.*;
 
@@ -10,9 +14,6 @@ import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
-
-
-//Añadir aeropuertos de origen y destino en el mapa(funcion de conversion de coordenadas a pixeles)
 
 
 public class TrackerVuelo extends JFrame
@@ -157,6 +158,8 @@ public class TrackerVuelo extends JFrame
 		final class TrackerV extends Thread
 		{
 			Vuelo vuelo;
+			boolean activo = true;
+
 			public TrackerV(Vuelo vuelo)
 			{
 				this.vuelo = vuelo;
@@ -186,7 +189,7 @@ public class TrackerVuelo extends JFrame
 				}
 				else
 				{
-					while(!vuelo.isOnLand())
+					while(activo && !vuelo.isOnLand())
 					{
 						x = vuelo.getX();
 						y = vuelo.getY();
@@ -238,6 +241,7 @@ public class TrackerVuelo extends JFrame
 						catch (InterruptedException e)
 						{
 							panelTracker.repaint();
+							break;
 						}					
 					}						
 				}				
@@ -246,6 +250,16 @@ public class TrackerVuelo extends JFrame
 		}
 		TrackerV tracker = new TrackerV(vuelo);
 		tracker.start();
+	    addWindowListener(new WindowAdapter()
+	    {
+	        @Override
+	        public void windowClosed(WindowEvent e)//El vuelo deja de simularse al cerrar la ventana
+	        {
+	            tracker.activo = false;
+	            tracker.interrupt();
+	        }
+	    });
+
 
 		
 
