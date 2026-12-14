@@ -2,6 +2,8 @@ package db;
 
 import java.util.ArrayList;
 
+import observer.*;
+
 import domain.Aerolinea;
 import domain.Aeropuerto;
 import domain.Avion;
@@ -318,6 +320,7 @@ public class GestorBD
 				return false;
 			}
 			vuelo.setEstado(nuevoEstado);
+			GestorEventos.getInstance().notificarCambioVuelo(vuelo);
 		}
 		catch (Exception e)
 		{

@@ -1,6 +1,9 @@
 package gui;
 
 import java.awt.BorderLayout;
+
+import observer.*;
+
 import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -371,10 +374,12 @@ public class VentanaControlador extends JFrame
         if (verSalidas())
         {
             puerta = aeropuerto.asignarPuerta(v);
+            GestorEventos.getInstance().notificarCambioVuelo(v);
         }
         else
         {
             puerta = aeropuerto.asignarPuertaLlegada(v);
+            GestorEventos.getInstance().notificarCambioVuelo(v);
         }
 
         if (puerta == null)

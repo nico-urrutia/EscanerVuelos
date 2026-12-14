@@ -220,7 +220,7 @@ public class Vuelo
 	}
 	
 	@Override
-	public String toString()
+	public String toString() 
 	{
 		return "Vuelo [codVuelo="
 				+ codVuelo
@@ -237,8 +237,7 @@ public class Vuelo
 				+ "]";
 
 	}
-	public String getPuertaLlegada()
-	{
+	public String getPuertaLlegada() {
 		return puertaLlegada;
 	}
 	public void setPuertaLlegada(String puertaLlegada)
@@ -246,8 +245,7 @@ public class Vuelo
 		this.puertaLlegada = puertaLlegada;
 	}
 	
-	public LocalTime getHoraLlegadaEfectiva()
-	    {
+	public LocalTime getHoraLlegadaEfectiva(){
 	        if (horaLlegada != null)
 	        {
 	            return horaLlegada.plusMinutes(minutosRetraso);
@@ -259,8 +257,7 @@ public class Vuelo
 	    }
 	
 	 
-	public LocalTime getHoraSalidaEfectiva()
-	{
+	public LocalTime getHoraSalidaEfectiva() {
 	    if (horaSalida != null)
 	    {
 	        return horaSalida.plusMinutes(minutosRetraso);
@@ -271,8 +268,7 @@ public class Vuelo
 	    }
 	}
 	
-	public void setFase(FaseVuelo fase)
-	{
+	public void setFase(FaseVuelo fase){
 	    if (fase != null)
 	    {
 	        this.fase = fase;

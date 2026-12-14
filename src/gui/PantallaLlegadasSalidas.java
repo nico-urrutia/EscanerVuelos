@@ -1,6 +1,10 @@
 package gui;
 
 import java.awt.BorderLayout;
+
+import observer.GestorEventos;
+import observer.IObserverVuelos;
+
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Cursor;
@@ -35,14 +39,13 @@ import domain.Avion;
 import domain.EstadoVuelo;
 import domain.Vuelo;
 
-public class PantallaLlegadasSalidas
-{
+public class PantallaLlegadasSalidas implements IObserverVuelos{
 	private String modalidad;
 	private String[] columnas;
 	
 	private DefaultTableModel modelo;
 	private JTable tabla;
-	private HiloActualizacion hiloActualizacion;
+
 	private List<Vuelo> vuelos;
 	private List<Vuelo> vuelosFiltrados;
 	private TipoInformacion tipoInfo;
@@ -210,19 +213,21 @@ public class PantallaLlegadasSalidas
 		ImageIcon icono = new ImageIcon("resources/logo.png");
 		ventana.setIconImage(icono.getImage());
 		ventana.setVisible(true);
+		GestorEventos.getInstance().suscribir(this);
+	    ventana.addWindowListener(new WindowAdapter()
+	    {
+	        @Override
+	        public void windowClosed(WindowEvent e)
+	        {
+	            GestorEventos.getInstance().desuscribir(PantallaLlegadasSalidas.this);
+	        }
+	    });
+		}
+	
+	
+
 		
-		this.hiloActualizacion = new HiloActualizacion();
-		hiloActualizacion.start();
 		
-		ventana.addWindowListener(new WindowAdapter()
-		{
-			@Override
-			public void windowClosed(WindowEvent e)
-			{
-				hiloActualizacion.detener();
-			}
-		});
-	}
 	
 	// Método para filtrar aviones
 	public List<Vuelo> filtrarVuelos(List<Vuelo> vuelos)
@@ -478,11 +483,11 @@ public class PantallaLlegadasSalidas
 			String puerta;
 			if (tipoInfo == TipoInformacion.SALIDAS)
 			{
-				puerta = aeropuerto.asignarPuerta(vuelo);
+				puerta = vuelo.getPuertaEmbarque();
 			}
 			else
 			{
-				puerta = aeropuerto.asignarPuertaLlegada(vuelo);
+				puerta = vuelo.getPuertaLlegada();
 			}
 			if (puerta == null)
 			{
@@ -520,6 +525,11 @@ public class PantallaLlegadasSalidas
 				});
 			}
 		}
+	}
+	
+	@Override
+	public void onVuelosActualizados(List<Vuelo> vuelosModificados) {
+		cargarDatosTabla();//Ahora solo recarga los datos cuando el observer le avisa de que ha habido un cambio
 	}
 
 	private class HiloActualizacion extends Thread
