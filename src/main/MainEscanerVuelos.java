@@ -1,6 +1,8 @@
 package main;
 
 import java.util.ArrayList;
+import com.formdev.flatlaf.FlatLightLaf;
+
 import java.util.Arrays;
 
 import javax.swing.UIManager;
@@ -33,15 +35,10 @@ public class MainEscanerVuelos
 		ArrayList<Vuelo> vuelos = new ArrayList<>();		
 		gestorBD.cargarVuelos(vuelos, aeropuertos, aerolineas, aviones);
 		
-        try
-        {
-            //Apariencia mas parecida pa la del sistema operativo.
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+	    FlatLightLaf.setup();//Mejora la apariencia.
+	    UIManager.put("Button.arc", 12);
+	    UIManager.put("Component.arc", 10);
+
 		new MenuPrincipal(aeropuertos, vuelos);
 	}
 }
