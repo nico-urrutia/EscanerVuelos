@@ -6,7 +6,6 @@ import java.util.Objects;
 
 public class Vuelo
 {
-	
 	private String codVuelo;
 	private double x;
 	private double y;
@@ -18,11 +17,13 @@ public class Vuelo
 	private Aeropuerto aeropuertoDestino;
 	private LocalTime horaSalida;
 	private LocalTime horaLlegada;
-	private boolean isOnLand;
+	private boolean isOnLand = true;
 	private boolean hasArrived;
 	private EstadoVuelo estado;
 	private String puertaEmbarque;
 	private String puertaLlegada;
+	private volatile FaseVuelo fase = FaseVuelo.PROGRAMADO;
+	private int minutosRetraso = 0;
 
 	public Vuelo(String codVuelo, double x, double y, float direccion, Aerolinea aerolinea, Avion avion, ArrayList<Pasajero> pasajeros, Aeropuerto aeropuertoOrigen, Aeropuerto aeropuertoDestino, LocalTime horaSalida, LocalTime horaLlegada, EstadoVuelo estado)
 	{
@@ -245,5 +246,50 @@ public class Vuelo
 		this.puertaLlegada = puertaLlegada;
 	}
 	
+	public LocalTime getHoraLlegadaEfectiva()
+	    {
+	        if (horaLlegada != null)
+	        {
+	            return horaLlegada.plusMinutes(minutosRetraso);
+	        }
+	        else
+	        {
+	            return null;
+	        }
+	    }
 	
+	 
+	public LocalTime getHoraSalidaEfectiva()
+	{
+	    if (horaSalida != null)
+	    {
+	        return horaSalida.plusMinutes(minutosRetraso);
+	    }
+	    else
+	    {
+	        return null;
+	    }
+	}
+	
+	public void setFase(FaseVuelo fase)
+	{
+	    if (fase != null)
+	    {
+	        this.fase = fase;
+	    }
+	    else
+	    {
+	        this.fase = FaseVuelo.PROGRAMADO;
+	    }
+	
+	    this.isOnLand = (this.fase != FaseVuelo.EN_VUELO);
+	    this.hasArrived = (this.fase == FaseVuelo.ATERRIZADO);
+	
+	    if (this.avion != null)
+	    {
+	        this.avion.setEnVuelo(this.fase == FaseVuelo.EN_VUELO);
+	    }
+	}
+
+
 }
