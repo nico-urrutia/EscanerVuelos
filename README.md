@@ -1,4 +1,5 @@
 # EscanerVuelos
+-*Registro de usuarios*: El registo de usuarios necesita mejora, hay dos ventanas para cada cosa, hay que unificarlas.
 
 -*RECURSIVIDAD*: Dibujar la(s) ruta(s) completa(s) que devuelve el algoritmo recursivo
 en BuscarEscalas, asi como ponerlo en una tabla con el tiempo que tarda y los aeropuertos que visita.(podriamos utilizar un panel similar al del tracker del vuelo). 
@@ -12,3 +13,4 @@ Mejorar detalles del algoritmo(No valida si origen == destino ni contempla marge
 -*Logger*: Añadir logger
 
 -*JUnit testing*: Añadir tests unitarios
+
