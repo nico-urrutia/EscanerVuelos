@@ -1,6 +1,12 @@
 package gui;
 
 import java.awt.BorderLayout;
+
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import observer.GestorEventos;
+import observer.IObserverVuelos;
+
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.CardLayout;
@@ -34,7 +40,8 @@ import domain.Aerolinea;
 import domain.Aeropuerto;
 import domain.Vuelo;
 
-public class VentanaInicial extends JFrame
+
+public class VentanaInicial extends JFrame implements IObserverVuelos
 {
 
 	private static final long serialVersionUID = 1L;
@@ -371,6 +378,17 @@ public class VentanaInicial extends JFrame
 		ImageIcon imagen = new ImageIcon("resources/logo.png");
 		setIconImage(imagen.getImage());
 		setVisible(true);
+
+	    GestorEventos.getInstance().suscribir(this);//suscribirlo, y al cerrar, desuscribir
+
+	    addWindowListener(new WindowAdapter()
+	    {
+	        @Override
+	        public void windowClosed(WindowEvent e)
+	        {
+	            GestorEventos.getInstance().desuscribir(VentanaInicial.this);
+	        }
+	    });
 	}
 
 	private void aplicarFiltrosAeropuertos()
@@ -461,4 +479,14 @@ public class VentanaInicial extends JFrame
 					"Registro", JOptionPane.INFORMATION_MESSAGE);
 		}
 	}
+	
+    @Override
+    public void onVuelosActualizados(List<Vuelo> vuelosModificados)
+    {
+        if (tabla.getModel() instanceof ModeloVuelo)
+        {
+            ((ModeloVuelo) tabla.getModel()).fireTableDataChanged();//Sirve para no perder la seleccion del usuario. Es como aplicarFiltrosVuelos
+        }
+    }
+
 }
