@@ -1,11 +1,9 @@
 package gui;
 import java.awt.*;
 import java.time.LocalTime;
-import java.util.ArrayList;
 
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import observer.GestorEventos;
 
 import javax.swing.*;
 import domain.*;
@@ -124,6 +122,8 @@ public class TrackerVuelo extends JFrame
 							+ (vuelo.getAeropuertoDestino().getX() * mapW / 100.0));
 					int destY = (int) Math.round(offsetY
 							+ (vuelo.getAeropuertoDestino().getY() * mapH / 100.0));
+
+					g2d.drawLine(origX, origY, destX, destY);
 
 					g2d.drawImage(aeropuertoFinal, origX - pinTipOffsetX, origY - pinTipOffsetY, pinSize, pinSize, null);
 					g2d.drawImage(aeropuertoFinal, destX - pinTipOffsetX, destY - pinTipOffsetY, pinSize, pinSize, null);

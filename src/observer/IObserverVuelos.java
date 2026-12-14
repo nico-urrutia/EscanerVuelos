@@ -13,7 +13,5 @@ public interface IObserverVuelos{
     {
     }
 
-    default void onIncidenciaOperativa(EventoAereo evento)
-    {
-    }
+
      }

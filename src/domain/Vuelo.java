@@ -17,7 +17,7 @@ public class Vuelo
 	private Aeropuerto aeropuertoDestino;
 	private LocalTime horaSalida;
 	private LocalTime horaLlegada;
-	private boolean isOnLand = true;
+	private boolean isOnLand = false;
 	private boolean hasArrived;
 	private EstadoVuelo estado;
 	private String puertaEmbarque;
