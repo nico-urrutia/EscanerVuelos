@@ -9,8 +9,7 @@ public interface IObserverVuelos{
     {
     }
 
-    default void onVuelosActualizados(List<Vuelo> vuelosModificados)
-    {
+    default void onVuelosActualizados(List<Vuelo> vuelosModificados){
     }
 
 

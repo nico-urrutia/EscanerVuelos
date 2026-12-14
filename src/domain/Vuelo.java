@@ -22,7 +22,6 @@ public class Vuelo
 	private EstadoVuelo estado;
 	private String puertaEmbarque;
 	private String puertaLlegada;
-	private volatile FaseVuelo fase = FaseVuelo.PROGRAMADO;
 	private int minutosRetraso = 0;
 
 	public Vuelo(String codVuelo, double x, double y, float direccion, Aerolinea aerolinea, Avion avion, ArrayList<Pasajero> pasajeros, Aeropuerto aeropuertoOrigen, Aeropuerto aeropuertoDestino, LocalTime horaSalida, LocalTime horaLlegada, EstadoVuelo estado)
@@ -268,24 +267,7 @@ public class Vuelo
 	    }
 	}
 	
-	public void setFase(FaseVuelo fase){
-	    if (fase != null)
-	    {
-	        this.fase = fase;
-	    }
-	    else
-	    {
-	        this.fase = FaseVuelo.PROGRAMADO;
-	    }
-	
-	    this.isOnLand = (this.fase != FaseVuelo.EN_VUELO);
-	    this.hasArrived = (this.fase == FaseVuelo.ATERRIZADO);
-	
-	    if (this.avion != null)
-	    {
-	        this.avion.setEnVuelo(this.fase == FaseVuelo.EN_VUELO);
-	    }
-	}
+
 
 
 }

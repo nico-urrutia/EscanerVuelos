@@ -12,6 +12,7 @@ import java.awt.Font;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 import java.util.Set;
 import java.util.TreeSet;
@@ -30,6 +31,10 @@ import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 import javax.swing.table.TableCellRenderer;
 
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import observer.GestorEventos;
+
 import db.GestorBD;
 import domain.Aerolinea;
 import domain.Aeropuerto;
@@ -37,7 +42,7 @@ import domain.Avion;
 import domain.EstadoVuelo;
 import domain.Vuelo;
 
-public class VentanaControlador extends JFrame
+public class VentanaControlador extends JFrame implements IObserverVuelos
 {
     private static final long serialVersionUID = 1L;
     public GestorBD gestorBD;
@@ -194,7 +199,9 @@ public class VentanaControlador extends JFrame
         
         hiloControl = new HiloControlAereo();
         hiloControl.start();
-
+        
+        GestorEventos.getInstance().suscribir(this);//suscribir la ventana al gestor de eventos
+        
         addWindowListener(new WindowAdapter()
         {
             //Ayuda con la IA para el listener
@@ -202,6 +209,12 @@ public class VentanaControlador extends JFrame
             public void windowClosing(WindowEvent e)
             {
                 hiloControl.detener();
+            }
+            @Override
+            public void windowClosed(WindowEvent e)
+            {
+                hiloControl.detener();
+                GestorEventos.getInstance().desuscribir(VentanaControlador.this);
             }
         });	
 
@@ -394,6 +407,12 @@ public class VentanaControlador extends JFrame
                     + puerta);
             cargarTabla();
         }
+    }
+    
+    @Override
+    public void onVuelosActualizados(List<Vuelo> vuelosModificados)
+    {
+        cargarTabla();
     }
     
     private class HiloControlAereo extends Thread
