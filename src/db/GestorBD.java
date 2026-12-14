@@ -28,8 +28,7 @@ public class GestorBD
 
 	public boolean cargarAeropuertos(ArrayList<Aeropuerto> aeropuertos)
 	{
-		//ASIER
-		
+	
 		String sqlSelect="SELECT * FROM aeropuerto";
 		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
 	             PreparedStatement pst = con.prepareStatement(sqlSelect))
@@ -53,9 +52,9 @@ public class GestorBD
 		}
 		catch (Exception e)
 		{
-
 			System.out.println("Ha habido un error en la carga de aeropuertos:"
 					+e.getLocalizedMessage());
+			return false;
 			
 		}
 		return true;
@@ -243,13 +242,15 @@ public class GestorBD
 	    VALUES (?, ?)
 	    """;
 
-	try (Connection con = DriverManager.getConnection(CONNECTION_STRING))
+	try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
+			  PreparedStatement pstCrear = con.prepareStatement(sqlCrear);
+		    PreparedStatement pstInsertar = con.prepareStatement(sqlInsertar);
+)
 	{
 
-	    PreparedStatement pstCrear = con.prepareStatement(sqlCrear);
+	  
 	    pstCrear.executeUpdate();
 
-	    PreparedStatement pstInsertar = con.prepareStatement(sqlInsertar);
 	    pstInsertar.setString(1, "admin");
 	    pstInsertar.setString(2, "12345");
 	    pstInsertar.executeUpdate();
