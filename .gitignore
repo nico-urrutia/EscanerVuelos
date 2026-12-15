@@ -9,6 +9,9 @@ target/
 *.log
 hs_err_pid*
 
+#module info
+module-info.java
+
 # Eclipse
 .metadata/
 .settings/
