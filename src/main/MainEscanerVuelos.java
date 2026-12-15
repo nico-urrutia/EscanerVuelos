@@ -1,6 +1,7 @@
 package main;
 
 import java.util.ArrayList;
+
 import com.formdev.flatlaf.FlatLightLaf;
 
 import java.util.Arrays;

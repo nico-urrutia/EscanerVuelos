@@ -36,6 +36,8 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.table.TableCellRenderer;
+
+import db.GestorBD;
 import domain.Aerolinea;
 import domain.Aeropuerto;
 import domain.Vuelo;
@@ -452,15 +454,20 @@ public class VentanaInicial extends JFrame implements IObserverVuelos
 			String password = dialogo.getPassword();
 
 			// TODO: comprobar con la base de datos
-			usuarioActual = usuario;
-			btnLogin.setText("Hola, " + usuario);
-			btnLogin.setEnabled(false);
-			btnRegistro.setEnabled(false);
+			if (GestorBD.comprobarLogin(usuario, password)) {
+				usuarioActual = usuario;
+				btnLogin.setText("Hola, " + usuario);
+				btnLogin.setEnabled(false);
+				btnRegistro.setEnabled(false);
 
-			JOptionPane.showMessageDialog(this,
-					"Sesión iniciada como " + usuario,
-					"Login", JOptionPane.INFORMATION_MESSAGE);
-		}
+				JOptionPane.showMessageDialog(this,
+						"Sesión iniciada como " + usuario,
+						"Login", JOptionPane.INFORMATION_MESSAGE);
+			}else {
+				JOptionPane.showMessageDialog(this, "Usuario o contraseña incorrectos", "Error de Login", JOptionPane.ERROR_MESSAGE);
+			}
+			}
+
 	}
 
 	private void abrirRegistro()
