@@ -5,6 +5,7 @@ import java.awt.BorderLayout;
 import observer.*;
 
 import java.awt.CardLayout;
+import domain.SesionUsuario;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
@@ -53,6 +54,12 @@ public class VentanaControlador extends JFrame implements IObserverVuelos
 
     public VentanaControlador(Aeropuerto aeropuerto)
     {
+    	
+    	if (!SesionUsuario.esControlador())
+    	{
+    	    throw new IllegalStateException("Se requiere sesión de controlador");
+    	}
+    	
     	gestorBD = new GestorBD();
         this.aeropuerto = aeropuerto;
 
@@ -174,6 +181,7 @@ public class VentanaControlador extends JFrame implements IObserverVuelos
         JButton botonCancelado = new JButton("Cancelado");
         JButton botonPuerta = new JButton("Asignar puerta");
         JButton botonCambiarAeropuerto = new JButton("Cambiar aeropuerto");
+        JButton botonCerrarSesion = new JButton("Cerrar sesión");
 
 
         JPanel panelBotones = new JPanel();
@@ -182,6 +190,7 @@ public class VentanaControlador extends JFrame implements IObserverVuelos
         panelBotones.add(botonCancelado);
         panelBotones.add(botonPuerta);
         panelBotones.add(botonCambiarAeropuerto);
+        panelBotones.add(botonCerrarSesion);
 
         // Listeners
         comboTipo.addActionListener(e -> cargarTabla());
@@ -190,6 +199,11 @@ public class VentanaControlador extends JFrame implements IObserverVuelos
         botonCancelado.addActionListener(e -> cambiarEstado(EstadoVuelo.CANCELADO));
         botonPuerta.addActionListener(e -> asignarPuerta());
         botonCambiarAeropuerto.addActionListener(e -> cambiarAeropuerto());
+        botonCerrarSesion.addActionListener(e ->
+        {
+            SesionUsuario.cerrar();
+            dispose();
+        });
 
         add(panelNorte, BorderLayout.NORTH);
         add(new JScrollPane(tabla), BorderLayout.CENTER);

@@ -1,14 +1,6 @@
 package gui;
 
 import java.awt.BorderLayout;
-
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
-import observer.GestorEventos;
-import observer.IObserverVuelos;
-
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -16,31 +8,36 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Image;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
+
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.table.TableCellRenderer;
 
-import db.GestorBD;
-import domain.Aerolinea;
 import domain.Aeropuerto;
+import domain.SesionUsuario;
 import domain.Vuelo;
+import observer.GestorEventos;
+import observer.IObserverVuelos;
 
 
 public class VentanaInicial extends JFrame implements IObserverVuelos
@@ -60,7 +57,6 @@ public class VentanaInicial extends JFrame implements IObserverVuelos
 	private JButton btnRegistro;
 	private JPanel panelUsuario;
 	private JPanel cabecera;
-	private String usuarioActual = null;
 
 	public VentanaInicial(ArrayList<Aeropuerto> aeropuertos, ArrayList<Vuelo> vuelos)
 	{
@@ -121,7 +117,15 @@ public class VentanaInicial extends JFrame implements IObserverVuelos
 			@Override
 			public void actionPerformed(ActionEvent e)
 			{
-				abrirLogin();
+				if (SesionUsuario.haIniciadoSesion())
+				{
+					SesionUsuario.cerrar();
+					actualizarCabecera();
+				}
+				else
+				{
+					abrirLogin();
+				}
 			}
 		});
 
@@ -327,8 +331,8 @@ public class VentanaInicial extends JFrame implements IObserverVuelos
 						{
 							ModeloAeropuerto filaSeleccionada = (ModeloAeropuerto) tabla.getModel();
 							Aeropuerto aeropuerto = filaSeleccionada.getAeropuerto(fila);
-							new SeleccionarPantallaAeropuerto(aeropuerto);
-						}
+							SeleccionarPantallaAeropuerto.mostrar(VentanaInicial.this, aeropuerto);
+							}
 					}
 				}
 			}
@@ -379,6 +383,7 @@ public class VentanaInicial extends JFrame implements IObserverVuelos
 		setLocationRelativeTo(null);
 		ImageIcon imagen = new ImageIcon("resources/logo.png");
 		setIconImage(imagen.getImage());
+		actualizarCabecera();
 		setVisible(true);
 
 	    GestorEventos.getInstance().suscribir(this);//suscribirlo, y al cerrar, desuscribir
@@ -445,48 +450,32 @@ public class VentanaInicial extends JFrame implements IObserverVuelos
 	}
 	private void abrirLogin()
 	{
-		DialogoLogin dialogo = new DialogoLogin(this);
-		dialogo.setVisible(true); 
-
-		if (dialogo.isAceptado())
+		if (DialogoLogin.pedirLogin(this))
 		{
-			String usuario = dialogo.getUsuario();
-			String password = dialogo.getPassword();
-
-			// TODO: comprobar con la base de datos
-			if (GestorBD.comprobarLogin(usuario, password)) {
-				usuarioActual = usuario;
-				btnLogin.setText("Hola, " + usuario);
-				btnLogin.setEnabled(false);
-				btnRegistro.setEnabled(false);
-
-				JOptionPane.showMessageDialog(this,
-						"Sesión iniciada como " + usuario,
-						"Login", JOptionPane.INFORMATION_MESSAGE);
-			}else {
-				JOptionPane.showMessageDialog(this, "Usuario o contraseña incorrectos", "Error de Login", JOptionPane.ERROR_MESSAGE);
-			}
-			}
-
+			actualizarCabecera();
+		}
 	}
 
 	private void abrirRegistro()
 	{
-		DialogoRegistro dialogo = new DialogoRegistro(this);
-		dialogo.setVisible(true);
-
-		if (dialogo.isAceptado())
-		{
-			String usuario = dialogo.getUsuario();
-			String password = dialogo.getPassword();
-
-			// TODO: guardar en la base de datos
-			JOptionPane.showMessageDialog(this,
-					"Usuario creado: " + usuario,
-					"Registro", JOptionPane.INFORMATION_MESSAGE);
-		}
+		DialogoRegistro.pedirRegistro(this);
 	}
-	
+
+	private void actualizarCabecera()
+	{
+		if (SesionUsuario.haIniciadoSesion())
+		{
+			btnLogin.setText("Cerrar sesión (" + SesionUsuario.getUsuario() + ")");
+			btnRegistro.setVisible(false);
+		}
+		else
+		{
+			btnLogin.setText("Iniciar sesión");
+			btnRegistro.setVisible(true);
+		}
+		panelUsuario.revalidate();
+		panelUsuario.repaint();
+	}
     @Override
     public void onVuelosActualizados(List<Vuelo> vuelosModificados)
     {

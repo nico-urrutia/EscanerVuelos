@@ -11,63 +11,68 @@ import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 
+import db.GestorBD;
+import domain.Configuracion;
+
 public class DialogoRegistro extends JDialog
 {
-
 	private static final long serialVersionUID = 1L;
 
+	private JFrame padre;
 	private JTextField txtUsuario;
 	private JPasswordField txtPassword;
 	private JPasswordField txtPassword2;
+	private JPasswordField txtMaestra;
 	private JLabel lblError;
-	private JButton btnAceptar;
+	private JButton btnCrear;
 	private JButton btnCancelar;
+	private boolean creado = false;
 
-	private boolean aceptado = false;
-	private String usuario = "";
-	private String password = "";
-
-	public DialogoRegistro(JFrame padre)
+	// Muestra el diálogo y devuelve true si se creó el usuario
+	public static boolean pedirRegistro(JFrame padre)
 	{
-		super(padre, "Crear usuario", true);
+		DialogoRegistro dialogo = new DialogoRegistro(padre);
+		dialogo.setVisible(true);
+		return dialogo.creado;
+	}
 
-		JPanel panelFormulario = new JPanel();
-		panelFormulario.setLayout(new GridLayout(3, 2, 10, 10));
+	private DialogoRegistro(JFrame padre)
+	{
+		super(padre, "Crear controlador aéreo", true);
+		this.padre = padre;
+
+		JPanel panelFormulario = new JPanel(new GridLayout(4, 2, 10, 10));
 		panelFormulario.setBorder(new EmptyBorder(20, 20, 10, 20));
-
-		JLabel lblUsuario = new JLabel("Usuario:");
 		txtUsuario = new JTextField(15);
-		JLabel lblPassword = new JLabel("Contraseña:");
 		txtPassword = new JPasswordField(15);
-		JLabel lblPassword2 = new JLabel("Repetir contraseña:");
 		txtPassword2 = new JPasswordField(15);
-
-		panelFormulario.add(lblUsuario);
+		txtMaestra = new JPasswordField(15);
+		panelFormulario.add(new JLabel("Usuario:"));
 		panelFormulario.add(txtUsuario);
-		panelFormulario.add(lblPassword);
+		panelFormulario.add(new JLabel("Contraseña:"));
 		panelFormulario.add(txtPassword);
-		panelFormulario.add(lblPassword2);
+		panelFormulario.add(new JLabel("Repetir contraseña:"));
 		panelFormulario.add(txtPassword2);
+		panelFormulario.add(new JLabel("Clave maestra:"));
+		panelFormulario.add(txtMaestra);
 
 		lblError = new JLabel(" ");
 		lblError.setForeground(Color.RED);
 		lblError.setHorizontalAlignment(JLabel.CENTER);
 
-		JPanel panelBotones = new JPanel();
-		panelBotones.setLayout(new FlowLayout(FlowLayout.RIGHT, 10, 10));
-
-		btnAceptar = new JButton("Crear");
+		JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 10));
 		btnCancelar = new JButton("Cancelar");
+		btnCrear = new JButton("Crear");
 		panelBotones.add(btnCancelar);
-		panelBotones.add(btnAceptar);
+		panelBotones.add(btnCrear);
 
-		JPanel panelSur = new JPanel();
-		panelSur.setLayout(new BorderLayout());
+		JPanel panelSur = new JPanel(new BorderLayout());
 		panelSur.add(lblError, BorderLayout.NORTH);
 		panelSur.add(panelBotones, BorderLayout.SOUTH);
 
@@ -75,38 +80,12 @@ public class DialogoRegistro extends JDialog
 		add(panelFormulario, BorderLayout.CENTER);
 		add(panelSur, BorderLayout.SOUTH);
 
-		btnAceptar.addActionListener(new ActionListener()
+		btnCrear.addActionListener(new ActionListener()
 		{
 			@Override
 			public void actionPerformed(ActionEvent e)
 			{
-				String u = txtUsuario.getText().trim();
-				String p1 = new String(txtPassword.getPassword());
-				String p2 = new String(txtPassword2.getPassword());
-
-				if (u.isEmpty())
-				{
-					lblError.setText("Escribe el usuario");
-				}
-				else if (p1.isEmpty())
-				{
-					lblError.setText("Escribe la contraseña");
-				}
-				else if (p1.length() < 4)
-				{
-					lblError.setText("La contraseña debe tener al menos 4 caracteres");
-				}
-				else if (!p1.equals(p2))
-				{
-					lblError.setText("Las contraseñas no coinciden");
-				}
-				else
-				{
-					usuario = u;
-					password = p1;
-					aceptado = true;
-					dispose();
-				}
+				intentarCrear();
 			}
 		});
 
@@ -115,30 +94,57 @@ public class DialogoRegistro extends JDialog
 			@Override
 			public void actionPerformed(ActionEvent e)
 			{
-				aceptado = false;
 				dispose();
 			}
 		});
 
-		getRootPane().setDefaultButton(btnAceptar);
-
+		getRootPane().setDefaultButton(btnCrear);
 		setResizable(false);
 		pack();
 		setLocationRelativeTo(padre);
 	}
 
-	public boolean isAceptado()
+	private void intentarCrear()
 	{
-		return aceptado;
-	}
+		String u = txtUsuario.getText().trim();
+		String p1 = new String(txtPassword.getPassword());
+		String p2 = new String(txtPassword2.getPassword());
+		String maestra = new String(txtMaestra.getPassword());
+		String claveReal = Configuracion.getClaveMaestra();
 
-	public String getUsuario()
-	{
-		return usuario;
-	}
-
-	public String getPassword()
-	{
-		return password;
+		if (u.isEmpty() || p1.isEmpty() || p2.isEmpty() || maestra.isEmpty())
+		{
+			lblError.setText("Rellena todos los campos");
+		}
+		else if (claveReal == null || claveReal.isEmpty())
+		{
+			// Sin configuración, nunca se permite el alta
+			lblError.setText("Registro no disponible: falta config.properties");
+		}
+		else if (!maestra.equals(claveReal))
+		{
+			lblError.setText("Clave maestra incorrecta");
+			txtMaestra.setText("");
+		}
+		else if (p1.length() < 4)
+		{
+			lblError.setText("La contraseña debe tener al menos 4 caracteres");
+		}
+		else if (!p1.equals(p2))
+		{
+			lblError.setText("Las contraseñas no coinciden");
+		}
+		else if (GestorBD.registrarControlador(u, p1))
+		{
+			creado = true;
+			JOptionPane.showMessageDialog(padre,
+					"Controlador '" + u + "' creado correctamente",
+					"Registro", JOptionPane.INFORMATION_MESSAGE);
+			dispose();
+		}
+		else
+		{
+			lblError.setText("No se pudo crear (¿el usuario ya existe?)");
+		}
 	}
 }

@@ -16,66 +16,64 @@ import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 
+import db.GestorBD;
+import domain.SesionUsuario;
+
 public class DialogoLogin extends JDialog
 {
-
 	private static final long serialVersionUID = 1L;
 
+	private JFrame padre;
 	private JTextField txtUsuario;
 	private JPasswordField txtPassword;
 	private JLabel lblError;
 	private JButton btnAceptar;
 	private JButton btnCancelar;
-
+	private JButton btnNuevo;
 	private boolean aceptado = false;
-	private String usuario = "";
-	private String password = "";
 
-	public DialogoLogin(JFrame padre)
+	// Muestra el diálogo y devuelve true si el login fue correcto
+	public static boolean pedirLogin(JFrame padre)
 	{
-		super(padre, "Iniciar sesión", true); 
+		DialogoLogin dialogo = new DialogoLogin(padre);
+		dialogo.setVisible(true); // modal: espera aquí hasta que se cierre
+		return dialogo.aceptado;
+	}
 
-		// Panel del formulario
-		JPanel panelFormulario = new JPanel();
-		panelFormulario.setLayout(new GridLayout(2, 2, 10, 10));
+	private DialogoLogin(JFrame padre)
+	{
+		super(padre, "Iniciar sesión", true);
+		this.padre = padre;
+
+		JPanel panelFormulario = new JPanel(new GridLayout(2, 2, 10, 10));
 		panelFormulario.setBorder(new EmptyBorder(20, 20, 10, 20));
-
-		JLabel lblUsuario = new JLabel("Usuario:");
 		txtUsuario = new JTextField(15);
-		JLabel lblPassword = new JLabel("Contraseña:");
 		txtPassword = new JPasswordField(15);
-
-		panelFormulario.add(lblUsuario);
+		panelFormulario.add(new JLabel("Usuario:"));
 		panelFormulario.add(txtUsuario);
-		panelFormulario.add(lblPassword);
+		panelFormulario.add(new JLabel("Contraseña:"));
 		panelFormulario.add(txtPassword);
 
 		lblError = new JLabel(" ");
 		lblError.setForeground(Color.RED);
 		lblError.setHorizontalAlignment(JLabel.CENTER);
 
-		// Panel de botones
-		JPanel panelBotones = new JPanel();
-		panelBotones.setLayout(new FlowLayout(FlowLayout.RIGHT, 10, 10));
-
-		btnAceptar = new JButton("Aceptar");
+		JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 10));
+		btnNuevo = new JButton("Crear usuario");
 		btnCancelar = new JButton("Cancelar");
+		btnAceptar = new JButton("Acceder");
+		panelBotones.add(btnNuevo);
 		panelBotones.add(btnCancelar);
 		panelBotones.add(btnAceptar);
 
-		
-		// Panel inferior: error + botones
-		JPanel panelSur = new JPanel();
-		panelSur.setLayout(new BorderLayout());
+		JPanel panelSur = new JPanel(new BorderLayout());
 		panelSur.add(lblError, BorderLayout.NORTH);
 		panelSur.add(panelBotones, BorderLayout.SOUTH);
 
-		
 		setLayout(new BorderLayout());
 		add(panelFormulario, BorderLayout.CENTER);
 		add(panelSur, BorderLayout.SOUTH);
 
-		
 		btnAceptar.addActionListener(new ActionListener()
 		{
 			@Override
@@ -84,20 +82,21 @@ public class DialogoLogin extends JDialog
 				String u = txtUsuario.getText().trim();
 				String p = new String(txtPassword.getPassword());
 
-				if (u.isEmpty())
+				if (u.isEmpty() || p.isEmpty())
 				{
-					lblError.setText("Escribe el usuario");
+					lblError.setText("Rellena usuario y contraseña");
 				}
-				else if (p.isEmpty())
+				else if (GestorBD.comprobarLogin(u, p))
 				{
-					lblError.setText("Escribe la contraseña");
+					SesionUsuario.iniciar(u, SesionUsuario.Rol.CONTROLADOR);
+					aceptado = true;
+					dispose();
 				}
 				else
 				{
-					usuario = u;
-					password = p;
-					aceptado = true;
-					dispose();
+					lblError.setText("Usuario o contraseña incorrectos");
+					txtPassword.setText("");
+					txtPassword.requestFocusInWindow();
 				}
 			}
 		});
@@ -107,30 +106,22 @@ public class DialogoLogin extends JDialog
 			@Override
 			public void actionPerformed(ActionEvent e)
 			{
-				aceptado = false;
 				dispose();
 			}
 		});
 
+		btnNuevo.addActionListener(new ActionListener()
+		{
+			@Override
+			public void actionPerformed(ActionEvent e)
+			{
+				DialogoRegistro.pedirRegistro(DialogoLogin.this.padre);
+			}
+		});
+
 		getRootPane().setDefaultButton(btnAceptar);
-
 		setResizable(false);
-		pack(); 
+		pack();
 		setLocationRelativeTo(padre);
-	}
-
-	public boolean isAceptado()
-	{
-		return aceptado;
-	}
-
-	public String getUsuario()
-	{
-		return usuario;
-	}
-
-	public String getPassword()
-	{
-		return password;
 	}
 }
