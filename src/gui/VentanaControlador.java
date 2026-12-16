@@ -192,6 +192,7 @@ public class VentanaControlador extends JFrame implements IObserverVuelos
         panelBotones.add(botonCambiarAeropuerto);
         panelBotones.add(botonCerrarSesion);
 
+        
         // Listeners
         comboTipo.addActionListener(e -> cargarTabla());
         botonATiempo.addActionListener(e -> cambiarEstado(EstadoVuelo.A_TIEMPO));

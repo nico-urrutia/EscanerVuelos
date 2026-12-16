@@ -138,6 +138,7 @@ public class VentanaInicial extends JFrame implements IObserverVuelos
 				abrirRegistro();
 			}
 		});
+		
 		// CENTER: búsqueda arriba, tabla abajo
 		JPanel panelCentro = new JPanel(new BorderLayout());
 
@@ -147,11 +148,13 @@ public class VentanaInicial extends JFrame implements IObserverVuelos
 		JPanel panelBusqueda = new JPanel();
 		panelBusqueda.add(new JLabel("Buscar por:"));
 		panelBusqueda.add(comboBoxBusqueda);
+		
 		// Uso de CardLayout para cambiar entre filtros de aeropuertos y vuelos con IA
 		CardLayout cartas = new CardLayout();
 		JPanel panelFiltros = new JPanel(cartas);
 
 		// Obtener lista de países únicos
+		
 		Set<String> paises = new TreeSet<>();
 		for (Aeropuerto aeropuerto : aeropuertos)
 		{
@@ -159,6 +162,7 @@ public class VentanaInicial extends JFrame implements IObserverVuelos
 		}
 
 		// Obtener lista de códigos de aeropuerto
+		
 		Set<String> codigos = new TreeSet<>();
 		for (Aeropuerto aeropuerto : aeropuertos)
 		{
@@ -166,6 +170,7 @@ public class VentanaInicial extends JFrame implements IObserverVuelos
 		}
 
 		// Filtros para aeropuertos
+		
 		JPanel filtrosAeropuerto = new JPanel();
 		comboPais = new JComboBox<>();
 		agregarDatos(comboPais, paises);
@@ -207,6 +212,7 @@ public class VentanaInicial extends JFrame implements IObserverVuelos
 			@Override
 			public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column)
 			{
+				
 				JLabel label = new JLabel(value.toString());
 				label.setFont(table.getTableHeader().getFont().deriveFont(Font.BOLD));
 				label.setHorizontalAlignment(JLabel.CENTER);
@@ -214,12 +220,10 @@ public class VentanaInicial extends JFrame implements IObserverVuelos
 				label.setOpaque(true);
 				if (table.getModel() instanceof ModeloVuelo)
 				{
-					// azul intenso
 					label.setBackground(new Color(55, 90, 180));
 				}
 				else
 				{
-					// rojo vino
 					label.setBackground(new Color(176, 58, 72));
 				}
 				label.setForeground(Color.WHITE);
@@ -367,18 +371,21 @@ public class VentanaInicial extends JFrame implements IObserverVuelos
 		});
 		// Para evitar que se renderize distinto al principio
 		aplicarFiltrosAeropuertos();
+		
 		// Si viene "Vuelos", ejecuta el listener y cambia de modo
 		comboBoxBusqueda.setSelectedItem(modoInicial);
 		tabla.setShowVerticalLines(false);
 		panelPrincipal.add(panelCentro, BorderLayout.CENTER);
 
-		// ---------- Ventana ----------
+		//Ventana 
 
 		this.setResizable(true);
 		setContentPane(panelPrincipal);
 		setTitle("Skyport Operations");
 		setSize(950, 600);
+		
 		// Ahora quien cierra la aplicación es el MenuPrincipal
+		
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setLocationRelativeTo(null);
 		ImageIcon imagen = new ImageIcon("resources/logo.png");
@@ -415,15 +422,20 @@ public class VentanaInicial extends JFrame implements IObserverVuelos
 		}
 
 		tabla.setModel(new ModeloAeropuerto(listaAeropuertos));
+		
 		tabla.setDefaultRenderer(Object.class, rendererAeropuerto);
+		
 		tabla.getColumnModel().getColumn(1).setPreferredWidth(200);
 	}
 
 	private void aplicarFiltrosVuelos()
 	{
 		String origen = (String) comboOrigen.getSelectedItem();
+		
 		String destino = (String) comboDestino.getSelectedItem();
+		
 		ArrayList<Vuelo> listaVuelos = new ArrayList<>();
+		
 		for (Vuelo v : this.vuelos)
 		{
 			boolean cumpleOrigen = "Todos".equals(origen)

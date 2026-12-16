@@ -13,7 +13,7 @@ public class SeleccionarPantallaAeropuerto
 	public static void mostrar(JFrame padre, Aeropuerto aeropuerto)
 	{
 		String[] opciones = { "Usuario", "Controlador aéreo" };
-		int seleccion = JOptionPane.showOptionDialog(
+		int seleccion = JOptionPane.showOptionDialog(  // Con ayuda de la IA
 				padre,
 				"¿Cómo deseas acceder al aeropuerto?",
 				"Tipo de Acceso",
