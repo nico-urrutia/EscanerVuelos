@@ -32,6 +32,9 @@ public class VentanaAeropuerto extends JFrame
     private final Color azulClaro = new Color(182, 221, 255);
     private final Color verdeClaro = new Color(185, 242, 220);
     private final Color grisFondo = new Color(244, 247, 251);
+    private JLabel lblImagen;
+    
+    private HiloCarrusel hiloCarrusel;
 
     public VentanaAeropuerto(Aeropuerto aeropuerto)
     {
@@ -59,15 +62,13 @@ public class VentanaAeropuerto extends JFrame
         informacion.setOpaque(false);
 
         // Fotografía
-        JPanel panelFoto = new JPanel(new BorderLayout());
-        panelFoto.setBackground(Color.WHITE);
-        panelFoto.setBorder(new LineBorder(
-                new Color(210, 220, 230), 1, true));
-
-        JLabel foto = new JLabel(aeropuerto.getImagen());
-     
-        panelFoto.add(foto, BorderLayout.CENTER);
-        informacion.add(panelFoto);
+        lblImagen = new JLabel();
+        lblImagen.setHorizontalAlignment(JLabel.CENTER);
+        lblImagen.setVerticalAlignment(JLabel.CENTER);
+        lblImagen.setFont(new Font("Courier", Font.BOLD, 92));
+        add(lblImagen, BorderLayout.CENTER);
+        
+        informacion.add(lblImagen);
 
         // Datos del aeropuerto
         JPanel datos = new JPanel(new BorderLayout(0, 12));
@@ -128,7 +129,39 @@ public class VentanaAeropuerto extends JFrame
         ImageIcon imagen = new ImageIcon("resources/logo.png");
 		setIconImage(imagen.getImage());
         setVisible(true);
+        hiloCarrusel = new HiloCarrusel(aeropuerto);
+        hiloCarrusel.start();
     }
+    
+    protected void actualizarLblBanner(String imagen) {
+    	SwingUtilities.invokeLater(() -> lblImagen.setIcon(new ImageIcon(imagen)));
+    }
+    
+    class HiloCarrusel extends Thread{
+    	Aeropuerto aeropuerto;
+    	public HiloCarrusel(Aeropuerto aeropuerto) {
+			super();
+			this.aeropuerto = aeropuerto;
+		}
+
+		@Override
+    	public void run() {
+    		int i = 0;
+    		while(!this.isInterrupted()) {
+    			if(i==3) {i=0;}
+    			try {
+        			actualizarLblBanner("resources/aeropuertos/"+aeropuerto.getCodigoIATA()+"/"+i+".png");
+        			i++;
+					sleep(1500);
+				} catch (InterruptedException e) {
+					e.printStackTrace();
+					break;
+				}
+    		}	
+    	}
+    	
+    };
+    
 
     private void agregarDato(
             JPanel panel, String etiqueta, String valor)
