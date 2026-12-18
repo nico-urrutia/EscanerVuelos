@@ -131,6 +131,7 @@ public class VentanaAeropuerto extends JFrame
         setVisible(true);
         hiloCarrusel = new HiloCarrusel(aeropuerto);
         hiloCarrusel.start();
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
     }
     
     protected void actualizarLblBanner(String imagen) {
