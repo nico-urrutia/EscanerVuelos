@@ -13,14 +13,12 @@ import domain.Vuelo;
 import logger.Log;
 
 //Imports para la base de datos
-import java.io.File;
 import java.sql.Connection;
 import java.time.LocalTime;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 
 
 public class GestorBD
@@ -56,8 +54,7 @@ public class GestorBD
 		}
 		catch (Exception e)
 		{
-			System.out.println("Ha habido un error en la carga de aeropuertos:"
-					+e.getLocalizedMessage());
+			Log.LOG.log(Level.SEVERE, "Error al cargar los aeropuertos", e);
 			return false;
 			
 		}
@@ -135,8 +132,7 @@ public class GestorBD
 		}
 		catch (Exception e)
 		{
-			System.out.println("Ha habido un error en la carga de vuelos");
-			e.printStackTrace();
+			Log.LOG.log(Level.SEVERE, "Error al cargar los vuelos", e);
 			return false;
 		}
 
@@ -186,8 +182,7 @@ public class GestorBD
 	    }
 	    catch (Exception e)
 	    {
-	        System.out.println("Ha habido un error en la carga de aerolineas");
-	        e.printStackTrace();
+	    	Log.LOG.log(Level.SEVERE, "Error al cargar las aerolíneas", e);
 	        return false;
 	    }
 
@@ -224,8 +219,7 @@ public class GestorBD
 		}
 		catch (Exception e)
 		{
-			System.out.println("Ha ocurrido un error en la carga de aviones");
-			e.printStackTrace();
+			Log.LOG.log(Level.SEVERE, "Error al cargar los aviones", e);
 			return false;
 		}
 		return true;
@@ -262,8 +256,7 @@ public class GestorBD
 	}
 	catch (Exception e)
 	{
-	    System.out.println("Ha habido un error en la carga de usuarios");
-	    e.printStackTrace();
+		Log.LOG.log(Level.SEVERE, "Error al preparar los usuarios", e);
 	    return false;
 	}
 
@@ -297,7 +290,7 @@ public class GestorBD
 	    }
 	    catch (SQLException e)
 	    {
-	        e.printStackTrace();
+	    	Log.LOG.log(Level.SEVERE, "Error al comprobar el login", e);
 	        return false;
 	    }
 	}
@@ -355,8 +348,7 @@ public class GestorBD
 	    }
 	    catch (SQLException e)
 	    {
-	        System.out.println("Ha ocurrido un error al registrar el controlador (posible usuario duplicado)");
-	        e.printStackTrace();
+	    	Log.LOG.log(Level.WARNING, "No se pudo registrar al usuario " + usuario, e);
 	        return false;
 	    }
 	}
