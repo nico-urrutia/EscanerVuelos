@@ -42,6 +42,7 @@ import domain.Aeropuerto;
 import domain.Avion;
 import domain.EstadoVuelo;
 import domain.Vuelo;
+import logger.Log;
 
 public class VentanaControlador extends JFrame implements IObserverVuelos
 {
@@ -379,6 +380,7 @@ public class VentanaControlador extends JFrame implements IObserverVuelos
             v.getAeropuertoDestino().liberarPuertaLlegada(v);
         }
         gestorBD.cambiarEstadoVuelo(v, nuevoEstado);
+        Log.LOG.info("Vuelo " + v.getCodVuelo() + " cambiado a " + nuevoEstado);
         cargarTabla();
     }
 
@@ -416,6 +418,7 @@ public class VentanaControlador extends JFrame implements IObserverVuelos
         }
         else
         {
+        	Log.LOG.info("Puerta " + puerta + " asignada a " + v.getCodVuelo());
             JOptionPane.showMessageDialog(this, "Vuelo "
                     + v.getCodVuelo()
                     + " → puerta "
@@ -526,7 +529,7 @@ public class VentanaControlador extends JFrame implements IObserverVuelos
 
                 if (mensaje != null)
                 {
-                    System.out.println(mensaje);
+                	Log.LOG.info(mensaje);
                     SwingUtilities.invokeLater(() ->
                     {
                     	gestorBD.cambiarEstadoVuelo(vuelo, vuelo.getEstado());

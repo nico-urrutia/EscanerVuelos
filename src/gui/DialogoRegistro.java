@@ -19,6 +19,7 @@ import javax.swing.border.EmptyBorder;
 
 import db.GestorBD;
 import domain.Configuracion;
+import logger.Log;
 
 public class DialogoRegistro extends JDialog
 {
@@ -123,6 +124,7 @@ public class DialogoRegistro extends JDialog
 		}
 		else if (!maestra.equals(claveReal))
 		{
+			Log.LOG.warning("Clave maestra incorrecta al registrar: " + u);
 			lblError.setText("Clave maestra incorrecta");
 			txtMaestra.setText("");
 		}
@@ -137,10 +139,11 @@ public class DialogoRegistro extends JDialog
 		else if (GestorBD.registrarControlador(u, p1))
 		{
 			creado = true;
+			Log.LOG.info("Usuario creado: " + u);
 			JOptionPane.showMessageDialog(padre,
 					"Controlador '" + u + "' creado correctamente",
 					"Registro", JOptionPane.INFORMATION_MESSAGE);
-			dispose();
+			dispose();	
 		}
 		else
 		{

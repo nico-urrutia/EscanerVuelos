@@ -96,7 +96,7 @@ public class DialogoLogin extends JDialog
 				}
 				else
 				{
-					Log.LOG.warning("Login incorrecto: " + u);
+					Log.LOG.warning("Login incorrecto: " + u);	
 					lblError.setText("Usuario o contraseña incorrectos");
 					txtPassword.setText("");
 					txtPassword.requestFocusInWindow();
