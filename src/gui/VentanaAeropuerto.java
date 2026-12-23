@@ -22,6 +22,7 @@ import javax.swing.border.LineBorder;
 
 import domain.Aeropuerto;
 import gui.PantallaLlegadasSalidas.TipoInformacion;
+import logger.Log;
 
 public class VentanaAeropuerto extends JFrame
 {
@@ -155,7 +156,7 @@ public class VentanaAeropuerto extends JFrame
         			i++;
 					sleep(1500);
 				} catch (InterruptedException e) {
-					e.printStackTrace();
+					Log.LOG.info("Carrusel detenido");
 					break;
 				}
     		}	

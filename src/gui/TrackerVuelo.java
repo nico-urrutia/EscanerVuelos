@@ -1,12 +1,13 @@
-package gui;
+	package gui;
 import java.awt.*;
 import java.time.LocalTime;
-
+import java.util.logging.Level;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
 import javax.swing.*;
 import domain.*;
+import logger.Log;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -73,7 +74,7 @@ public class TrackerVuelo extends JFrame
 			imagenMapa = null;
 			imagenAvion = null;
 			imagenAeropuerto = null;
-			e.printStackTrace();
+			Log.LOG.log(Level.SEVERE, "Error al cargar el mapa del tracker", e);
 		}
 		
 	    final BufferedImage mapaFinal = imagenMapa;

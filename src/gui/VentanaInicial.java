@@ -36,6 +36,7 @@ import javax.swing.table.TableCellRenderer;
 import domain.Aeropuerto;
 import domain.SesionUsuario;
 import domain.Vuelo;
+import logger.Log;
 import observer.GestorEventos;
 import observer.IObserverVuelos;
 
@@ -82,7 +83,7 @@ public class VentanaInicial extends JFrame implements IObserverVuelos
 		}
 		else
 		{
-			System.err.println("No se encuentra la imagen resources/logo.png");
+			Log.LOG.warning("No se encuentra la imagen resources/logo.png");
 		}
 		JLabel titulo = new JLabel("SKYPORT OPERATIONS", JLabel.CENTER);
 		titulo.setFont(new Font("SansSerif", Font.BOLD, 20));

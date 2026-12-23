@@ -19,6 +19,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Level;
 
 import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
@@ -38,6 +39,7 @@ import javax.swing.table.DefaultTableCellRenderer;
 import db.GestorBD;
 import domain.Aeropuerto;
 import domain.Vuelo;
+import logger.Log;
 
 public class BuscarEscalas extends JFrame
 {
@@ -398,7 +400,7 @@ public class BuscarEscalas extends JFrame
     	{
     		imagenMapa = null;
     		imagenAeropuerto = null;
-    		e.printStackTrace();
+    		Log.LOG.log(Level.SEVERE, "Error al cargar el mapa de escalas", e);
     	}
 
     	final BufferedImage mapaFinal = imagenMapa;

@@ -14,6 +14,7 @@ public class Log
     {
         try
         {
+        	// Crea el fichero donde se guardan los mensajes del logger (eventos y errores)
             FileHandler archivo = new FileHandler("skyport.log", true);
             archivo.setFormatter(new SimpleFormatter());
             LOG.addHandler(archivo);
