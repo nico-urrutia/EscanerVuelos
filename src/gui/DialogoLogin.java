@@ -18,6 +18,7 @@ import javax.swing.border.EmptyBorder;
 
 import db.GestorBD;
 import domain.SesionUsuario;
+import logger.Log;
 
 public class DialogoLogin extends JDialog
 {
@@ -89,11 +90,13 @@ public class DialogoLogin extends JDialog
 				else if (GestorBD.comprobarLogin(u, p))
 				{
 					SesionUsuario.iniciar(u, SesionUsuario.Rol.CONTROLADOR);
+					Log.LOG.info("Sesión iniciada: " + u);
 					aceptado = true;
 					dispose();
 				}
 				else
 				{
+					Log.LOG.warning("Login incorrecto: " + u);
 					lblError.setText("Usuario o contraseña incorrectos");
 					txtPassword.setText("");
 					txtPassword.requestFocusInWindow();

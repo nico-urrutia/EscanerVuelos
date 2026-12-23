@@ -1,7 +1,7 @@
 package db;
 
 import java.util.ArrayList;
-
+import java.util.logging.Level;
 
 import observer.*;
 
@@ -10,6 +10,7 @@ import domain.Aeropuerto;
 import domain.Avion;
 import domain.EstadoVuelo;
 import domain.Vuelo;
+import logger.Log;
 
 //Imports para la base de datos
 import java.io.File;
@@ -325,9 +326,8 @@ public class GestorBD
 		}
 		catch (Exception e)
 		{
-			System.out.println("Ha habido un error al cambiar el estado del vuelo");
-			e.printStackTrace();
-			return false;
+		    Log.LOG.log(Level.SEVERE, "Error al cambiar el estado del vuelo", e);
+		    return false;
 		}
 		return true;
 	}
