@@ -19,6 +19,7 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 
 public class GestorBD
@@ -351,6 +352,85 @@ public class GestorBD
 	    	Log.LOG.log(Level.WARNING, "No se pudo registrar al usuario " + usuario, e);
 	        return false;
 	    }
+	}
+	
+	// SQLite no permite "ADD COLUMN IF NOT EXISTS", así que miramos antes si la columna existe
+	private static void asegurarColumnaUltimoAeropuerto(Connection con) throws SQLException
+	{
+		boolean existe = false;
+
+		try (Statement st = con.createStatement();
+			 ResultSet rs = st.executeQuery("PRAGMA table_info(usuarios_controladores)"))
+		{
+			while (rs.next())
+			{
+				if ("ultimo_aeropuerto".equals(rs.getString("name")))
+				{
+					existe = true;
+				}
+			}
+		}
+
+		if (!existe)
+		{
+			try (Statement st = con.createStatement())
+			{
+				st.executeUpdate("ALTER TABLE usuarios_controladores ADD COLUMN ultimo_aeropuerto TEXT");
+			}
+		}
+	}
+
+	public static boolean guardarUltimoAeropuerto(String usuario, String codigoIATA)
+	{
+		String sql = "UPDATE usuarios_controladores SET ultimo_aeropuerto = ? WHERE usuario = ?";
+
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING))
+		{
+			asegurarColumnaUltimoAeropuerto(con);
+
+			try (PreparedStatement ps = con.prepareStatement(sql))
+			{
+				ps.setString(1, codigoIATA);
+				ps.setString(2, usuario);
+				return ps.executeUpdate() > 0;
+			}
+		}
+		catch (SQLException e)
+		{
+			System.out.println("Ha habido un error al guardar el último aeropuerto");
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	// Devuelve el código IATA, o null si el controlador aún no ha visitado ninguno
+	public static String obtenerUltimoAeropuerto(String usuario)
+	{
+		String sql = "SELECT ultimo_aeropuerto FROM usuarios_controladores WHERE usuario = ?";
+
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING))
+		{
+			asegurarColumnaUltimoAeropuerto(con);
+
+			try (PreparedStatement ps = con.prepareStatement(sql))
+			{
+				ps.setString(1, usuario);
+
+				try (ResultSet rs = ps.executeQuery())
+				{
+					if (rs.next())
+					{
+						return rs.getString("ultimo_aeropuerto");
+					}
+				}
+			}
+		}
+		catch (SQLException e)
+		{
+			System.out.println("Ha habido un error al leer el último aeropuerto");
+			e.printStackTrace();
+		}
+		return null;
 	}
 	
 }

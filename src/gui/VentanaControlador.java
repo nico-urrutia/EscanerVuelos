@@ -63,6 +63,11 @@ public class VentanaControlador extends JFrame implements IObserverVuelos
     	
     	gestorBD = new GestorBD();
         this.aeropuerto = aeropuerto;
+        
+        // Recordar este aeropuerto como el último visitado
+        String codigo = aeropuerto.getCodigoIATA();
+        SesionUsuario.setUltimoAeropuerto(codigo);
+        GestorBD.guardarUltimoAeropuerto(SesionUsuario.getUsuario(), codigo);
 
         // Arriba: título y combo Salidas/Llegadas
         JLabel titulo = new JLabel("CONTROL AÉREO - " + aeropuerto.getNombre()

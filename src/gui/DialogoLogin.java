@@ -90,6 +90,8 @@ public class DialogoLogin extends JDialog
 				else if (GestorBD.comprobarLogin(u, p))
 				{
 					SesionUsuario.iniciar(u, SesionUsuario.Rol.CONTROLADOR);
+					SesionUsuario.setUltimoAeropuerto(GestorBD.obtenerUltimoAeropuerto(u));
+					System.out.println("Último aeropuerto: " + SesionUsuario.getUltimoAeropuerto());
 					Log.LOG.info("Sesión iniciada: " + u);
 					aceptado = true;
 					dispose();
