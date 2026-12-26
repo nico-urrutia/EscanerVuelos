@@ -493,6 +493,27 @@ public class VentanaInicial extends JFrame implements IObserverVuelos
 		if (DialogoLogin.pedirLogin(this))
 		{
 			actualizarCabecera();
+			abrirUltimoAeropuerto();
+		}
+	}
+
+	// Si el controlador ya visitó algún aeropuerto, lo abre directamente
+	
+	private void abrirUltimoAeropuerto()
+	{
+		String codigo = SesionUsuario.getUltimoAeropuerto();
+		if (codigo == null)
+		{
+			return;   // primer login: no hay nada guardado
+		}
+
+		for (Aeropuerto a : aeropuertos)
+		{
+			if (a.getCodigoIATA().equals(codigo))
+			{
+				new VentanaControlador(a);
+				return;
+			}
 		}
 	}
 
