@@ -31,6 +31,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.table.JTableHeader;
 import javax.swing.table.TableCellRenderer;
 
 import domain.Aeropuerto;
@@ -58,6 +59,7 @@ public class VentanaInicial extends JFrame implements IObserverVuelos
 	private JButton btnRegistro;
 	private JPanel panelUsuario;
 	private JPanel cabecera;
+	private int columnaOver = -1;  
 
 	public VentanaInicial(ArrayList<Aeropuerto> aeropuertos, ArrayList<Vuelo> vuelos)
 	{
@@ -227,13 +229,38 @@ public class VentanaInicial extends JFrame implements IObserverVuelos
 				{
 					label.setBackground(new Color(176, 58, 72));
 				}
-				label.setForeground(Color.WHITE);
+				
+				label.setForeground(column == columnaOver ? Color.BLACK : Color.WHITE);
+				
 				return label;
 			}
 		};
 
 		this.tabla.getTableHeader().setDefaultRenderer(rendererCabecera);
 
+		JTableHeader cabeceraTabla = this.tabla.getTableHeader();
+
+		MouseAdapter hover = new MouseAdapter()
+		{
+			@Override
+			public void mouseMoved(MouseEvent e)
+			{
+				columnaOver = cabeceraTabla.columnAtPoint(e.getPoint());
+				cabeceraTabla.repaint();
+			}
+
+			@Override
+			public void mouseExited(MouseEvent e)
+			{
+				columnaOver = -1;
+				cabeceraTabla.repaint();
+			}
+		};
+		
+		cabeceraTabla.addMouseMotionListener(hover);
+		cabeceraTabla.addMouseListener(hover);
+		
+		
 		rendererAeropuerto = (table, value, isSelected, hasFocus, row, column) ->
 		{
 			JLabel label = new JLabel(value.toString());

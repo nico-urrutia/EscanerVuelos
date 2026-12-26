@@ -14,6 +14,8 @@ import java.awt.Image;
 import java.awt.RenderingHints;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -35,6 +37,7 @@ import javax.swing.JTable;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.JTableHeader;
 
 import db.GestorBD;
 import domain.Aeropuerto;
@@ -65,7 +68,7 @@ public class BuscarEscalas extends JFrame
     private ModeloEscalas modeloTabla;
     private JTable tablaResultados;
     private JLabel lblResultados;
-    
+    private int columnaOver = -1;  
     private JPanel panelMapa;
 
     public BuscarEscalas(ArrayList<Aeropuerto> aeropuertos)
@@ -211,13 +214,35 @@ public class BuscarEscalas extends JFrame
                 setHorizontalAlignment(SwingConstants.CENTER);
                 setBackground(COLOR_ESCALAS);
                 setForeground(Color.WHITE);
-                setFont(new Font("SansSerif", Font.BOLD, 12));
-
+                setForeground(column == columnaOver ? Color.BLACK : Color.WHITE);
+                	
                 return this;
             }
         });
 
         tablaResultados.getTableHeader().setPreferredSize(new Dimension(0, 40));
+        
+        JTableHeader cabeceraEscalas = tablaResultados.getTableHeader();
+
+        MouseAdapter hoverCabecera = new MouseAdapter()
+        {
+        	@Override
+        	public void mouseMoved(MouseEvent e)
+        	{
+        		columnaOver = cabeceraEscalas.columnAtPoint(e.getPoint());
+        		cabeceraEscalas.repaint();
+        	}
+
+        	@Override
+        	public void mouseExited(MouseEvent e)
+        	{
+        		columnaOver = -1;
+        		cabeceraEscalas.repaint();
+        	}
+        };
+        
+        cabeceraEscalas.addMouseMotionListener(hoverCabecera);
+        cabeceraEscalas.addMouseListener(hoverCabecera);
 
         tablaResultados.setRowHeight(42);
         tablaResultados.setFont(new Font("SansSerif", Font.PLAIN, 12));
