@@ -27,29 +27,33 @@ public class GestorBD
 {
 	//base de datos creada con Gemini 4 Neon
 	private static final String SQLITE_FILE = "resources/db/skyport.db";
-    protected static final String CONNECTION_STRING = "jdbc:sqlite:" + SQLITE_FILE;
+	protected static final String CONNECTION_STRING = "jdbc:sqlite:" + SQLITE_FILE;
 
-
+	/**
+	 * carga aeropuertos desde bd
+	 * @param aeropuertos
+	 * @return
+	 */
 	public boolean cargarAeropuertos(ArrayList<Aeropuerto> aeropuertos)
 	{
-	
+
 		String sqlSelect="SELECT * FROM aeropuerto";
 		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
-	             PreparedStatement pst = con.prepareStatement(sqlSelect))
+				PreparedStatement pst = con.prepareStatement(sqlSelect))
 		{
-			
+
 			ResultSet rs=pst.executeQuery();
 			Aeropuerto aeropuerto;
 			while(rs.next())
 			{
 				aeropuerto=new Aeropuerto(rs.getString("codigoIATA"),
-				rs.getString("nombre"),
-				rs.getString("ciudad"),
-				rs.getString("pais"),
-				rs.getDouble("x"),
-				rs.getDouble("y"),
-				rs.getInt("numPistas"));
-				
+						rs.getString("nombre"),
+						rs.getString("ciudad"),
+						rs.getString("pais"),
+						rs.getDouble("x"),
+						rs.getDouble("y"),
+						rs.getInt("numPistas"));
+
 				aeropuertos.add(aeropuerto);
 			}
 			rs.close();
@@ -58,17 +62,24 @@ public class GestorBD
 		{
 			Log.LOG.log(Level.SEVERE, "Error al cargar los aeropuertos", e);
 			return false;
-			
+
 		}
 		return true;
 	}
 
+	/**
+	 * carga vuelos desde bd
+	 * @param vuelos
+	 * @param aeropuertos
+	 * @param aerolineas
+	 * @param aviones
+	 * @return
+	 */
 	public boolean cargarVuelos(ArrayList<Vuelo> vuelos, ArrayList<Aeropuerto> aeropuertos, ArrayList<Aerolinea> aerolineas, ArrayList<Avion> aviones)
 	{
-		//NICO
 		String sqlSelect = "SELECT * FROM vuelo";
 		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
-	             PreparedStatement pst = con.prepareStatement(sqlSelect))
+				PreparedStatement pst = con.prepareStatement(sqlSelect))
 		{
 			ResultSet rs=pst.executeQuery();
 			Vuelo vuelo;
@@ -123,7 +134,7 @@ public class GestorBD
 						&& avion != null)
 				{
 					//comprobar que no son nulos antes de crear el vuelo
-					//la direccion del vuelo se calcula en el constructor de Vuelo, asi que de momento le paso 0f
+					//la direccion del vuelo se calcula en el constructor de Vuelo, asi que de momento pasamos 0f
 					vuelo = new Vuelo(codVuelo, origen.getX(), origen.getY(), 0f,
 							aerolinea, avion, new ArrayList<>(), origen, destino,
 							horaSalida, horaLlegada, estado);
@@ -140,83 +151,90 @@ public class GestorBD
 
 		for (Vuelo v : vuelos)
 		{
-			//Esto antes iba en el main, pero ahora tiene que estar despues de leer los datos de la BD
-		    v.getAerolinea().getVuelos().add(v);
-		    v.getAeropuertoOrigen().getSalidas().add(v);
-		    v.getAeropuertoDestino().getLlegadas().add(v);
+			v.getAerolinea().getVuelos().add(v);
+			v.getAeropuertoOrigen().getSalidas().add(v);
+			v.getAeropuertoDestino().getLlegadas().add(v);
 		}
 		return true;
 	}
-	
 
+	/**
+	 * carga aerolíneas desde bd
+	 * @param aerolineas
+	 * @return
+	 */
 	public boolean cargarAerolineas(ArrayList<Aerolinea> aerolineas)
 	{
 
-	    String sqlSelect = "SELECT * FROM aerolinea";
+		String sqlSelect = "SELECT * FROM aerolinea";
 
-	    try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
-	    		
-	         PreparedStatement pst = con.prepareStatement(sqlSelect);
-	    		
-	         ResultSet rs = pst.executeQuery())
-	    {
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
 
-	        while (rs.next())
-	        {
+				PreparedStatement pst = con.prepareStatement(sqlSelect);
 
-	            String nombre = rs.getString("nombre");
-	            
-	            String pais = rs.getString("pais");
-	            
-	            String codigoIATA = rs.getString("codigoIATA");
+				ResultSet rs = pst.executeQuery())
+		{
 
-	            Aerolinea aerolinea = new Aerolinea(
-	                nombre,
-	                pais,
-	                codigoIATA,
-	                new ArrayList<>(),
-	                new ArrayList<>()
-	            );
+			while (rs.next())
+			{
 
-	            aerolineas.add(aerolinea);
-	        }
+				String nombre = rs.getString("nombre");
 
-	    }
-	    catch (Exception e)
-	    {
-	    	Log.LOG.log(Level.SEVERE, "Error al cargar las aerolíneas", e);
-	        return false;
-	    }
+				String pais = rs.getString("pais");
 
-	    return true;
+				String codigoIATA = rs.getString("codigoIATA");
+
+				Aerolinea aerolinea = new Aerolinea(
+						nombre,
+						pais,
+						codigoIATA,
+						new ArrayList<>(),
+						new ArrayList<>()
+						);
+
+				aerolineas.add(aerolinea);
+			}
+
+		}
+		catch (Exception e)
+		{
+			Log.LOG.log(Level.SEVERE, "Error al cargar las aerolíneas", e);
+			return false;
+		}
+
+		return true;
 	}
-	
-	
+
+	/**
+	 * carga de aviones desde bd
+	 * @param aviones
+	 * @return
+	 */
 	public boolean cargarAviones(ArrayList<Avion> aviones)
 	{
 		String sqlSelect = "SELECT * FROM avion";
-		
+
 		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
-				
+
 				PreparedStatement pst = con.prepareStatement(sqlSelect))
 		{
 			ResultSet rs = pst.executeQuery();
-			
+
 			while(rs.next())
 			{
 				String matricula = rs.getString("matricula");
-				
+
 				String modelo = rs.getString("modelo");
-				
+
 				boolean enVuelo = rs.getBoolean("enVuelo");
-				
+
 				double speed = rs.getDouble("speed");
-				
+
 				Avion avion = new Avion(matricula, modelo, null, null, enVuelo, generarAsientosPorDefecto(), speed);
-				
+
 				aviones.add(avion);
 			}
-			
+
 			rs.close();
 		}
 		catch (Exception e)
@@ -226,92 +244,104 @@ public class GestorBD
 		}
 		return true;
 	}
-	
+	/**
+	 * crea la tabla de controladores y añade un usuario por defecto
+	 * @return
+	 */
 	public boolean manejoUsuariosControladores ()
 	{
 		String sqlCrear = """
-		    CREATE TABLE IF NOT EXISTS usuarios_controladores (
-	        usuario TEXT PRIMARY KEY,
-	        password TEXT NOT NULL
-	    )
-	    """;
+				 CREATE TABLE IF NOT EXISTS usuarios_controladores (
+				    usuario TEXT PRIMARY KEY,
+				    password TEXT NOT NULL
+				)
+				""";
 
-	String sqlInsertar = """
-	    INSERT OR IGNORE INTO usuarios_controladores
-	    (usuario, password)
-	    VALUES (?, ?)
-	    """;
+		String sqlInsertar = """
+				INSERT OR IGNORE INTO usuarios_controladores
+				(usuario, password)
+				VALUES (?, ?)
+				""";
 
-	try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
-			  PreparedStatement pstCrear = con.prepareStatement(sqlCrear);
-		    PreparedStatement pstInsertar = con.prepareStatement(sqlInsertar);
-)
-	{
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
+				PreparedStatement pstCrear = con.prepareStatement(sqlCrear);
+				PreparedStatement pstInsertar = con.prepareStatement(sqlInsertar);
+				)
+		{
 
-	  
-	    pstCrear.executeUpdate();
 
-	    pstInsertar.setString(1, "admin");
-	    pstInsertar.setString(2, "12345");
-	    pstInsertar.executeUpdate();
+			pstCrear.executeUpdate();
 
-	}
-	catch (Exception e)
-	{
-		Log.LOG.log(Level.SEVERE, "Error al preparar los usuarios", e);
-	    return false;
-	}
+			pstInsertar.setString(1, "admin");
+			pstInsertar.setString(2, "12345");
+			pstInsertar.executeUpdate();
 
-	return true;}
-	
-	//Comprobador del login
-	
+		}
+		catch (Exception e)
+		{
+			Log.LOG.log(Level.SEVERE, "Error al preparar los usuarios", e);
+			return false;
+		}
+
+		return true;}
+
+	/**
+	 * Comprobador del login
+	 * @param usuario
+	 * @param password
+	 * @return
+	 */
 	public static boolean comprobarLogin(String usuario, String password)
 	{
 
-	    String sql = """
-	        SELECT *
-	        FROM usuarios_controladores
-	        WHERE usuario = ?
-	        AND password = ?
-	        """;
+		String sql = """
+				SELECT *
+				FROM usuarios_controladores
+				WHERE usuario = ?
+				AND password = ?
+				""";
 
-	    try (
-	        Connection con = DriverManager.getConnection(CONNECTION_STRING);
-	        PreparedStatement ps = con.prepareStatement(sql)
-	    )
-	    {
+		try (
+				Connection con = DriverManager.getConnection(CONNECTION_STRING);
+				PreparedStatement ps = con.prepareStatement(sql)
+				)
+		{
 
-	        ps.setString(1, usuario);
-	        ps.setString(2, password);
+			ps.setString(1, usuario);
+			ps.setString(2, password);
 
-	        ResultSet rs = ps.executeQuery();
+			ResultSet rs = ps.executeQuery();
 
-	        return rs.next();
+			return rs.next();
 
-	    }
-	    catch (SQLException e)
-	    {
-	    	Log.LOG.log(Level.SEVERE, "Error al comprobar el login", e);
-	        return false;
-	    }
+		}
+		catch (SQLException e)
+		{
+			Log.LOG.log(Level.SEVERE, "Error al comprobar el login", e);
+			return false;
+		}
 	}
-	
+	/**
+	 * cambia estado vuelo
+	 * @param vuelo
+	 * @param nuevoEstado
+	 * @return
+	 */
 	public boolean cambiarEstadoVuelo(Vuelo vuelo, EstadoVuelo nuevoEstado)
 	{
 		String sqlUpdate = "UPDATE vuelo SET estado = ? WHERE codVuelo = ?";
-		
+
 		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
-				
-			PreparedStatement pst = con.prepareStatement(sqlUpdate))
+
+				PreparedStatement pst = con.prepareStatement(sqlUpdate))
 		{	
-			
+
 			pst.setString(1, nuevoEstado.name());
-			
+
 			pst.setString(2, vuelo.getCodVuelo());
-			
+
 			int filasCambiadas = pst.executeUpdate();
-			
+
 			if(filasCambiadas == 0)
 			{
 				return false;
@@ -321,47 +351,57 @@ public class GestorBD
 		}
 		catch (Exception e)
 		{
-		    Log.LOG.log(Level.SEVERE, "Error al cambiar el estado del vuelo", e);
-		    return false;
+			Log.LOG.log(Level.SEVERE, "Error al cambiar el estado del vuelo", e);
+			return false;
 		}
 		return true;
 	}
 
+	/**
+	 * Registra un nuevo controlador
+	 * @param usuario
+	 * @param password
+	 * @return
+	 */
 	public static boolean registrarControlador(String usuario, String password)
 	{
 
-	    String sql = """
-	        INSERT INTO usuarios_controladores (usuario, password)
-	        VALUES (?, ?)
-	        """;
+		String sql = """
+				INSERT INTO usuarios_controladores (usuario, password)
+				VALUES (?, ?)
+				""";
 
-	    try (
-	        Connection con = DriverManager.getConnection(CONNECTION_STRING);
-	        PreparedStatement ps = con.prepareStatement(sql)
-	    )
-	    {
+		try (
+				Connection con = DriverManager.getConnection(CONNECTION_STRING);
+				PreparedStatement ps = con.prepareStatement(sql)
+				)
+		{
 
-	        ps.setString(1, usuario);
-	        ps.setString(2, password);
+			ps.setString(1, usuario);
+			ps.setString(2, password);
 
-	        int filasAfectadas = ps.executeUpdate();
-	        return filasAfectadas > 0;
+			int filasAfectadas = ps.executeUpdate();
+			return filasAfectadas > 0;
 
-	    }
-	    catch (SQLException e)
-	    {
-	    	Log.LOG.log(Level.WARNING, "No se pudo registrar al usuario " + usuario, e);
-	        return false;
-	    }
+		}
+		catch (SQLException e)
+		{
+			Log.LOG.log(Level.WARNING, "No se pudo registrar al usuario " + usuario, e);
+			return false;
+		}
 	}
-	
-	// SQLite no permite "ADD COLUMN IF NOT EXISTS", así que miramos antes si la columna existe
+
+	/**
+	 * Asegura que exista la columna ultimo_aeropuerto
+	 * @param connection
+	 * @throws SQLException
+	 */
 	private static void asegurarColumnaUltimoAeropuerto(Connection con) throws SQLException
 	{
 		boolean existe = false;
 
 		try (Statement st = con.createStatement();
-			 ResultSet rs = st.executeQuery("PRAGMA table_info(usuarios_controladores)"))
+				ResultSet rs = st.executeQuery("PRAGMA table_info(usuarios_controladores)"))
 		{
 			while (rs.next())
 			{
@@ -381,6 +421,12 @@ public class GestorBD
 		}
 	}
 
+	/**
+	 * Guarda el ultimo aeropuerto
+	 * @param usuario
+	 * @param codigoIATA
+	 * @return
+	 */
 	public static boolean guardarUltimoAeropuerto(String usuario, String codigoIATA)
 	{
 		String sql = "UPDATE usuarios_controladores SET ultimo_aeropuerto = ? WHERE usuario = ?";
@@ -404,7 +450,11 @@ public class GestorBD
 		}
 	}
 
-	// Devuelve el código IATA, o null si el controlador aún no ha visitado ninguno
+	/**
+	 * Devuelve el código IATA, o null si el controlador aún no ha visitado ninguno
+	 * @param usuario
+	 * @return
+	 */
 	public static String obtenerUltimoAeropuerto(String usuario)
 	{
 		String sql = "SELECT ultimo_aeropuerto FROM usuarios_controladores WHERE usuario = ?";
@@ -433,8 +483,13 @@ public class GestorBD
 		}
 		return null;
 	}
-	
-	private static void asegurarTablaAsientosOcupados(Connection con) throws SQLException
+
+	/**
+	 * Crea si no existe la tabla asientos_ocupados
+	 * @param connection
+	 * @throws SQLException
+	 */
+	private static void tablaAsientosOcupados(Connection con) throws SQLException
 	{
 		String sqlCrear = """
 				CREATE TABLE IF NOT EXISTS asientos_ocupados (
@@ -451,6 +506,12 @@ public class GestorBD
 		}
 	}
 
+	/**
+	 * registra como ocupado el aiento proporcionado
+	 * @param codVuelo
+	 * @param asiento
+	 * @return
+	 */
 	public static boolean ocuparAsiento(String codVuelo, Asiento asiento)
 	{
 		String sqlInsert = """
@@ -460,7 +521,7 @@ public class GestorBD
 
 		try (Connection con = DriverManager.getConnection(CONNECTION_STRING))
 		{
-			asegurarTablaAsientosOcupados(con);
+			tablaAsientosOcupados(con);
 			try (PreparedStatement ps = con.prepareStatement(sqlInsert))
 			{
 				ps.setString(1, codVuelo);
@@ -475,13 +536,16 @@ public class GestorBD
 			return false;
 		}
 	}
-
+	/**
+	 * Registra como ocupados aquellos asientos que lo estén
+	 * @param vuelos con estados de asientos actualizados
+	 */
 	public static void cargarAsientosOcupados(ArrayList<Vuelo> vuelos)
 	{
 		String sqlSelect = "SELECT codVuelo, fila, letra FROM asientos_ocupados";
 		try (Connection con = DriverManager.getConnection(CONNECTION_STRING))
 		{
-			asegurarTablaAsientosOcupados(con);
+			tablaAsientosOcupados(con);
 			try (PreparedStatement ps = con.prepareStatement(sqlSelect);
 					ResultSet rs = ps.executeQuery())
 			{
@@ -515,6 +579,10 @@ public class GestorBD
 		}
 	}
 
+	/**
+	 * Genera asientos por defecto para los aviones
+	 * @return asientos
+	 */
 	private ArrayList<Asiento> generarAsientosPorDefecto()
 	{
 		ArrayList<Asiento> asientos = new ArrayList<>();
@@ -547,7 +615,7 @@ public class GestorBD
 		}
 		return asientos;
 	}
-	
+
 }
 
 
