@@ -1,6 +1,9 @@
 package db;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 import java.util.logging.Level;
 
 import observer.*;
@@ -653,6 +656,44 @@ public class GestorBD
 			{
 			    Log.LOG.log(Level.SEVERE, "Error al preparar los billetes", e);
 			}
+	}
+	
+	public static Set<String> asientosOcupados(String codVuelo){
+		
+		HashSet<String> setAsientos=new HashSet<String>();
+		 String sqlSelect="""
+		 			SELECT * FROM billetes
+		 			WHERE codVuelo=? AND estado=?
+		 		""";
+		 
+		 try(Connection con=DriverManager.getConnection(CONNECTION_STRING);
+		 PreparedStatement pstSelect=con.prepareStatement(sqlSelect)){
+			 
+			 pstSelect.setString(1, codVuelo);
+			 pstSelect.setString(2, "ACTIVO");
+			 ResultSet rs=pstSelect.executeQuery();
+			 
+			 while(rs.next()) {
+				 int fila=rs.getInt("fila");
+				 String letra=rs.getString("letra");
+				 setAsientos.add(fila+letra);
+			 }
+			 
+		 } catch (SQLException e) {
+			// TODO Auto-generated catch block
+			 Log.LOG.log(Level.SEVERE, "Error, ha fallado al consulta", e);
+		}
+		
+		return setAsientos;
+		
+	}
+	
+	public static List<String> comprar(String codVuelo, List<Asiento> asientos,
+            String dni, String nombre, double precio){
+		
+		 List<String> listaCompras=new ArrayList<String>();
+		 
+		 return listaCompras;
 	}
 }
 
