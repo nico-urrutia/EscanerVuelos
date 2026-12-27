@@ -99,7 +99,24 @@ public class DialogoRegistro extends JDialog
 			}
 		});
 
-		getRootPane().setDefaultButton(btnCrear);
+		txtUsuario.addActionListener(new ActionListener()
+		{
+			@Override
+			public void actionPerformed(ActionEvent e)
+			{
+				txtPassword.requestFocusInWindow();
+			}
+		});
+
+		txtPassword.addActionListener(new ActionListener()
+		{
+			@Override
+			public void actionPerformed(ActionEvent e)
+			{
+				btnCrear.doClick();
+			}
+		});
+		
 		setResizable(false);
 		pack();
 		setLocationRelativeTo(padre);

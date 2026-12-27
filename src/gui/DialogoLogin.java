@@ -124,7 +124,24 @@ public class DialogoLogin extends JDialog
 			}
 		});
 
-		getRootPane().setDefaultButton(btnAceptar);
+		txtUsuario.addActionListener(new ActionListener()
+		{
+			@Override
+			public void actionPerformed(ActionEvent e)
+			{
+				txtPassword.requestFocusInWindow();
+			}
+		});
+
+		txtPassword.addActionListener(new ActionListener()
+		{
+			@Override
+			public void actionPerformed(ActionEvent e)
+			{
+				btnAceptar.doClick();
+			}
+		});
+		
 		setResizable(false);
 		pack();
 		setLocationRelativeTo(padre);
