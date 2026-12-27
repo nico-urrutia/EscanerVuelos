@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 import java.util.logging.Level;
 
 import observer.*;
@@ -11,6 +12,7 @@ import observer.*;
 import domain.Aerolinea;
 import domain.Aeropuerto;
 import domain.Asiento;
+import domain.Asiento.EnumLetras;
 import domain.Avion;
 import domain.EstadoVuelo;
 import domain.Vuelo;
@@ -618,82 +620,115 @@ public class GestorBD
 		}
 		return asientos;
 	}
-	
-	// GESTION PARA ALMACENAR LA COMPRAVENTA DE BILLETES
-	
-	public void crearTablaBilletes() {
-		
-		String sqlCrear="""
-				 CREATE TABLE IF NOT EXISTS billetes (
-			    localizador TEXT PRIMARY KEY,
-			    codVuelo TEXT NOT NULL,
-			    fila INT NOT NULL ,
-			    letra TEXT NOT NULL,
-			    DNI TEXT NOT NULL,
-			    nombre TEXT NOT NULL,
-			    precio DOUBLE NOT NULL,
-			    estado TEXT DEFAULT 'ACTIVO' NOT NULL
-			)
-			""";
-		
-		String sqlIndice = """
-		        CREATE UNIQUE INDEX IF NOT EXISTS idx_asiento_activo
-		        ON billetes(codVuelo, fila, letra)
-		        WHERE estado = 'ACTIVO'
-		        """;
-		
-		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
-			     PreparedStatement pstCrear = con.prepareStatement(sqlCrear))
-			{
-			    pstCrear.executeUpdate(); // la tabla ya existe
 
-			    try (PreparedStatement pstIndice = con.prepareStatement(sqlIndice))
-			    {
-			        pstIndice.executeUpdate();
-			    }
-			}
-			catch (SQLException e)
+	// GESTION PARA ALMACENAR LA COMPRAVENTA DE BILLETES
+
+	public void crearTablaBilletes() {
+
+		String sqlCrear="""
+					 CREATE TABLE IF NOT EXISTS billetes (
+				    localizador TEXT PRIMARY KEY,
+				    codVuelo TEXT NOT NULL,
+				    fila INT NOT NULL ,
+				    letra TEXT NOT NULL,
+				    DNI TEXT NOT NULL,
+				    nombre TEXT NOT NULL,
+				    precio DOUBLE NOT NULL,
+				    estado TEXT DEFAULT 'ACTIVO' NOT NULL
+				)
+				""";
+
+		String sqlIndice = """
+				CREATE UNIQUE INDEX IF NOT EXISTS idx_asiento_activo
+				ON billetes(codVuelo, fila, letra)
+				WHERE estado = 'ACTIVO'
+				""";
+
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
+				PreparedStatement pstCrear = con.prepareStatement(sqlCrear))
+		{
+			pstCrear.executeUpdate(); // la tabla ya existe
+
+			try (PreparedStatement pstIndice = con.prepareStatement(sqlIndice))
 			{
-			    Log.LOG.log(Level.SEVERE, "Error al preparar los billetes", e);
+				pstIndice.executeUpdate();
 			}
-	}
-	
-	public static Set<String> asientosOcupados(String codVuelo){
-		
-		HashSet<String> setAsientos=new HashSet<String>();
-		 String sqlSelect="""
-		 			SELECT * FROM billetes
-		 			WHERE codVuelo=? AND estado=?
-		 		""";
-		 
-		 try(Connection con=DriverManager.getConnection(CONNECTION_STRING);
-		 PreparedStatement pstSelect=con.prepareStatement(sqlSelect)){
-			 
-			 pstSelect.setString(1, codVuelo);
-			 pstSelect.setString(2, "ACTIVO");
-			 ResultSet rs=pstSelect.executeQuery();
-			 
-			 while(rs.next()) {
-				 int fila=rs.getInt("fila");
-				 String letra=rs.getString("letra");
-				 setAsientos.add(fila+letra);
-			 }
-			 
-		 } catch (SQLException e) {
-			// TODO Auto-generated catch block
-			 Log.LOG.log(Level.SEVERE, "Error, ha fallado al consulta", e);
 		}
-		
-		return setAsientos;
-		
+		catch (SQLException e)
+		{
+			Log.LOG.log(Level.SEVERE, "Error al preparar los billetes", e);
+		}
 	}
-	
+
+	public static Set<String> asientosOcupados(String codVuelo){
+
+		HashSet<String> setAsientos=new HashSet<String>();
+		String sqlSelect="""
+					SELECT * FROM billetes
+					WHERE codVuelo=? AND estado=?
+				""";
+
+		try(Connection con=DriverManager.getConnection(CONNECTION_STRING);
+				PreparedStatement pstSelect=con.prepareStatement(sqlSelect)){
+
+			pstSelect.setString(1, codVuelo);
+			pstSelect.setString(2, "ACTIVO");
+			ResultSet rs=pstSelect.executeQuery();
+
+			while(rs.next()) {
+				int fila=rs.getInt("fila");
+				String letra=rs.getString("letra");
+				setAsientos.add(fila+letra);
+			}
+
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			Log.LOG.log(Level.SEVERE, "Error, ha fallado al consulta", e);
+		}
+
+		return setAsientos;
+
+	}
+
 	public static List<String> comprar(String codVuelo, List<Asiento> asientos,
-            String dni, String nombre, double precio){
-		
-		 List<String> listaCompras=new ArrayList<String>();
-		 
-		 return listaCompras;
+	        String dni, String nombre, double precio) {
+
+	    List<String> listaCompras = new ArrayList<String>();
+	    String sqlInsert = "INSERT INTO billetes(localizador, codVuelo, fila, letra, DNI, nombre, precio) VALUES (?,?,?,?,?,?,?)";
+
+	    try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
+	            PreparedStatement pstInsert = con.prepareStatement(sqlInsert)) {
+
+	        con.setAutoCommit(false); // no guardar nada todavía
+
+	        try {
+	            for (Asiento a : asientos) {
+	                String loc = UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+
+	                pstInsert.setString(1, loc);
+	                pstInsert.setString(2, codVuelo);
+	                pstInsert.setInt(3, a.getFila());
+	                pstInsert.setString(4, a.getLetra().name());
+	                pstInsert.setString(5, dni);
+	                pstInsert.setString(6, nombre);
+	                pstInsert.setDouble(7, precio);
+	                
+	                pstInsert.executeUpdate();
+
+	                listaCompras.add(loc);
+	            }
+	            con.commit(); // todo ha ido bien: guardar
+	        } catch (SQLException e) {
+	            con.rollback(); // algo ha fallado: deshacer
+	            throw e;        // lo registra el catch de fuera
+	        }
+
+	    } catch (SQLException e) {
+	        Log.LOG.log(Level.SEVERE, "Error, no se ha podido comprar el billete", e);
+	        return null;
+	    }
+
+	    return listaCompras;
 	}
 }
 
