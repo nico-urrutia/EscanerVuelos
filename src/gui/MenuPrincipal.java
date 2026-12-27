@@ -84,7 +84,8 @@ public class MenuPrincipal extends JFrame
 				"resources/avion.png", "Ver  vuelos", COLOR_VUELOS,
 				e -> new VentanaInicial(aeropuertos, vuelos, "Vuelos")));
 
-		tarjetas.add(crearTarjeta(String.format("%s\n %s", "BUSCADOR ESCALAS","COMPRA BILLETES"), "Rutas entre dos aeropuertos",
+		tarjetas.add(crearTarjeta("<html><center>BUSCADOR ESCALAS<br>COMPRA BILLETES</center></html>", //Usamos html para salto de línea y sangrado (Ayuda IA)
+				"Rutas entre dos aeropuertos",
 				"resources/volando.png", "Calcular ruta", COLOR_ESCALAS,
 				e -> new BuscarEscalas(aeropuertos)));
 

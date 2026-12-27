@@ -372,7 +372,7 @@ public class VentanaInicial extends JFrame implements IObserverVuelos
 
 		tabla.setDefaultRenderer(Object.class, rendererAeropuerto);
 
-		//Ir filtrando los aeropuertos y vuelos según la selección de los combos de búsqueda y los campos de texto
+		//Filtrado aeropuertos y vuelos según la selección de los combos de búsqueda y los campos de texto
 
 		comboPais.addActionListener(e -> aplicarFiltrosAeropuertos());
 		campoCiudad.addKeyListener(new KeyAdapter()
