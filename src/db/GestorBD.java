@@ -615,7 +615,45 @@ public class GestorBD
 		}
 		return asientos;
 	}
+	
+	// GESTION PARA ALMACENAR LA COMPRAVENTA DE BILLETES
+	
+	public void crearTablaBilletes() {
+		
+		String sqlCrear="""
+				 CREATE TABLE IF NOT EXISTS billetes (
+			    localizador TEXT PRIMARY KEY,
+			    codVuelo TEXT NOT NULL,
+			    fila INT NOT NULL ,
+			    letra TEXT NOT NULL,
+			    DNI TEXT NOT NULL,
+			    nombre TEXT NOT NULL,
+			    precio DOUBLE NOT NULL,
+			    estado TEXT DEFAULT 'ACTIVO' NOT NULL
+			)
+			""";
+		
+		String sqlIndice = """
+		        CREATE UNIQUE INDEX IF NOT EXISTS idx_asiento_activo
+		        ON billetes(codVuelo, fila, letra)
+		        WHERE estado = 'ACTIVO'
+		        """;
+		
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
+			     PreparedStatement pstCrear = con.prepareStatement(sqlCrear))
+			{
+			    pstCrear.executeUpdate(); // la tabla ya existe
 
+			    try (PreparedStatement pstIndice = con.prepareStatement(sqlIndice))
+			    {
+			        pstIndice.executeUpdate();
+			    }
+			}
+			catch (SQLException e)
+			{
+			    Log.LOG.log(Level.SEVERE, "Error al preparar los billetes", e);
+			}
+	}
 }
 
 
