@@ -10,6 +10,7 @@ import java.awt.Font;
 import java.awt.GridLayout;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 import javax.swing.BorderFactory;
 import javax.swing.DefaultListCellRenderer;
@@ -174,9 +175,10 @@ public class ComprarBilletes extends JDialog
         comboAsientos.setFont(new Font("SansSerif", Font.PLAIN, 13));
 
         List<Asiento> asientos = vuelo.getAvion().getAsientos();
+        Set<String> ocupados = GestorBD.asientosOcupados(vuelo.getCodVuelo());
         for (Asiento a : asientos)
         {
-            if (!a.isOcupado())
+            if (!ocupados.contains(a.getFila() + a.getLetra().name()))
             {
                 comboAsientos.addItem(a);
             }
@@ -285,42 +287,56 @@ public class ComprarBilletes extends JDialog
 
     private void confirmarCompra()
     {
-        StringBuilder resumen = new StringBuilder("Compra realizada con éxito:\n\n");
+        String nombre = JOptionPane.showInputDialog(this, "Nombre y apellido del pasajero:");
+        if (nombre == null || nombre.isBlank()) return;
+
+        String dni = JOptionPane.showInputDialog(this, "DNI o pasaporte:");
+        if (dni == null || dni.isBlank()) return;
+        dni = dni.trim().toUpperCase();
+        
+        if (!dni.matches("\\d{8}[A-Z]"))		//Ayuda de la IA en esta comprobacion
+        {
+            JOptionPane.showMessageDialog(this, "DNI no válido. Ejemplo: 12345678Z",
+                    "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        StringBuilder resumen = new StringBuilder("Compra realizada con éxito:\n\n");		//Ayuda de la IA
+        ArrayList<String> comprados = new ArrayList<>();
         double total = 0.0;
 
         for (int i = 0; i < ruta.size(); i++)
         {
             Vuelo v = ruta.get(i);
             Asiento a = (Asiento) combosAsientos.get(i).getSelectedItem();
-            if (a != null)
+            if (a == null) continue;
+
+            double precio = calcularPrecio(v, a);
+            List<String> locs = GestorBD.comprar(v.getCodVuelo(), List.of(a), dni, nombre.trim(), precio);
+
+            if (locs == null)
             {
-                a.setOcupado(true);
-                GestorBD.ocuparAsiento(v.getCodVuelo(), a);
-                double precio = calcularPrecio(v, a);
-                total += precio;
-
-
-                resumen.append(String.format("Tramo %d (%s): %s → %s | Asiento %d%s (%s) — %.2f €\n",
-                        i + 1,
-                        v.getCodVuelo(),
-                        v.getAeropuertoOrigen().getCodigoIATA(),
-                        v.getAeropuertoDestino().getCodigoIATA(),
-                        a.getFila(),
-                        a.getLetra(),
-                        a.getTipo(),
-                        precio));
+                // si falla un tramo, se anulan los anteriores
+                for (String loc : comprados)
+                {
+                    GestorBD.anular(loc, dni);
+                }
+                JOptionPane.showMessageDialog(this, "No se ha podido completar la compra.",
+                        "Error", JOptionPane.ERROR_MESSAGE);
+                dispose();
+                return;
             }
+
+            comprados.add(locs.get(0));
+            total += precio;
+
+            resumen.append(String.format("Tramo %d (%s): Asiento %d%s — %.2f € — Localizador %s\n",
+                    i + 1, v.getCodVuelo(), a.getFila(), a.getLetra(), precio, locs.get(0)));
         }
 
         resumen.append(String.format("\nTotal pagado: %.2f €", total));
-
-        JOptionPane.showMessageDialog(
-                this,
-                resumen.toString(),
-                "Billetes confirmados",
-                JOptionPane.INFORMATION_MESSAGE
-        );
-
+        JOptionPane.showMessageDialog(this, resumen.toString(),
+                "Billetes confirmados", JOptionPane.INFORMATION_MESSAGE);
         dispose();
     }
 }

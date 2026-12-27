@@ -24,6 +24,7 @@ public class MainEscanerVuelos
 	{
 		GestorBD gestorBD = new GestorBD();
 		gestorBD.manejoUsuariosControladores();
+		
 
 	    ArrayList<Aerolinea> aerolineas = new ArrayList<>();
 		gestorBD.cargarAerolineas(aerolineas);		
@@ -36,6 +37,8 @@ public class MainEscanerVuelos
 		
 		ArrayList<Vuelo> vuelos = new ArrayList<>();		
 		gestorBD.cargarVuelos(vuelos, aeropuertos, aerolineas, aviones);
+		
+		new GestorBD().crearTablaBilletes();
 		
 	    FlatLightLaf.setup();//Mejora la apariencia.
 	    UIManager.put("Button.arc", 12);

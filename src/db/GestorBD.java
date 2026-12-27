@@ -268,18 +268,16 @@ public class GestorBD
 				""";
 
 		try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
-				PreparedStatement pstCrear = con.prepareStatement(sqlCrear);
-				PreparedStatement pstInsertar = con.prepareStatement(sqlInsertar);
-				)
+		        PreparedStatement pstCrear = con.prepareStatement(sqlCrear))
 		{
+		    pstCrear.executeUpdate();
 
-
-			pstCrear.executeUpdate();
-
-			pstInsertar.setString(1, "admin");
-			pstInsertar.setString(2, "12345");
-			pstInsertar.executeUpdate();
-
+		    try (PreparedStatement pstInsertar = con.prepareStatement(sqlInsertar))
+		    {
+		        pstInsertar.setString(1, "admin");
+		        pstInsertar.setString(2, "12345");
+		        pstInsertar.executeUpdate();
+		    }
 		}
 		catch (Exception e)
 		{
