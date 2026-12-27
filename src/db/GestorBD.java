@@ -12,7 +12,6 @@ import observer.*;
 import domain.Aerolinea;
 import domain.Aeropuerto;
 import domain.Asiento;
-import domain.Asiento.EnumLetras;
 import domain.Avion;
 import domain.EstadoVuelo;
 import domain.Vuelo;
@@ -729,6 +728,34 @@ public class GestorBD
 	    }
 
 	    return listaCompras;
+	}
+	
+	public static boolean anular(String localizador, String dni) {
+		boolean anulado=false;
+		
+		String sqlUpdate="UPDATE billetes SET estado=? WHERE localizador=? AND DNI=? AND estado=?";
+		
+		  try (Connection con = DriverManager.getConnection(CONNECTION_STRING);
+		            PreparedStatement pstUpdate = con.prepareStatement(sqlUpdate)) {
+			  
+			
+			  pstUpdate.setString(1, "ANULADO");
+			  pstUpdate.setString(2, localizador);
+			  pstUpdate.setString(3, dni);
+		      pstUpdate.setString(4, "ACTIVO");
+			  
+			  int filas=pstUpdate.executeUpdate();
+			  
+			  if(filas>0) anulado=true;
+			  
+			  
+		  } catch (SQLException e) {
+			// TODO Auto-generated catch block
+			  Log.LOG.log(Level.SEVERE, "Error, no se ha anulado el billete", e);
+			  }
+		
+		return anulado;
+		
 	}
 }
 
