@@ -16,3 +16,21 @@ dic 26, 2026 6:42:16 P. M. gui.VentanaControlador$HiloControlAereo run
 INFORMACIÓN: Asignación automática: vuelo IB3102 -> puerta A4
 dic 26, 2026 6:42:19 P. M. gui.VentanaControlador$HiloControlAereo run
 INFORMACIÓN: Asignación automática: llegada AC0824 -> puerta A5
+dic 27, 2026 1:03:12 P. M. db.GestorBD manejoUsuariosControladores
+GRAVE: Error al preparar los usuarios
+org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (no such table: usuarios_controladores)
+	at org.sqlite.core.DB.newSQLException(DB.java:1179)
+	at org.sqlite.core.DB.newSQLException(DB.java:1190)
+	at org.sqlite.core.DB.throwex(DB.java:1150)
+	at org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.sqlite.core.NativeDB.prepare(NativeDB.java:135)
+	at org.sqlite.core.DB.prepare(DB.java:264)
+	at org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+	at org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:32)
+	at org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:28)
+	at org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+	at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:225)
+	at org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:205)
+	at db.GestorBD.manejoUsuariosControladores(GestorBD.java:247)
+	at main.MainEscanerVuelos.main(MainEscanerVuelos.java:26)
+

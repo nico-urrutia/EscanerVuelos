@@ -23,6 +23,8 @@ public class Vuelo
 	private String puertaEmbarque;
 	private String puertaLlegada;
 	private int minutosRetraso = 0;
+	private final static double TARIFA_BASE = 35;
+	private final static double PRECIO_DISTANCIA = 4.5;
 
 	public Vuelo(String codVuelo, double x, double y, float direccion, Aerolinea aerolinea, Avion avion, ArrayList<Pasajero> pasajeros, Aeropuerto aeropuertoOrigen, Aeropuerto aeropuertoDestino, LocalTime horaSalida, LocalTime horaLlegada, EstadoVuelo estado)
 	{
@@ -265,6 +267,15 @@ public class Vuelo
 	    {
 	        return null;
 	    }
+	}
+	
+	public double calcularPrecioBase()
+	{
+	    double dx = aeropuertoDestino.getX() - aeropuertoOrigen.getX();
+	    double dy = aeropuertoDestino.getY() - aeropuertoOrigen.getY();
+	    double distancia = Math.sqrt(dx * dx + dy * dy);
+
+	    return TARIFA_BASE + (distancia * PRECIO_DISTANCIA);
 	}
 	
 

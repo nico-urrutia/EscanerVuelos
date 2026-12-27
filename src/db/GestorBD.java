@@ -7,6 +7,7 @@ import observer.*;
 
 import domain.Aerolinea;
 import domain.Aeropuerto;
+import domain.Asiento;
 import domain.Avion;
 import domain.EstadoVuelo;
 import domain.Vuelo;
@@ -211,7 +212,7 @@ public class GestorBD
 				
 				double speed = rs.getDouble("speed");
 				
-				Avion avion = new Avion(matricula, modelo, null, null, enVuelo, new ArrayList<>(), speed);
+				Avion avion = new Avion(matricula, modelo, null, null, enVuelo, generarAsientosPorDefecto(), speed);
 				
 				aviones.add(avion);
 			}
@@ -431,6 +432,120 @@ public class GestorBD
 			e.printStackTrace();
 		}
 		return null;
+	}
+	
+	private static void asegurarTablaAsientosOcupados(Connection con) throws SQLException
+	{
+		String sqlCrear = """
+				CREATE TABLE IF NOT EXISTS asientos_ocupados (
+					codVuelo TEXT NOT NULL,
+					fila INTEGER NOT NULL,
+					letra TEXT NOT NULL,
+					PRIMARY KEY (codVuelo, fila, letra)
+				)
+				""";
+
+		try (Statement st = con.createStatement())
+		{
+			st.executeUpdate(sqlCrear);
+		}
+	}
+
+	public static boolean ocuparAsiento(String codVuelo, Asiento asiento)
+	{
+		String sqlInsert = """
+				INSERT OR IGNORE INTO asientos_ocupados (codVuelo, fila, letra)
+				VALUES (?, ?, ?)
+				""";
+
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING))
+		{
+			asegurarTablaAsientosOcupados(con);
+			try (PreparedStatement ps = con.prepareStatement(sqlInsert))
+			{
+				ps.setString(1, codVuelo);
+				ps.setInt(2, asiento.getFila());
+				ps.setString(3, asiento.getLetra().name());
+				return ps.executeUpdate() > 0;
+			}
+		}
+		catch (SQLException e)
+		{
+			Log.LOG.log(Level.SEVERE, "Error al guardar el asiento ocupado", e);
+			return false;
+		}
+	}
+
+	public static void cargarAsientosOcupados(ArrayList<Vuelo> vuelos)
+	{
+		String sqlSelect = "SELECT codVuelo, fila, letra FROM asientos_ocupados";
+		try (Connection con = DriverManager.getConnection(CONNECTION_STRING))
+		{
+			asegurarTablaAsientosOcupados(con);
+			try (PreparedStatement ps = con.prepareStatement(sqlSelect);
+					ResultSet rs = ps.executeQuery())
+			{
+				while (rs.next())
+				{
+					String codVuelo = rs.getString("codVuelo");
+					int fila = rs.getInt("fila");
+					String letra = rs.getString("letra");
+
+					for (Vuelo v : vuelos)
+					{
+						if (v.getCodVuelo().equals(codVuelo))
+						{
+							for (Asiento a : v.getAvion().getAsientos())
+							{
+								if (a.getFila() == fila && a.getLetra().name().equals(letra))
+								{
+									a.setOcupado(true);
+									break;
+								}
+							}
+							break;
+						}
+					}
+				}
+			}
+		}
+		catch (SQLException e)
+		{
+			Log.LOG.log(Level.SEVERE, "Error al cargar los asientos ocupados", e);
+		}
+	}
+
+	private ArrayList<Asiento> generarAsientosPorDefecto()
+	{
+		ArrayList<Asiento> asientos = new ArrayList<>();
+		Asiento.EnumLetras[] letras = Asiento.EnumLetras.values();
+
+		for (int fila = 1; fila <= 20; fila++)
+		{
+			Asiento.EnumAsiento tipo;
+			if (fila <= 2)
+			{
+				tipo = Asiento.EnumAsiento.PRIMERA_CLASE;
+			}
+			else if (fila <= 5)
+			{
+				tipo = Asiento.EnumAsiento.BUSINESS;
+			}
+			else if (fila <= 9)
+			{
+				tipo = Asiento.EnumAsiento.ECONOMY_PLUS;
+			}
+			else
+			{
+				tipo = Asiento.EnumAsiento.ECONOMY;
+			}
+
+			for (Asiento.EnumLetras letra : letras)
+			{
+				asientos.add(new Asiento(tipo, letra, fila, false));
+			}
+		}
+		return asientos;
 	}
 	
 }

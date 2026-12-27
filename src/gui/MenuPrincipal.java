@@ -84,7 +84,7 @@ public class MenuPrincipal extends JFrame
 				"resources/avion.png", "Ver  vuelos", COLOR_VUELOS,
 				e -> new VentanaInicial(aeropuertos, vuelos, "Vuelos")));
 
-		tarjetas.add(crearTarjeta("BUSCAR ESCALAS", "Rutas entre dos aeropuertos",
+		tarjetas.add(crearTarjeta("<html><center>BUSCAR ESCALAS<br>COMPRA BILLETE/S</center></html>", "Rutas entre dos aeropuertos",
 				"resources/volando.png", "Calcular ruta", COLOR_ESCALAS,
 				e -> new BuscarEscalas(aeropuertos)));
 

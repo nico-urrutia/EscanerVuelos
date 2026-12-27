@@ -88,7 +88,7 @@ public class BuscarEscalas extends JFrame
         JPanel panelTitulos = new JPanel(new BorderLayout(0, 2));
         panelTitulos.setOpaque(false);
 
-        JLabel titulo = new JLabel("BUSCADOR DE ESCALAS");
+        JLabel titulo = new JLabel("BUSCADOR DE ESCALAS Y COMPRA DE BILLETES");
         titulo.setFont(new Font("SansSerif", Font.BOLD, 20));
         titulo.setForeground(Color.WHITE);
 
@@ -266,19 +266,38 @@ public class BuscarEscalas extends JFrame
         lblResultados.setFont(new Font("SansSerif", Font.PLAIN, 13));
         lblResultados.setForeground(COLOR_TEXTO);
 
+        lblResultados = new JLabel("Selecciona los aeropuertos para buscar rutas.");
+        lblResultados.setFont(new Font("SansSerif", Font.PLAIN, 13));
+        lblResultados.setForeground(COLOR_TEXTO);
+
+        JButton botonComprar = new JButton("Comprar billetes");
+        botonComprar.setPreferredSize(new Dimension(170, 32));
+        botonComprar.setBackground(COLOR_BOTON);
+        botonComprar.setForeground(Color.WHITE);
+        botonComprar.setOpaque(true);
+        botonComprar.setBorderPainted(false);
+        botonComprar.setFont(new Font("SansSerif", Font.BOLD, 13));
+        botonComprar.setFocusPainted(false);
+        botonComprar.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        botonComprar.setEnabled(false); // Deshabilitado hasta que se elija una ruta
+
+        // Panel superior de la tabla
+        JPanel panelCabeceraTabla = new JPanel(new BorderLayout());
+        panelCabeceraTabla.setBackground(COLOR_FONDO);
+        panelCabeceraTabla.add(lblResultados, BorderLayout.WEST);
+        panelCabeceraTabla.add(botonComprar, BorderLayout.EAST);
+
         JPanel panelResultados = new JPanel(new BorderLayout(0, 10));
         panelResultados.setBackground(COLOR_FONDO);
-        panelResultados.add(lblResultados, BorderLayout.NORTH);
+        panelResultados.add(panelCabeceraTabla, BorderLayout.NORTH);
         panelResultados.add(scrollTabla, BorderLayout.CENTER);
-
+       
         botonBuscar.addActionListener(new ActionListener()
-        {
-        	
-        	
-        	
+        {      		
             @Override
             public void actionPerformed(ActionEvent e)
             {
+            	botonComprar.setEnabled(false);
             	rutasActuales = new ArrayList<>();
             	escalasSeleccionadas.clear();
             	panelMapa.repaint();
@@ -357,6 +376,7 @@ public class BuscarEscalas extends JFrame
                 int fila = tablaResultados.getSelectedRow();
                 if (fila != -1 && fila < rutasActuales.size())
                 {
+                	botonComprar.setEnabled(true);
                     ArrayList<Vuelo> ruta = rutasActuales.get(fila);
                     escalasSeleccionadas.clear();
 
@@ -370,7 +390,19 @@ public class BuscarEscalas extends JFrame
                         }
                     }
                     panelMapa.repaint();
+                } else
+                {
+                	botonComprar.setEnabled(false);
                 }
+            }
+        });
+        
+        botonComprar.addActionListener(e -> {
+            int fila = tablaResultados.getSelectedRow();
+            if (fila != -1 && fila < rutasActuales.size())
+            {
+                ArrayList<Vuelo> rutaSeleccionada = rutasActuales.get(fila);
+                new ComprarBilletes(BuscarEscalas.this, rutaSeleccionada);
             }
         });
 
@@ -404,7 +436,7 @@ public class BuscarEscalas extends JFrame
         add(panelCabecera, BorderLayout.NORTH);
         add(contenedorCentro, BorderLayout.CENTER);
 
-        setTitle("Buscador de escalas");
+        setTitle("Buscador de escalas y compra de billetes");
         setSize(1100, 650);
         setMinimumSize(new Dimension(900, 550));
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
