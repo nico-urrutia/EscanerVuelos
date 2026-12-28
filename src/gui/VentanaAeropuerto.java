@@ -132,7 +132,7 @@ public class VentanaAeropuerto extends JFrame
         setVisible(true);
         hiloCarrusel = new HiloCarrusel(aeropuerto);
         hiloCarrusel.start();
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        
     }
     
     protected void actualizarLblBanner(String imagen) {
@@ -204,10 +204,5 @@ public class VentanaAeropuerto extends JFrame
         return boton;
     }
 
-    public static void main(String[] args)
-    {
-
-        Aeropuerto bio = new Aeropuerto("BIO", "Loiu", "Bilbao", "ES", 120, 80, 1);
-                new VentanaAeropuerto(bio);
-    }
+  
 }
