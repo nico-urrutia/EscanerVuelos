@@ -356,24 +356,32 @@ public class VentanaInicial extends JFrame implements IObserverVuelos
 					{
 						if (tabla.getModel() instanceof ModeloVuelo)
 						{
+							
 							ModeloVuelo filaSeleccionada = (ModeloVuelo) tabla.getModel();
 							new TrackerVuelo(filaSeleccionada.getVuelo(fila));
+							
 						}
 						else if (tabla.getModel() instanceof ModeloAeropuerto)
 						{
+							
 							ModeloAeropuerto filaSeleccionada = (ModeloAeropuerto) tabla.getModel();
 							Aeropuerto aeropuerto = filaSeleccionada.getAeropuerto(fila);
 							SeleccionarPantallaAeropuerto.mostrar(VentanaInicial.this, aeropuerto);
+							actualizarCabecera();
+							
 							}
 					}
 				}
 			}
 		});
 
+		
+		
 		tabla.setDefaultRenderer(Object.class, rendererAeropuerto);
 
 		//Filtrado aeropuertos y vuelos según la selección de los combos de búsqueda y los campos de texto
 
+		
 		comboPais.addActionListener(e -> aplicarFiltrosAeropuertos());
 		campoCiudad.addKeyListener(new KeyAdapter()
 		{
@@ -388,6 +396,7 @@ public class VentanaInicial extends JFrame implements IObserverVuelos
 		comboBoxBusqueda.addActionListener(e ->
 		{
 			cartas.show(panelFiltros, (String) comboBoxBusqueda.getSelectedItem());
+			
 			if ("Aeropuertos".equals(comboBoxBusqueda.getSelectedItem()))
 			{
 				aplicarFiltrosAeropuertos();
@@ -397,10 +406,13 @@ public class VentanaInicial extends JFrame implements IObserverVuelos
 				aplicarFiltrosVuelos();
 			}
 		});
+		
 		// Para evitar que se renderize distinto al principio
+		
 		aplicarFiltrosAeropuertos();
 		
 		// Si viene "Vuelos", ejecuta el listener y cambia de modo
+		
 		comboBoxBusqueda.setSelectedItem(modoInicial);
 		tabla.setShowVerticalLines(false);
 		panelPrincipal.add(panelCentro, BorderLayout.CENTER);
@@ -435,6 +447,7 @@ public class VentanaInicial extends JFrame implements IObserverVuelos
 
 	private void aplicarFiltrosAeropuertos()
 	{
+		
 		String pais = (String) comboPais.getSelectedItem();
 		String ciudad = campoCiudad.getText().trim().toLowerCase();
 		ArrayList<Aeropuerto> listaAeropuertos = new ArrayList<>();

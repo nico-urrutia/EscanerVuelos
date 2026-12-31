@@ -23,6 +23,8 @@ public class SeleccionarPantallaAeropuerto
 		}
 
 		// Caso 1: ya hay sesión de controlador, entra directo sin preguntar nada
+		
+		
 		boolean haIniciadoSesion = SesionUsuario.haIniciadoSesion();
 		boolean esControlador = SesionUsuario.esControlador();
 
@@ -42,6 +44,7 @@ public class SeleccionarPantallaAeropuerto
 		else if (eleccion == OPCION_CONTROLADOR)
 		{
 			// Pide login y solo entra si las credenciales son correctas
+			
 			boolean loginCorrecto = DialogoLogin.pedirLogin(padre);
 
 			if (loginCorrecto)
@@ -69,6 +72,7 @@ public class SeleccionarPantallaAeropuerto
 
 	private static void abrirComoControlador(Aeropuerto aeropuerto)
 	{
+		
 		String codigo = aeropuerto.getCodigoIATA();
 		Log.LOG.info("Abriendo pantalla de controlador: " + codigo);
 
@@ -76,6 +80,8 @@ public class SeleccionarPantallaAeropuerto
 		new VentanaControlador(aeropuerto);
 	}
 
+	
+	
 	private static void abrirComoUsuario(Aeropuerto aeropuerto)
 	{
 		String codigo = aeropuerto.getCodigoIATA();
@@ -85,3 +91,14 @@ public class SeleccionarPantallaAeropuerto
 		new VentanaAeropuerto(aeropuerto);
 	}
 }
+
+
+
+
+
+
+
+
+
+
+
